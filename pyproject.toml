@@ -3,6 +3,7 @@ name = "dsci-522-group-5"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
+    "click==8.5.1",
     "jupyter==1.1.1",
     "matplotlib==3.11.2",
     "pandas==3.1.1",
