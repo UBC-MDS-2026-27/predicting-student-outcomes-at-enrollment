@@ -87,7 +87,7 @@ Open `reports/student-academic-outcomes.html` in your browser to read the report
 
 For instructions on developing inside the container or changing project dependencies, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Reproduce the data split
+## Reproducing the data split
 
 To prepare the data independently of the report, complete steps 1–4 above and run these commands in order from the repository root. The first command downloads the original semicolon-delimited CSV. The second checks the raw records and writes the training and test files.
 
@@ -99,6 +99,39 @@ docker compose run --rm analysis-env uv run python scripts/prepare_data.py --inp
 Preparation stops if the columns, data types or outcome labels differ from the expected schema, or if any raw records are empty, incomplete or duplicated. We check duplicates before removing semester information because distinct students can share the same enrollment characteristics.
 
 With seed 522, the stratified split produces 3,539 rows in `data/processed/train.csv` and 885 in `data/processed/test.csv`. Each file contains 24 candidate predictors and `Target`. Use the training file for exploration and model development, and reserve the test file for final evaluation.
+
+## Reproduce the exploratory analysis
+
+After downloading and preparing the data using the commands above, run:
+
+```sh
+docker compose run --rm analysis-env uv run python scripts/eda.py --input data/processed/train.csv --output-dir results
+```
+
+The script uses only the training data. It saves five PNG figures and six CSV tables in `results/`. Existing outputs with the same filenames are overwritten.
+
+Figures:
+
+- `eda_outcomes.png`: proportions of the three academic outcomes.
+- `eda_entry_intervals.png`: median and middle 50% of age and admission grade by outcome.
+- `eda_entry_boxplots.png`: age and admission-grade distributions by outcome.
+- `eda_application_routes.png`: dropout percentages by application route and age group.
+- `eda_programs.png`: outcome percentages within each program.
+
+Tables:
+
+- `eda_training_profile.csv`
+- `eda_outcome_summary.csv`
+- `eda_entry_summary.csv`
+- `eda_application_routes.csv`
+- `eda_program_summary.csv`
+- `eda_financial_summary.csv`
+
+For argument descriptions, run:
+
+```sh
+docker compose run --rm analysis-env uv run python scripts/eda.py --help
+```
 
 ## Dependencies
 
