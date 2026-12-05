@@ -87,6 +87,19 @@ Open `reports/student-academic-outcomes.html` in your browser to read the report
 
 For instructions on developing inside the container or changing project dependencies, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Reproduce the data split
+
+To prepare the data independently of the report, complete steps 1–4 above and run these commands in order from the repository root. The first command downloads the original semicolon-delimited CSV. The second checks the raw records and writes the training and test files.
+
+```sh
+docker compose run --rm analysis-env uv run python scripts/download_data.py --url "https://archive.ics.uci.edu/static/public/697/predict+students+dropout+and+academic+success.zip" --output data/raw/data.csv
+docker compose run --rm analysis-env uv run python scripts/prepare_data.py --input data/raw/data.csv --output-dir data/processed --seed 522
+```
+
+Preparation stops if the columns, data types or outcome labels differ from the expected schema, or if any raw records are empty, incomplete or duplicated. We check duplicates before removing semester information because distinct students can share the same enrollment characteristics.
+
+With seed 522, the stratified split produces 3,539 rows in `data/processed/train.csv` and 885 in `data/processed/test.csv`. Each file contains 24 candidate predictors and `Target`. Use the training file for exploration and model development, and reserve the test file for final evaluation.
+
 ## Dependencies
 
 Install [Docker](https://www.docker.com/) to run the analysis in a container.
