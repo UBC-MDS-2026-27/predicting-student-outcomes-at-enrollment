@@ -8,12 +8,10 @@ author:
   - "Rupesh Patel"
 jupyter: python3
 execute:
-  echo: true
+  echo: false
 format:
   html:
     embed-resources: true
-    code-fold: true
-    code-summary: "Show analysis code"
     toc: true
     toc-title: "In this analysis"
     theme: cosmo
@@ -21,7 +19,7 @@ format:
 
 # Summary
 
-How well can information available at enrollment predict whether a student will drop out, still be studying, or graduate by the end of their program’s normal duration? We studied 4,424 students at one Portuguese institution. On the 885 students held out for testing, logistic regression with five enrollment predictors scored 0.509 on  macro F1, which balances precision and recall within each outcome and gives all three outcomes equal weight. Always predicting graduation scored 0.222. The model identified 145 of the 284 students who dropped out. Using its predictions alone to decide whom to contact would therefore miss nearly half the students an adviser hoped to reach.
+How well can information available at enrollment predict whether a student will drop out, still be studying, or graduate by the end of their program’s normal duration? We studied 4,424 students at one Portuguese institution. On the 885 students held out for testing, logistic regression with five enrollment predictors scored 0.509 on macro F1, which balances precision and recall within each outcome and gives all three outcomes equal weight. Always predicting graduation scored 0.222. The model identified 145 of the 284 students who dropped out. Using its predictions alone to decide whom to contact would therefore miss nearly half the students an adviser hoped to reach.
 
 # Introduction
 
@@ -35,163 +33,15 @@ We use the public *Predict Students’ Dropout and Academic Success* dataset. Ea
 
 ## Data acquisition and computational setup
 
-We used Python for the analysis, pandas to organize the records, scikit-learn to partition the data, and Matplotlib to draw the figures. The code downloads the original archive from the University of California, Irvine (UCI) Machine Learning Repository, saves its CSV file in the project’s raw-data directory and reads its semicolon-delimited fields. [1](#ref-data)
-
-```{python}
-import os
-from io import BytesIO
-from pathlib import Path
-from urllib.request import urlopen
-from zipfile import ZipFile
-
-import matplotlib.pyplot as plt
-from matplotlib.ticker import PercentFormatter
-import pandas as pd
-from IPython.display import HTML, display
-from sklearn.compose import ColumnTransformer
-from sklearn.model_selection import train_test_split, StratifiedKFold, cross_validate, GridSearchCV
-from sklearn.preprocessing import OneHotEncoder, StandardScaler
-from sklearn.dummy import DummyClassifier
-from sklearn.linear_model import LogisticRegression
-from sklearn.pipeline import make_pipeline
-from sklearn.metrics import f1_score, ConfusionMatrixDisplay, accuracy_score, classification_report, precision_score, recall_score
-
-work_dir = Path.cwd()
-project_env = os.environ.get("QUARTO_PROJECT_DIR")
-if project_env:
-    project_root = Path(project_env).resolve()
-elif work_dir.name in {"reports", "analysis", "src"}:
-    project_root = work_dir.parent
-else:
-    project_root = work_dir
-```
-
-```{python}
-url = ("https://archive.ics.uci.edu/static/public/697/"
-    "predict+students+dropout+and+academic+success.zip"
-)
-raw_path = project_root / "data" / "raw" / "data.csv"
-raw_path.parent.mkdir(parents=True, exist_ok=True)
-
-with urlopen(url, timeout=30) as response:
-    archive = BytesIO(response.read())
-
-with ZipFile(archive) as dataset_zip:
-    raw_path.write_bytes(dataset_zip.read("data.csv"))
-
-students = pd.read_csv(raw_path, sep=";")
-```
+We used Python for the analysis, pandas to organize the records, scikit-learn to partition the data, and Matplotlib to draw the figures. The download script extracted the original semicolon-delimited CSV from the UCI Machine Learning Repository archive. The preparation, exploration and modeling scripts produced the data partitions, figures and tables used here. [1](#ref-data)
 
 ## Training and test split
 
-We first split the 4,424 raw records into 80% training and 20% test data, stratifying by outcome so both partitions retain similar class proportions. A fixed random seed reproduces the split. We then removed the 12 semester-performance columns from both partitions and trimmed whitespace from the column names. This left 24 candidate predictors and the target. We saved the processed partitions separately. All exploratory comparisons below use the training partition.
-
-```{python}
-train, test = train_test_split(
-    students,
-    test_size=0.20,
-    random_state=522,
-    stratify=students["Target"],
-)
-
-semester_columns = train.columns[
-    train.columns.str.startswith(("Curricular units 1st sem", "Curricular units 2nd sem"))
-]
-train = train.drop(columns=semester_columns).rename(columns=str.strip)
-test = test.drop(columns=semester_columns).rename(columns=str.strip)
-
-processed_dir = project_root / "data" / "processed"
-processed_dir.mkdir(parents=True, exist_ok=True)
-
-train.to_csv(processed_dir / "train.csv", index=False)
-test.to_csv(processed_dir / "test.csv", index=False)
-```
+The preparation script trimmed whitespace from the column names, checked the raw records and retained 24 candidate predictors plus the outcome. This excluded 12 semester-performance variables recorded after enrollment. We stratified the 4,424 students by outcome and used seed 522 to assign 3,539 students to training and 885 to testing. All exploratory comparisons use the training partition.
 
 ## Exploratory analysis
 
 We counted outcomes, checked missing values and duplicate records, and used the source dictionary to interpret numeric category codes. Most students enrolled in their late teens or early twenties. The median age was 20 years, but a few much older entrants, with ages reaching 70, pulled the mean up to 23.1 years. We therefore report the median, which describes the middle student and is less sensitive to extreme ages. For both age and admission grade, we compare each outcome group's median and interquartile range (the middle 50% of students). For application route, program and financial status, we calculated percentages within each subgroup and reported its size. This matters because program enrollments range from eight to several hundred training students. We used these comparisons to propose features for classification. [1](#ref-data)
-
-```{python}
-from io import StringIO
-from xml.etree import ElementTree as ET
-
-def add_tip(artist, details, text):
-    """Associate one plotted mark with its tooltip text."""
-    key = f"mark-{len(details)}"
-    artist.set_gid(key)
-    details[key] = text
-
-def display_interactive_figure(fig, details, description):
-    """Embed the figure and its tooltips directly in the HTML report."""
-    buffer = StringIO()
-    with plt.rc_context({"svg.fonttype": "none"}):
-        fig.savefig(buffer, format="svg", bbox_inches="tight")
-    plt.close(fig)
-    ns = "http://www.w3.org/2000/svg"
-    ET.register_namespace("", ns)
-    ET.register_namespace("xlink", "http://www.w3.org/1999/xlink")
-    svg = ET.fromstring(buffer.getvalue())
-    svg.attrib.update({"role": "group", "aria-label": description})
-    seen = set()
-    for group in svg.iter(f"{{{ns}}}g"):
-        key = group.attrib.pop("id", None)
-        if key in details:
-            text = details[key]
-            group.attrib.update({"class": "chart-mark", "role": "img", "aria-label": text,
-                                 "tabindex": "-1" if text in seen else "0"})
-            seen.add(text)
-    markup = ET.tostring(svg, encoding="unicode")
-    display(HTML('<div class="interactive-figure">' + markup + """
-      <span class="chart-tooltip" aria-hidden="true" hidden></span>
-      <style>
-        .interactive-figure svg { max-width: 100%; height: auto; }
-        .interactive-figure svg text { pointer-events: none; }
-        .interactive-figure .chart-mark { cursor: help; }
-        .interactive-figure .chart-mark:focus-visible { outline: 2px solid #23547d; }
-        .chart-tooltip { position: fixed; z-index: 1000; pointer-events: none;
-          max-width: min(22rem, 90vw); padding: .4rem .65rem; background: #172735;
-          color: white; border-radius: .3rem; font: 0.9rem/1.4 system-ui; }
-      </style>
-      <script>
-        (() => {
-          const chart = document.currentScript.parentElement;
-          const tip = chart.querySelector(".chart-tooltip");
-          function show(event) {
-            const mark = event.target.closest(".chart-mark");
-            if (!mark) { tip.hidden = true; return; }
-            const box = mark.getBoundingClientRect();
-            const x = event.clientX ?? (box.left + box.width / 2);
-            const y = event.clientY ?? (box.top + box.height / 2);
-            tip.textContent = mark.getAttribute("aria-label");
-            tip.hidden = false;
-            tip.style.left = Math.max(4, Math.min(x + 12, innerWidth - tip.offsetWidth - 4)) + "px";
-            tip.style.top = (y + 14 + tip.offsetHeight < innerHeight
-              ? y + 14 : Math.max(4, y - tip.offsetHeight - 8)) + "px";
-          }
-          for (const event of ["pointerover", "pointermove", "click", "focusin"])
-            chart.addEventListener(event, show);
-          for (const event of ["pointerleave", "focusout"])
-            chart.addEventListener(event, () => { tip.hidden = true; });
-          chart.addEventListener("keydown", event => {
-            if (event.key === "Escape") tip.hidden = true;
-          });
-          document.addEventListener("pointerdown", event => {
-            if (!chart.contains(event.target)) tip.hidden = true;
-          });
-        })();
-      </script>
-    </div>"""))
-
-eda = train
-classes = ["Dropout", "Enrolled", "Graduate"]
-colors = ["#AD4824", "#49658D", "#167361"]
-
-def outcome_mix(groups, outcomes):
-    counts = pd.crosstab(groups, outcomes).reindex(columns=classes, fill_value=0)
-    sizes = counts.sum(axis=1)
-    percentages = counts.div(sizes, axis=0).mul(100)
-    return percentages.assign(Students=sizes)
-```
 
 ## Model and evaluation
 
@@ -199,30 +49,13 @@ def outcome_mix(groups, outcomes):
 
 We selected five predictors based on enrollment timing and the comparisons in the training data. Program and application route capture differences in how students enter higher education. Age and admission grade allow the model to examine differences among students who enter through the same route. We also included the scholarship indicator, assuming it reflects the student's status at enrollment. We excluded debt and fee status because the dates of those records are uncertain.
 
-For logistic regression, we use a separate indicator for each program and application route because their numeric codes identify categories. We standardize age and admission grade so their different units do not determine the strength of regularization. Scholarship status already uses a binary indicator. The preprocessor is defined here for use inside the model pipeline, where it can learn categories, means, and standard deviations using only the training portion of each cross-validation fold. [3](#ref-validation)
-
-```{python}
-categorical_features = ["Course", "Application mode"]
-numeric_features = ["Age at enrollment", "Admission grade"]
-binary_features = ["Scholarship holder"]
-predictors = categorical_features + numeric_features + binary_features
-
-X_train, y_train = train[predictors], train["Target"]
-X_test, y_test = test[predictors], test["Target"]
-
-preprocessor = ColumnTransformer([
-    ("categorical", OneHotEncoder(handle_unknown="ignore"), categorical_features),
-    ("numeric", StandardScaler(), numeric_features),
-    ("binary", "passthrough", binary_features),
-])
-```
+For logistic regression, we use a separate indicator for each program and application route because their numeric codes identify categories. We standardize age and admission grade so their different units do not determine the strength of regularization. Scholarship status already uses a binary indicator. The modeling script fit the preprocessor inside each cross-validation fold so that its categories, means and standard deviations came only from that fold’s training observations. [3](#ref-validation)
 
 ### Classifiers, tuning and evaluation
 
 We selected a logistic regression classifier as our model for this problem as it natively models all three outcomes, has interpretable coefficients, and is less likely to overfit with only five predictors. We chose to compare the performance of the logistic regression classifier with a baseline model which always predicts the most common class, in this case being Graduate. Each of the baseline model and the logistic regression classifier are passed through a pipeline which includes the pre-processing. Then, cross-validation is completed on training data with 5 folds. This allows us to compare a logistic regression classifier with the baseline model without evaluating on the test set, and shows how metrics change between samples of students. We can progress to tuning the model now that we have a baseline model and a default logistic regression classifier cross-validated.
 
-We use F1 to evaluate the models since the classes are unbalanced, and using accuracy alone would be misleading when comparing with the baseline. Macro F1 was used to average the class-specific scores since it gives equal weight to each class. In our problem, the models ability to predict each class is important so using macro F1 is fitting. [4](#ref-f1) The model was tuned using a grid search with 5-fold cross validation since we only had 2 hyper-parameters to tune: C (regularization, 0.001-100), and class weighting. The model with hyper-parameters which optimize the macro F1 score is selected. The test set was held out for the entirety of the model building process, and after the model is finalized, it is refit (during grid search automatically) on all of the training data and evaluated using the test data.
-
+We use F1 to evaluate the models since the classes are unbalanced, and using accuracy alone would be misleading when comparing with the baseline. Macro F1 was used to average the class-specific scores since it gives equal weight to each class. In our problem, the model’s ability to predict each class is important so using macro F1 is fitting. [4](#ref-f1) The grid search used five-fold cross-validation to tune the inverse regularization strength C (0.001 to 100) and class weighting. The model with hyper-parameters which optimize the macro F1 score is selected. The test set was held out for the entirety of the model building process, and after the model is finalized, it is refit (during grid search automatically) on all of the training data and evaluated using the test data.
 
 # Results
 
@@ -233,134 +66,26 @@ We use F1 to evaluate the models since the classes are unbalanced, and using acc
 **Table 1. Size and completeness of the training data. The last two rows count explicit “unknown” codes in the source data dictionary.**
 
 ```{python}
-profile = pd.DataFrame({
-    "Training-data check": [
-        "Student records", "Candidate predictors", "Empty cells", "Exact duplicate rows",
-        "Unknown maternal qualification", "Unknown paternal qualification",
-    ],
-    "Count": [
-        len(eda), eda.drop(columns="Target").shape[1], eda.isna().sum().sum(),
-        eda.duplicated().sum(), eda["Mother's qualification"].eq(34).sum(),
-        eda["Father's qualification"].eq(34).sum(),
-    ],
-})
-display(HTML(profile.to_html(index=False, formatters={"Count": "{:,}".format})))
+import pandas as pd
+
+pd.read_csv("results/eda_training_profile.csv")
 ```
 
 Table 1 shows why a simple missing-value check tells only part of the story. All cells have a recorded value, yet for 101 students the value for maternal qualification explicitly means “unknown.” We retain this category. We also read program and application route codes as names of categories, since the distance between two codes has no academic interpretation.
 
 ### How common was each academic outcome?
 
-::: {#fig-outcomes}
-
-```{python}
-counts = eda["Target"].value_counts().reindex(classes)
-shares = 100 * counts / counts.sum()
-fig, ax = plt.subplots(figsize=(8.2, 2.8), layout="constrained")
-details = {}
-bars = ax.barh(classes, shares, color=colors, height=0.58)
-for pos, (share, count) in enumerate(zip(shares, counts)):
-    add_tip(bars[pos], details,
-            f"{classes[pos]}. {count:,} of {counts.sum():,} training students ({share:.1f}%).")
-    ax.text(share + 1, pos, f"{share:.1f}%  ({count:,})", va="center")
-ax.invert_yaxis()
-ax.set_xlim(0, 64)
-ax.set_xticks([0, 10, 20, 30, 40, 50, 60])
-ax.xaxis.set_major_formatter(PercentFormatter(100, decimals=0))
-ax.set_xlabel("Share of all training students")
-ax.spines[["top", "right", "left"]].set_visible(False)
-ax.tick_params(axis="y", length=0)
-display_interactive_figure(fig, details, "Of the training students, 32.1 percent dropped out, 17.9 percent remained enrolled, and 49.9 percent graduated.")
-```
-
-Academic status at the end of the normal program duration. Each bar gives the percentage and number of students out of 3,539.
-
-:::
-
-Hover over a mark, tap it, or use the Tab key to read its exact values in any figure.
+![Academic status at the end of the normal program duration. Each bar gives the count and percentage of the 3,539 training students.](../results/eda_outcomes.png){#fig-outcomes}
 
 In @fig-outcomes, 1,767 students graduated, 1,137 dropped out and 635 were still enrolled. Always predicting graduation would get 49.9% of the training records right while missing every student who dropped out or remained enrolled. An adviser therefore needs information that helps distinguish all three groups. Admission grade and age are two natural places to start.
 
 ### Do admission grades or ages differ across the three outcomes?
 
-::: {#fig-entry}
-
-```{python}
-fig, axes = plt.subplots(1, 2, figsize=(8.2, 3.0), layout="constrained")
-details = {}
-for ax, measure, label in zip(
-    axes,
-    ["Age at enrollment", "Admission grade"],
-    ["Age at enrollment (years)", "Admission grade (points out of 200)"],
-):
-    stats = eda.groupby("Target")[measure].quantile([0.25, 0.5, 0.75]).unstack().loc[classes]
-    for position, (outcome, row) in enumerate(stats.iterrows()):
-        line, = ax.plot([row[0.25], row[0.75]], [position, position], lw=7,
-                color=colors[position], solid_capstyle="round", alpha=0.6)
-        dot = ax.scatter(row[0.5], position, color=colors[position], s=65,
-                   edgecolor="white", linewidth=1, zorder=3)
-        text = (f"{outcome}, {label}. Median {row[0.5]:g}. "
-                f"Middle 50% from {row[0.25]:g} to {row[0.75]:g}.")
-        add_tip(line, details, text)
-        add_tip(dot, details, text)
-    ax.set_yticks(range(3), classes)
-    ax.set_ylim(2.5, -0.5)
-    ax.set_xlabel(label)
-    ax.grid(axis="x", alpha=0.2)
-    ax.spines[["top", "right", "left"]].set_visible(False)
-display_interactive_figure(fig, details, "Median entry ages range from 19 to 23 across outcomes. Median admission grades cluster near 125, with substantial overlap in the middle halves.")
-```
-
-Age and admission grade by outcome. Dots mark medians and thick lines span the middle 50% of students. The colors follow the labeled rows in each panel, with orange for dropout, blue for continued enrollment and green for graduation.
-
-:::
+![Age at enrollment and admission grade by outcome. Dots mark the medians and the lines span the middle 50% of students in each group.](../results/eda_entry_intervals.png){#fig-entry}
 
 The median-and-interval plot (@fig-entry) shows where the middle half of each group falls. How far do ages and grades extend beyond that middle half?
 
-::: {#fig-entry-box}
-
-```{python}
-fig, axes = plt.subplots(1, 2, figsize=(8.2, 3.3), layout="constrained")
-details = {}
-for ax, measure, label in zip(
-    axes,
-    ["Age at enrollment", "Admission grade"],
-    ["Age at enrollment (years)", "Admission grade (points out of 200)"],
-):
-    samples = [eda.loc[eda["Target"].eq(outcome), measure] for outcome in classes]
-    boxes = ax.boxplot(
-        samples, orientation="horizontal", patch_artist=True, whis=1.5, widths=0.55,
-        medianprops={"color": "black", "linewidth": 1.7},
-        showfliers=False,  # Draw repeated outlying values once and report their frequency.
-    )
-    for i, (box, color, values) in enumerate(zip(boxes["boxes"], colors, samples)):
-        outcome = classes[i]
-        q1, median, q3 = values.quantile([0.25, 0.5, 0.75])
-        whiskers = boxes["whiskers"][2*i:2*i+2]
-        low, high = [line.get_xdata()[-1] for line in whiskers]
-        text = (f"{outcome}, {label}. Median {median:g}. Middle 50% from {q1:g} to {q3:g}. "
-                f"Whiskers from {low:g} to {high:g}. Group size {len(values):,}.")
-        for artist in [box, boxes["medians"][i], *whiskers, *boxes["caps"][2*i:2*i+2]]:
-            add_tip(artist, details, text)
-        outside = values[(values < low) | (values > high)].value_counts().sort_index()
-        for value, count in outside.items():
-            point, = ax.plot(value, i + 1, "o", markersize=3, markerfacecolor="none",
-                             markeredgecolor="black", alpha=0.5)
-            noun = "student" if count == 1 else "students"
-            add_tip(point, details, f"{outcome}, {label}. {value:g} ({count} {noun}).")
-        box.set_facecolor(color)
-        box.set_alpha(0.65)
-    ax.set_yticks(range(1, len(classes) + 1), classes)
-    ax.invert_yaxis()
-    ax.set_xlabel(label)
-    ax.grid(axis="x", alpha=0.2)
-    ax.spines[["top", "right", "left"]].set_visible(False)
-display_interactive_figure(fig, details, "All three outcome groups have older entrants beyond the upper age whisker. Admission grade boxes overlap across the three groups.")
-```
-
-Enrollment age and admission grade by outcome in the training set. The line inside each box is the median. Boxes span the middle 50%, and whiskers reach the most extreme observed values within 1.5 interquartile ranges of the box. Each point beyond a whisker marks a distinct observed value. Its tooltip gives the number of students at that value.
-
-:::
+![Age at enrollment and admission grade by outcome. The black line marks the median and the box spans the middle 50%. Whiskers extend to the most extreme observed values within 1.5 interquartile ranges of the box. Points show observations beyond the whiskers.](../results/eda_entry_boxplots.png){#fig-entry-box}
 
 In @fig-entry-box, older entrants appear beyond the upper age whisker in every outcome group. Even among graduates, whose median entry age was 19, the oldest entrant was 62. The admission grade boxes overlap substantially across all three outcomes.
 
@@ -370,47 +95,7 @@ Age shows a clearer difference. The median entry ages were 23, 20 and 19 years f
 
 ### How does the difference between application routes change among older entrants?
 
-::: {#fig-route}
-
-```{python}
-route_rows = []
-for population, frame in [("All ages", eda), ("Age 24 and older", eda.loc[eda["Age at enrollment"] >= 24])]:
-    is_over_23_route = frame["Application mode"].eq(39)
-    for label, mask in [("Over-23 route", is_over_23_route), ("Other routes", ~is_over_23_route)]:
-        outcomes = frame.loc[mask, "Target"]
-        dropouts = outcomes.eq("Dropout").sum()
-        route_rows.append([population, label, len(outcomes), dropouts, round(100 * dropouts / len(outcomes), 1)])
-
-routes = pd.DataFrame(route_rows, columns=["Population", "Route", "Students", "Dropouts", "Share"])
-fig, ax = plt.subplots(figsize=(8.2, 3.4), layout="constrained")
-bar_details = {}
-for offset, name, color in [(-0.18, "Over-23 route", "#325563"), (0.18, "Other routes", "#8495AA")]:
-    group = routes[routes["Route"] == name]
-    positions = [i + offset for i in range(len(group))]
-    bars = ax.barh(positions, group["Share"], height=0.30, color=color, label=name)
-    for bar, y, row in zip(bars, positions, group.itertuples()):
-        key = f"route-{row.Index}"
-        bar.set_gid(key)
-        bar_details[key] = (
-            f"{row.Population}, {name}. {row.Dropouts:,} of {row.Students:,} students "
-            f"dropped out ({row.Share:.1f}%)."
-        )
-        ax.text(row.Share + 0.9, y, f"{row.Share:.1f}%  ({row.Students:,})", va="center", fontsize=10)
-ax.set_yticks([0, 1], ["All ages", "Age 24 and older"])
-ax.invert_yaxis()
-ax.set_xlim(0, 73)
-ax.set_xticks([0, 10, 20, 30, 40, 50, 60])
-ax.xaxis.set_major_formatter(PercentFormatter(100, decimals=0))
-ax.set_xlabel("Share who dropped out within each group")
-ax.legend(loc="lower left", bbox_to_anchor=(0, 1), frameon=False, ncol=2)
-ax.spines[["top", "right", "left"]].set_visible(False)
-ax.tick_params(axis="y", length=0)
-display_interactive_figure(fig, bar_details, "Dropout shares by application route and age group.")
-```
-
-Dropout share within each application route, first across all ages and then among students aged 24 or older. Parentheses give the size of each group. The second comparison uses a subset of the first.
-
-:::
+![Dropout percentage by application route across all ages and among students aged 24 or older. Labels show the percentage and size of each group. The age-restricted comparison uses a subset of the same students.](../results/eda_application_routes.png){#fig-route}
 
 Across all ages, 56.1% of students entering through the over-23 route dropped out, compared with 26.9% through other routes (@fig-route). But those two groups draw from different age ranges. All 631 students on the over-23 route were at least 24. When we apply the same age restriction to other routes, 375 students remain and their dropout share rises to 52.0%.
 
@@ -418,49 +103,7 @@ The observed gap falls from **29.2 to 4.1 percentage points**. That gives us a r
 
 ### What can two programs with similar dropout shares tell us about continued enrollment?
 
-::: {#fig-programs}
-
-```{python}
-program_names = {
-    33: "Biofuel Production Technologies", 171: "Animation and Multimedia Design",
-    8014: "Social Service (evening)", 9003: "Agronomy", 9070: "Communication Design",
-    9085: "Veterinary Nursing", 9119: "Informatics Engineering", 9130: "Equine studies",
-    9147: "Management", 9238: "Social Service", 9254: "Tourism", 9500: "Nursing",
-    9556: "Oral Hygiene", 9670: "Advertising and Marketing Management",
-    9773: "Journalism and Communication", 9853: "Basic Education", 9991: "Management (evening)",
-}
-programs = outcome_mix(eda["Course"].map(program_names), eda["Target"]).sort_values("Students", ascending=False)
-fig, ax = plt.subplots(figsize=(9.7, 7.7), layout="constrained")
-labels = [f"{name}  ({int(n):,})" for name, n in programs["Students"].items()]
-left = pd.Series(0.0, index=programs.index)
-program_counts = pd.crosstab(eda["Course"].map(program_names), eda["Target"])
-bar_details = {}
-for outcome, color in zip(classes, colors):
-    widths = programs[outcome]
-    bars = ax.barh(labels, widths, left=left, color=color, label=outcome, height=0.72)
-    for y, (bar, program, start, width) in enumerate(zip(bars, programs.index, left, widths)):
-        key = f"program-{y}-{outcome}"
-        bar.set_gid(key)
-        bar_details[key] = (
-            f"{program}, {outcome}. {program_counts.loc[program, outcome]:,} of "
-            f"{programs.loc[program, 'Students']:,} students ({width:.1f}%)."
-        )
-        if width >= 6:
-            ax.text(start + width / 2, y, f"{width:.0f}", ha="center", va="center", color="white", fontsize=9)
-    left = left + widths
-ax.set_xlim(0, 100)
-ax.invert_yaxis()
-ax.xaxis.set_major_formatter(PercentFormatter(100))
-ax.set_xlabel("Share of students in each program")
-ax.legend(loc="lower center", bbox_to_anchor=(0.5, 1), ncol=3, frameon=False)
-ax.tick_params(axis="y", length=0, labelsize=9)
-ax.spines[["top", "right", "left"]].set_visible(False)
-display_interactive_figure(fig, bar_details, "Academic outcomes within each program.")
-```
-
-Percentage of students in each outcome within each program. Each row represents 100% of a program’s training students. Labels give the group size. Displayed percentages are rounded.
-
-:::
+![Academic outcomes within each program. Each bar represents 100% of the training students in that program. Program labels give group sizes.](../results/eda_programs.png){#fig-programs}
 
 Evening Management and Informatics Engineering look almost identical if we compare only dropout, at **53.8% and 53.2%** (@fig-programs). The difference emerges when we ask where the rest of their students were at the cutoff. In Informatics Engineering, 36.9% were still enrolled and 9.9% had graduated. In Evening Management, 21.0% were still enrolled and 25.2% had graduated. That distinction is precisely what the three-class prediction question preserves.
 
@@ -471,29 +114,14 @@ Nursing provides a useful reference, with 71.4% of 622 students graduating. At t
 **Table 2. Academic outcomes within each recorded financial status. Each pair of rows describes the full training set. Percentages across a row may differ slightly from 100 because of rounding.**
 
 ```{python}
-financial_tables = []
-for column, labels in [
-    ("Tuition fees up to date", {0: "Fees outstanding", 1: "Fees current"}),
-    ("Debtor", {0: "No recorded debt", 1: "Recorded debt"}),
-    ("Scholarship holder", {0: "No scholarship", 1: "Scholarship holder"}),
-]:
-    mix = outcome_mix(eda[column], eda["Target"]).rename(index=labels)
-    financial_tables.append(mix)
-financial = pd.concat(financial_tables)[["Students", *classes]].round(1)
-
-financial.index.name = "Recorded status"
-financial = financial.reset_index().rename(columns={
-    "Dropout": "Dropped out (%)", "Enrolled": "Still enrolled (%)", "Graduate": "Graduated (%)"
-})
-display(HTML(financial.to_html(index=False, float_format=lambda x: f"{x:.1f}",
-                               formatters={"Students": "{:,}".format})))
+pd.read_csv("results/eda_financial_summary.csv").round(1)
 ```
 
 Table 2 shows that 88.2% of students with outstanding fees dropped out, compared with 24.7% of those whose fees were current. Reading across the scholarship rows reveals a different pattern. Graduation was recorded for 75.5% of scholarship holders and 41.4% of students without a scholarship. These comparisons describe associations. They cannot tell us whether paying fees or receiving a scholarship would change an individual student’s outcome.
 
 For the adviser, the decisive question is **when the status was recorded**. A balance updated after a student left could make past dropout easy to recognize without helping predict it at enrollment. The file supplies no student-level date for these financial records. That is why a large difference can justify investigating a feature while still leaving it out of the initial model.
 
-The training data suggest that program, application route, and age at enrollment are worth examining together. Students with different outcomes often had similar admission grades, so the value of grade alongside those other predictors remains a question for model validation. We included all four predictors in the model, along with scholarship status, which was known at enrollment. We excluded debt and tuition-payment status because we could not confirm when those values were recorded.
+The training data suggest that program, application route, and age at enrollment are worth examining together. Students with different outcomes often had similar admission grades, so the value of grade alongside those other predictors remains a question for model validation. We included all four predictors in the model, along with scholarship status, which we assumed was recorded at enrollment. We excluded debt and tuition-payment status because we could not confirm when those values were recorded.
 
 ## Hyper-parameter tuning and cross-validation
 
@@ -502,85 +130,15 @@ We first compared different hyper parameters of C (regularization) and class wei
 **Table 3. Grid search results for Logistic Regression ordered by macro F1 across 5 CV folds.**
 
 ```{python}
-# define cv
-cv = 5
-
-# helper function for cross validation
-def mean_std_cross_val_scores(model, X, y, **kwargs):
-  scores = pd.DataFrame(cross_validate(model, X, y, **kwargs))
-  summary = pd.concat([
-    scores.mean().add_suffix("_mean"),
-    scores.std(ddof=0).add_suffix("_std")
-  ])
-  return summary
-
-# chosen models, baseline and lr
-models = {
-  "Baseline (most frequent class)" : DummyClassifier(strategy = 'most_frequent'),
-  "Logistic Regression (default param)" : LogisticRegression(max_iter = 1000)
-}
-
-# define and build results using preprocessor and helper function
-results_dict = {}
-for name, model in models.items():
-  pipe = make_pipeline(preprocessor, model)
-  results_dict[name] = mean_std_cross_val_scores(
-    pipe, X_train, y_train, cv = cv, scoring = "f1_macro", return_train_score = True)
-    
-pipe = make_pipeline(preprocessor, models["Logistic Regression (default param)"])
-
-# define hyperparameter's to try
-param_grid = {
-  'logisticregression__C' : [0.001, 0.01, 0.1, 1, 10, 100],
-  'logisticregression__class_weight' : [None, "balanced"]
-}
-
-# only 2 hyperparameters so gridsearch, define
-search = GridSearchCV(
-  pipe,
-  param_grid,
-  cv = cv,
-  scoring = "f1_macro",
-  return_train_score = True
-)
-
-# fit the gridsearch to the training data
-search.fit(X_train, y_train)
-
-# create a results table, ranked by validation macro F1
-results = pd.DataFrame(search.cv_results_)
-cv_table = results[["rank_test_score", "param_logisticregression__C", 
-"param_logisticregression__class_weight", "mean_test_score",
-"std_test_score", "mean_train_score"]].rename(columns = {
-  "rank_test_score" : "Rank",
-  "param_logisticregression__C" : "C",
-  "param_logisticregression__class_weight" : "Class Weight",
-  "mean_test_score" : "Validation Macro F1",
-  "std_test_score" : "Validation Std",
-  "mean_train_score" : "Train Macro F1"
-}).sort_values("Rank")
-cv_table["Class Weight"] = cv_table["Class Weight"].fillna("none")
-
-cv_table.style.format(precision = 3).hide(axis = "index")
+pd.read_csv("results/model_tuning.csv").round(4)
 ```
 
-Balanced class weights gave a greater average macro F1 for every value of C than the unweighted models. Scores were similar for all values of C with balanced class weights, except for the greatest regularization of 0.001. A combination of C = 0.01 with balanced class weights gives the best performance, achieving a validation macro F1 score of 0.522.
+Balanced class weights gave a greater average macro F1 for every value of C than the unweighted models. Scores were similar for all values of C with balanced class weights, except at C = 0.001, the strongest regularization tested. A combination of C = 0.01 with balanced class weights gives the best performance, achieving a validation macro F1 score of 0.522.
 
 **Table 4. Cross-validation scores for the baseline and logistic regression models (base and tuned) on training data.**
 
 ```{python}
-# add the tuned model to results_dict
-results_dict["Logistic Regression (tuned)"] = mean_std_cross_val_scores(
-  search.best_estimator_, X_train, y_train,
-  cv = cv, scoring = "f1_macro", return_train_score = True
-)
-
-results_df = pd.DataFrame(results_dict).round(4).T[["test_score_mean", "test_score_std", "train_score_mean"]].rename(columns = {
-  "test_score_mean" : "Validation macro F1",
-  "test_score_std" : "Validation Std",
-  "train_score_mean" : "Training macro F1"
-})
-results_df.style.format(precision = 3)
+pd.read_csv("results/model_cv_scores.csv").round(4)
 ```
 
 Table 4 compares the performance of the baseline model and the default and tuned logistic regression models. The baseline model, with most frequent class prediction, reached a macro F1 of 0.222. The un-tuned logistic regression model increased this to 0.471. Further tuning of regularization and class balance brought the macro F1 score of the model to 0.522.
@@ -590,34 +148,7 @@ Table 4 compares the performance of the baseline model and the default and tuned
 **Table 5. Test performance metrics for the baseline and tuned logistic regression model.**
 
 ```{python}
-baseline = models["Baseline (most frequent class)"]
-baseline.fit(X_train, y_train)
-baseline_pred = baseline.predict(X_test)
-lr_pred = search.best_estimator_.predict(X_test)
-
-test_results = pd.DataFrame(
-  {
-    "Accuracy" : [
-      accuracy_score(y_test, baseline_pred),
-      accuracy_score(y_test, lr_pred)
-    ],
-    "Macro Precision" : [
-      precision_score(y_test, baseline_pred, average = "macro", zero_division = 0),
-      precision_score(y_test, lr_pred, average = "macro", zero_division = 0)
-    ],
-    "Macro Recall" : [
-      recall_score(y_test, baseline_pred, average = "macro"),
-      recall_score(y_test, lr_pred, average = "macro")
-    ],
-    "Macro F1" : [
-      f1_score(y_test, baseline_pred, average = "macro"),
-      f1_score(y_test, lr_pred, average = "macro")
-    ]
-  },
-  index = ["Baseline (most frequent)", "Logistic Regression (tuned)"]
-)
-
-test_results.style.format(precision = 3)
+pd.read_csv("results/model_test_scores.csv").round(3)
 ```
 
 Running the tuned model on the test data resulted in a macro F1 of 0.509, while the baseline model was 0.222 in Table 5. This result is close to the validation result of 0.522. The accuracy for the baseline model is 0.499 where the tuned logistic regression model achieved 0.546.
@@ -625,48 +156,10 @@ Running the tuned model on the test data resulted in a macro F1 of 0.509, while 
 **Table 6. Test metrics for the tuned logistic regression model by class**
 
 ```{python}
-report = classification_report(y_test, lr_pred, labels=["Dropout", "Enrolled", "Graduate"], output_dict = True)
-
-per_class_results = pd.DataFrame(report).drop(columns = ["accuracy", "macro avg", "weighted avg"]).T.rename(columns = {
-  "precision" : "Precision",
-  "recall" : "Recall",
-  "f1-score" : "F1",
-  "support" : "# students"
-  }
-)
-per_class_results["# students"] = per_class_results["# students"].astype(int)
-per_class_results.style.format(precision=3)
+pd.read_csv("results/model_per_class.csv").round(3)
 ```
 
-::: {#fig-confusion}
-
-```{python}
-from matplotlib.patches import Rectangle
-
-matrix = ConfusionMatrixDisplay.from_predictions(
-  y_test,
-  lr_pred,
-  labels = ["Dropout", "Enrolled", "Graduate"],
-  cmap = "Blues"
-)
-
-fig = matrix.figure_
-details = {}
-for i, actual in enumerate(classes):
-    total = matrix.confusion_matrix[i].sum()
-    for j, predicted in enumerate(classes):
-        count = matrix.confusion_matrix[i, j]
-        cell = Rectangle((j - 0.5, i - 0.5), 1, 1, facecolor=(1, 1, 1, 0.001),
-                         edgecolor="none", zorder=4)
-        matrix.ax_.add_patch(cell)
-        add_tip(cell, details, f"Actual {actual}, predicted {predicted}. {count} of "
-                f"{total} students with actual outcome {actual} ({100 * count / total:.1f}%).")
-display_interactive_figure(fig, details, "Confusion matrix for the tuned logistic regression model on the test students.")
-```
-
-Confusion matrix for the tuned logistic regression model on the test students.
-
-:::
+![Confusion matrix for the tuned logistic regression model on 885 held-out students. Rows show recorded outcomes and columns show predicted outcomes.](../results/model_confusion_matrix.png){#fig-confusion}
 
 The performance of the tuned model differed by the three student outcomes as shown in Table 6. For students that graduated, the model performed the strongest achieving an F1 score of 0.663. The model performed worse for dropouts and enrolled students with F1 scores of 0.508 and 0.356, respectively. Of the 442 test students that graduated, the model identified 269 of them correctly. The confusion matrix in @fig-confusion shows where the errors were concentrated. Notably, 98 of the 442 test students that graduated were predicted as dropouts and 85 of test students that dropped out were classified as enrolled. The model was able to capture 145 of 284 of the test dropouts, with a recall of 0.511.
 
