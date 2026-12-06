@@ -45,22 +45,29 @@ def mean_std_cross_val_scores(model, X, y, **kwargs):
     )
     return summary
 
+
 # Data validation checks (9-11 from Milestone 3 doc), adapted from https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/data-validation-python-pointblank.html
+
 
 def target_shares_ok(df):
     """All three outcomes are present and each is at least 10% of the rows"""
     shares = df["Target"].value_counts(normalize=True)
     return len(shares) == 3 and shares.min() >= 0.10
 
+
 def max_feature_target_corr(df):
     """The largest correlation between a predictor and an outcome."""
     features = df.drop(columns="Target")
-    return max(features.corrwith(df["Target"].eq(label).astype(int)).abs().max() for label in ["Dropout", "Enrolled", "Graduate"])
+    return max(
+        features.corrwith(df["Target"].eq(label).astype(int)).abs().max()
+        for label in ["Dropout", "Enrolled", "Graduate"]
+    )
+
 
 def max_feature_feature_corr(df):
     """The largest correlation between two features."""
-    corr = df.drop(columns = "Target").corr().abs()
-    return corr.mask(np.eye(len(corr), dtype = bool)).max().max()
+    corr = df.drop(columns="Target").corr().abs()
+    return corr.mask(np.eye(len(corr), dtype=bool)).max().max()
 
 
 @click.command()
@@ -99,13 +106,19 @@ def main(train_path, test_path, output_dir, seed):
     # Data validation function calls
 
     if not target_shares_ok(train):
-        raise click.ClickException("Check 9 failed: One of the outcomes (Dropout, Enrolled, Graduate) is missing or under 10% of the rows.")
-    
+        raise click.ClickException(
+            "Check 9 failed: One of the outcomes (Dropout, Enrolled, Graduate) is missing or under 10% of the rows."
+        )
+
     if max_feature_target_corr(train) >= 0.9:
-        raise click.ClickException("Check 10 failed: The correlation between one of the predictors and one of the outcomes exceeds the threshold of 0.9.")
+        raise click.ClickException(
+            "Check 10 failed: The correlation between one of the predictors and one of the outcomes exceeds the threshold of 0.9."
+        )
 
     if max_feature_feature_corr(train) >= 0.99:
-        raise click.ClickException("Check 11 failed: two (or more) predictors are nearly identical (correlation >= 0.99).")
+        raise click.ClickException(
+            "Check 11 failed: two (or more) predictors are nearly identical (correlation >= 0.99)."
+        )
 
     # chosen models, baseline and lr
     models = {
