@@ -444,6 +444,21 @@ def validate_records(students):
             f"{error.failure_cases.to_string(index=False)}"
         ) from error
 
+    # Valid codes can still hide a column accidentally replaced by one value.
+    # Check the full raw dataset before splitting, not small subsets.
+    constant_columns = [
+        name
+        for name in CATEGORY_VALUES
+        if students[name].nunique(dropna=False) < 2
+    ]
+
+    if constant_columns:
+        raise click.ClickException(
+            "Categorical columns must contain at least two distinct values. "
+            "Single-value columns: "
+            + ", ".join(constant_columns)
+        )
+
 
 def save_split(train, test, output_dir):
     """Write both dataframes, restoring the old split on a write error.
