@@ -27,24 +27,26 @@ def main(input_path, output_dir):
     output_dir.mkdir(parents=True, exist_ok=True)
     click.echo(f"Loaded {len(eda):,} training rows.")
 
-    profile = pd.DataFrame({
-        "Training-data check": [
-            "Student records",
-            "Candidate predictors",
-            "Empty cells",
-            "Exact duplicate rows",
-            "Unknown maternal qualification",
-            "Unknown paternal qualification",
-        ],
-        "Count": [
-            len(eda),
-            eda.drop(columns="Target").shape[1],
-            eda.isna().sum().sum(),
-            eda.duplicated().sum(),
-            eda["Mother's qualification"].eq(34).sum(),
-            eda["Father's qualification"].eq(34).sum(),
-        ],
-    })
+    profile = pd.DataFrame(
+        {
+            "Training-data check": [
+                "Student records",
+                "Candidate predictors",
+                "Empty cells",
+                "Exact duplicate rows",
+                "Unknown maternal qualification",
+                "Unknown paternal qualification",
+            ],
+            "Count": [
+                len(eda),
+                eda.drop(columns="Target").shape[1],
+                eda.isna().sum().sum(),
+                eda.duplicated().sum(),
+                eda["Mother's qualification"].eq(34).sum(),
+                eda["Father's qualification"].eq(34).sum(),
+            ],
+        }
+    )
 
     profile.to_csv(
         output_dir / "eda_training_profile.csv",
@@ -102,17 +104,14 @@ def main(input_path, output_dir):
     )
 
     entry_summary.columns = [
-        f"{measure}_{stat}"
-        for measure, stat in entry_summary.columns
+        f"{measure}_{stat}" for measure, stat in entry_summary.columns
     ]
 
     entry_summary.to_csv(output_dir / "eda_entry_summary.csv")
     click.echo("Saved entry summary.")
 
     colors = ["#325563", "#8495AA", "#538578"]
-    fig, axes = plt.subplots(
-        1, 2, figsize=(8.2, 3.0), layout="constrained"
-    )
+    fig, axes = plt.subplots(1, 2, figsize=(8.2, 3.0), layout="constrained")
 
     for ax, measure, label in zip(
         axes,
@@ -164,19 +163,14 @@ def main(input_path, output_dir):
     plt.close(fig)
     click.echo("Saved entry interval figure.")
 
-    fig, axes = plt.subplots(
-        1, 2, figsize=(8.2, 3.5), layout="constrained"
-    )
+    fig, axes = plt.subplots(1, 2, figsize=(8.2, 3.5), layout="constrained")
 
     for ax, measure, label in zip(
         axes,
         ["Age at enrollment", "Admission grade"],
         ["Age at enrollment (years)", "Admission grade (points out of 200)"],
     ):
-        groups = [
-            eda.loc[eda["Target"] == outcome, measure]
-            for outcome in classes
-        ]
+        groups = [eda.loc[eda["Target"] == outcome, measure] for outcome in classes]
 
         boxes = ax.boxplot(
             groups,
@@ -226,23 +220,23 @@ def main(input_path, output_dir):
             students = len(outcomes)
             dropouts = int(outcomes.eq("Dropout").sum())
 
-            route_rows.append({
-                "Population": population,
-                "Route": route,
-                "Students": students,
-                "Dropouts": dropouts,
-                "Dropout percentage": (
-                    100 * dropouts / students if students else float("nan")
-                ),
-            })
+            route_rows.append(
+                {
+                    "Population": population,
+                    "Route": route,
+                    "Students": students,
+                    "Dropouts": dropouts,
+                    "Dropout percentage": (
+                        100 * dropouts / students if students else float("nan")
+                    ),
+                }
+            )
 
     routes = pd.DataFrame(route_rows)
     routes.to_csv(output_dir / "eda_application_routes.csv", index=False)
     click.echo("Saved application-route summary.")
 
-    fig, ax = plt.subplots(
-        figsize=(8.2, 3.4), layout="constrained"
-    )
+    fig, ax = plt.subplots(figsize=(8.2, 3.4), layout="constrained")
 
     for offset, route, color in [
         (-0.18, "Over-23 route", "#325563"),
@@ -333,9 +327,7 @@ def main(input_path, output_dir):
 
     from textwrap import fill
 
-    fig, ax = plt.subplots(
-        figsize=(10, 10), layout="constrained"
-    )
+    fig, ax = plt.subplots(figsize=(10, 10), layout="constrained")
 
     labels = [
         f"{fill(program, width=25)}\n(n={int(students):,})"
@@ -405,9 +397,9 @@ def main(input_path, output_dir):
             {0: "No scholarship", 1: "Scholarship holder"},
         ),
     ]:
-        counts = pd.crosstab(
-            eda[column], eda["Target"]
-        ).reindex(index=[0, 1], columns=classes, fill_value=0)
+        counts = pd.crosstab(eda[column], eda["Target"]).reindex(
+            index=[0, 1], columns=classes, fill_value=0
+        )
 
         totals = counts.sum(axis=1)
         percentages = counts.div(totals.replace(0, float("nan")), axis=0) * 100
@@ -420,9 +412,9 @@ def main(input_path, output_dir):
             }
         )
         table.insert(0, "Students", totals)
-        table.insert(0, "Recorded status", [
-            status_labels[value] for value in table.index
-        ])
+        table.insert(
+            0, "Recorded status", [status_labels[value] for value in table.index]
+        )
         table.insert(0, "Variable", column)
         financial_tables.append(table)
 
@@ -432,7 +424,6 @@ def main(input_path, output_dir):
         index=False,
     )
     click.echo("Saved financial-status summary.")
-
 
 
 if __name__ == "__main__":
