@@ -83,6 +83,7 @@ The `--rm` option removes each container after its command finishes. Generated f
 
 ### 6. Validate and split the data
 
+Before splitting, the preparation script uses Pandera to check category codes and numeric ranges. Invalid values stop execution before output files are written. Category codes and grade limits follow the UCI data dictionary. Additional project plausibility bounds are 14–100 years for enrollment age, −20–30 for inflation, and −20–20 for GDP. These bounds are fixed rules, not estimated from the training or test data.
 ```sh
 docker compose run --rm analysis-env uv run python scripts/prepare_data.py --input data/raw/data.csv --output-dir data/processed --seed 522
 ```
