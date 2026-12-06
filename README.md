@@ -69,54 +69,46 @@ docker compose pull
 
 Wait for the download to finish successfully before continuing to Step 5.
 
-### 5. Render the analysis
+### 5. Download the data
 
-Render the analysis inside the container:
-
-```sh
-docker compose run --rm analysis-env uv run quarto render
-```
-
-Rendering requires internet access to download the dataset from UCI. The `--rm` option automatically removes the container after the command finishes. Generated files remain in your local repository because the project directory is mounted into the container.
-
-After rendering finishes successfully, continue to Step 6.
-
-### 6. Open the report
-
-Open `reports/student-academic-outcomes.html` in your browser to read the report. Rendering also writes the original CSV to `data/raw/data.csv` and the training and test files to `data/processed/`.
-
-For instructions on developing inside the container or changing project dependencies, see [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Reproducing the data split
-
-To prepare the data independently of the report, complete steps 1–4 above and run these commands in order from the repository root. The first command downloads the original semicolon-delimited CSV. The second checks the raw records and writes the training and test files.
+Run all commands below from the repository root, in order. Continue to the next step only when the current command succeeds.
 
 ```sh
 docker compose run --rm analysis-env uv run python scripts/download_data.py --url "https://archive.ics.uci.edu/static/public/697/predict+students+dropout+and+academic+success.zip" --output data/raw/data.csv
+```
+
+This downloads the UCI dataset and saves the original semicolon-delimited CSV to `data/raw/data.csv`. Internet access is required for this step.
+
+The `--rm` option removes each container after its command finishes. Generated files remain in your local repository because the project directory is mounted into the container.
+
+### 6. Validate and split the data
+
+```sh
 docker compose run --rm analysis-env uv run python scripts/prepare_data.py --input data/raw/data.csv --output-dir data/processed --seed 522
 ```
 
-Preparation stops if the columns, data types or outcome labels differ from the expected schema, or if any raw records are empty, incomplete or duplicated. We check duplicates before removing semester information because distinct students can share the same enrollment characteristics.
+This checks the raw records, removes semester-performance columns, and creates a stratified training/test split. With seed 522, it saves:
 
-With seed 522, the stratified split produces 3,539 rows in `data/processed/train.csv` and 885 in `data/processed/test.csv`. Each file contains 24 candidate predictors and `Target`. Use the training file for exploration and model development, and reserve the test file for final evaluation.
+- `data/processed/train.csv`: 3,539 students.
+- `data/processed/test.csv`: 885 students.
 
-## Reproduce the exploratory analysis
+Each file contains 24 candidate predictors and `Target`. Exploration and model development use the training data; the test data are reserved for final evaluation.
 
-After downloading and preparing the data using the commands above, run:
+### 7. Generate the exploratory analysis
 
 ```sh
 docker compose run --rm analysis-env uv run python scripts/eda.py --input data/processed/train.csv --output-dir results
 ```
 
-The script uses only the training data. It saves five PNG figures and six CSV tables in `results/`. Existing outputs with the same filenames are overwritten.
+The script reads only the training data and saves five figures and six tables in `results/`.
 
 Figures:
 
-- `eda_outcomes.png`: proportions of the three academic outcomes.
-- `eda_entry_intervals.png`: median and middle 50% of age and admission grade by outcome.
-- `eda_entry_boxplots.png`: age and admission-grade distributions by outcome.
-- `eda_application_routes.png`: dropout percentages by application route and age group.
-- `eda_programs.png`: outcome percentages within each program.
+- `eda_outcomes.png`
+- `eda_entry_intervals.png`
+- `eda_entry_boxplots.png`
+- `eda_application_routes.png`
+- `eda_programs.png`
 
 Tables:
 
@@ -127,11 +119,48 @@ Tables:
 - `eda_program_summary.csv`
 - `eda_financial_summary.csv`
 
-For argument descriptions, run:
+### 8. Train and evaluate the models
 
 ```sh
-docker compose run --rm analysis-env uv run python scripts/eda.py --help
+docker compose run --rm analysis-env uv run python scripts/model_outcomes.py --train data/processed/train.csv --test data/processed/test.csv --output-dir results --seed 522
 ```
+
+This fits and evaluates the baseline and logistic regression models, including cross-validation and hyperparameter tuning. It saves these outputs in `results/`:
+
+- `model_tuning.csv`
+- `model_cv_scores.csv`
+- `model_test_scores.csv`
+- `model_per_class.csv`
+- `model_confusion_matrix.png`
+
+### 9. Render the report
+
+After all four scripts finish successfully, run:
+
+```sh
+docker compose run --rm analysis-env uv run quarto render
+```
+
+The report reads the saved figures and tables. Rendering does not download the dataset, recreate the split, or fit the models.
+
+### 10. Open the report
+
+Open `reports/student-academic-outcomes.html` in your browser. Check that the figures and tables display correctly.
+
+Rerunning the scripts replaces outputs with the same filenames.
+
+### Script help
+
+To see the arguments accepted by each script, run:
+
+```sh
+docker compose run --rm analysis-env uv run python scripts/download_data.py --help
+docker compose run --rm analysis-env uv run python scripts/prepare_data.py --help
+docker compose run --rm analysis-env uv run python scripts/eda.py --help
+docker compose run --rm analysis-env uv run python scripts/model_outcomes.py --help
+```
+
+For container development, dependency updates, and report publishing, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Dependencies
 
@@ -147,7 +176,7 @@ The original data contain 4,424 student records across 17 undergraduate programs
 
 ## AI use
 
-We used AI tools for different tasks during Milestone 1. For example, we used OpenAI Codex to discuss which predictors would be available at enrollment, troubleshoot a Matplotlib warning, and explore ways to present the figures in a way that effectively communicate the findings without overwhelming the audience. Codex also suggested plotting code and wording for parts of the report and README, and checked reported scores against the model output.
+During Milestone 3, our team used AI tools to support script development, troubleshoot errors, and improve documentation. AI assistance included suggestions for moving existing analysis into command-line scripts, saving outputs, and documenting the workflow. Contributors made sure to understand and verify all AI-assisted work through code review, execution, and inspection of results. Team members make the analytical decisions and review and merge changes.
 
 Our team decided which predictors to include, how to interpret the results, and which suggested changes to keep. Team members opened the issues and pull requests, reviewed one another’s changes, and made the merge decisions. Our [AI instructions](AGENT.md) describe the tutoring approach we adopted, and our [contributor policy](CONTRIBUTING.md#ai-use-policy) explains how contributors disclose and verify AI-assisted work.
 
