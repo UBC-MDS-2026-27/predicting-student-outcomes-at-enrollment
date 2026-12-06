@@ -331,9 +331,7 @@ SEMESTER_COUNT_COLUMNS = [
     name for name in SEMESTER_COLUMNS if not name.endswith("(grade)")
 ]
 
-SEMESTER_GRADE_COLUMNS = [
-    name for name in SEMESTER_COLUMNS if name.endswith("(grade)")
-]
+SEMESTER_GRADE_COLUMNS = [name for name in SEMESTER_COLUMNS if name.endswith("(grade)")]
 
 VALIDATION_COLUMNS = {
     name: pa.Column(
@@ -447,16 +445,13 @@ def validate_records(students):
     # Valid codes can still hide a column accidentally replaced by one value.
     # Check the full raw dataset before splitting, not small subsets.
     constant_columns = [
-        name
-        for name in CATEGORY_VALUES
-        if students[name].nunique(dropna=False) < 2
+        name for name in CATEGORY_VALUES if students[name].nunique(dropna=False) < 2
     ]
 
     if constant_columns:
         raise click.ClickException(
             "Categorical columns must contain at least two distinct values. "
-            "Single-value columns: "
-            + ", ".join(constant_columns)
+            "Single-value columns: " + ", ".join(constant_columns)
         )
 
 
