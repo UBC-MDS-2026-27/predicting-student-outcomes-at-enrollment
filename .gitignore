@@ -7,3 +7,8 @@ __pycache__/
 .env
 /.quarto/
 **/*.quarto_ipynb
+data/raw/data.csv
+data/processed/*.csv
+results/
+reports/student-academic-outcomes.html
+.Rhistory
