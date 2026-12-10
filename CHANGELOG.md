@@ -26,3 +26,13 @@ inconsistent reference formatting, together with
   reference triggers a new render.
 
 [Project issue #94](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/issues/94)
+
+### One hot encode categorical predictors in checks 10 and 11
+
+@colbyy03 addressed [peer review item 1 from @rshanhluf16](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/40#issuecomment-7562991088), which our TA also asked us to fix. Checks 10 and 11 treated the numeric codes of categorical predictors such as `Course` and `Application mode` as quantities, so the Pearson correlations depended on how the categories were numbered.
+
+- Followed our TA's advice of one-hot encoding `Course` and `Application mode` with `pd.get_dummies()` before the checks (10, 11), instead of using Cramer's V as the reviewer suggested. Now, each category gets it's own 0/1 column so renumbering the categories no longer changes the result.
+- Restricted checks 10 and 11 to our models actual 5 predictors instead of using all 24 columns in the training file.
+- Confirmed that `make all` passes both checks and model results are unchanged.
+
+[Project issue #97](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/issues/97)
