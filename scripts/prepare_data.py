@@ -1,5 +1,6 @@
 """Validate the raw UCI student records and save a stratified enrollment split."""
 
+import sys
 from pathlib import Path
 from shutil import copyfile
 from tempfile import TemporaryDirectory
@@ -7,7 +8,9 @@ from tempfile import TemporaryDirectory
 import click
 import pandas as pd
 import pandera.pandas as pa
-from sklearn.model_selection import train_test_split
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from src.split_enrollment import split_enrollment
 
 # Keep the source spelling of Nacionality and the published CSV column order.
 ENROLLMENT_COLUMNS = [
@@ -520,12 +523,7 @@ def main(input_path, output_dir, seed):
         validate_records(students)
 
         enrollment = students[ENROLLMENT_COLUMNS + ["Target"]]
-        train, test = train_test_split(
-            enrollment,
-            test_size=0.20,
-            random_state=seed,
-            stratify=enrollment["Target"],
-        )
+        train, test = split_enrollment(enrollment, seed=seed)
 
         save_split(train, test, output_dir)
 

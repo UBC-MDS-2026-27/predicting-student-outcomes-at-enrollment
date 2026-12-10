@@ -15,8 +15,8 @@ data/raw/data.csv : scripts/download_data.py
 		--output data/raw/data.csv
 
 # Validate the raw data, and create the train and test set (split)
-data/processed/train.csv data/processed/test.csv : data/raw/data.csv \
-    scripts/prepare_data.py 
+data/processed/train.csv data/processed/test.csv &: data/raw/data.csv \
+    scripts/prepare_data.py src/split_enrollment.py
 	uv run python scripts/prepare_data.py \
 		--input data/raw/data.csv \
 		--output-dir data/processed \
