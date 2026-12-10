@@ -11,3 +11,18 @@
 - Added `src/check_outcome_shares.py` as a prerequisite of the model outputs in `Makefile` so editing the helper triggers a model rebuild.
 
 [Project issue #92](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/issues/92)
+
+### Cite project software and generate the report bibliography
+
+@Abbiefied addressed the TA’s feedback on missing software citations and
+inconsistent reference formatting, together with
+[peer review item 3 from @Rohan-CH](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/40#issuecomment-7538949081).
+
+- Added `reports/references.bib` and replaced the manually numbered references
+  with Quarto citations. Preserved the DOIs for the UCI dataset and its paper.
+- Cited the tools used for data preparation, modeling, visualization, testing,
+  rendering, and publishing where the report explains their roles.
+- Added the bibliography to the report rule in `Makefile` so changing a
+  reference triggers a new render.
+
+[Project issue #94](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/issues/94)

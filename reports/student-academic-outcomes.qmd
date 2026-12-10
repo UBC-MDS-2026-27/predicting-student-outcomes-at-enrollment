@@ -6,6 +6,8 @@ author:
   - "Colby Yurkiw"
   - "Ganiyat Adekunle"
   - "Rupesh Patel"
+bibliography: references.bib
+link-citations: true
 jupyter: python3
 execute:
   echo: false
@@ -27,13 +29,13 @@ An academic adviser meets a new student before the student has taken a course or
 
 **Using information available at enrollment, how well can we predict whether a student will have dropped out, still be enrolled, or have graduated by the end of their program’s normal duration?**
 
-We use the public *Predict Students’ Dropout and Academic Success* dataset. Each of the 4,424 rows represents one undergraduate student at the Polytechnic Institute of Portalegre in Portugal, across 17 programs. The source records 36 predictors covering prior education, demographics, socioeconomic conditions and academic performance. The target is their recorded academic status at the end of the program’s normal duration. A student labeled *Enrolled* was still studying at that cutoff and could graduate later. The source also contains academic performance recorded at the end of each of the first two semesters. This distinction between entry information and later observations determines which variables are eligible for an enrollment-time prediction. [1](#ref-data), [2](#ref-paper)
+We use the public *Predict Students’ Dropout and Academic Success* dataset. Each of the 4,424 rows represents one undergraduate student at the Polytechnic Institute of Portalegre in Portugal, across 17 programs. The source records 36 predictors covering prior education, demographics, socioeconomic conditions and academic performance. The target is their recorded academic status at the end of the program’s normal duration. A student labeled *Enrolled* was still studying at that cutoff and could graduate later. The source also contains academic performance recorded at the end of each of the first two semesters. This distinction between entry information and later observations determines which variables are eligible for an enrollment-time prediction [@uci; @cohort].
 
 # Methods
 
 ## Data acquisition and computational setup
 
-We used Python for the analysis, pandas to organize the records, scikit-learn to partition the data, and Matplotlib to draw the figures. The download script extracted the original semicolon-delimited CSV from the UCI Machine Learning Repository archive. The preparation, exploration and modeling scripts produced the data partitions, figures and tables used here. [1](#ref-data)
+We downloaded the original semicolon-delimited CSV from the UCI Machine Learning Repository [@uci]. The data are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We used Python and pandas to read the records and produce summary tables [@python; @pandas]. Pandera checked category codes and numeric ranges before splitting [@pandera]. We used scikit-learn to stratify the split, fit the models, and evaluate predictions [@sklearn]. The modeling script used NumPy to exclude each predictor’s correlation with itself when checking for redundant predictors [@numpy]. We drew the exploratory figures with Matplotlib [@matplotlib].
 
 ## Training and test split
 
@@ -41,7 +43,7 @@ The preparation script trimmed whitespace from the column names, checked the raw
 
 ## Exploratory analysis
 
-We counted outcomes, checked missing values and duplicate records, and used the source dictionary to interpret numeric category codes. Most students enrolled in their late teens or early twenties. The median age was 20 years, but a few much older entrants, with ages reaching 70, pulled the mean up to 23.1 years. We therefore report the median, which describes the middle student and is less sensitive to extreme ages. For both age and admission grade, we compare each outcome group's median and interquartile range (the middle 50% of students). For application route, program and financial status, we calculated percentages within each subgroup and reported its size. This matters because program enrollments range from eight to several hundred training students. We used these comparisons to propose features for classification. [1](#ref-data)
+We counted outcomes, checked missing values and duplicate records, and used the source dictionary to interpret numeric category codes. Most students enrolled in their late teens or early twenties. The median age was 20 years, but a few much older entrants, with ages reaching 70, pulled the mean up to 23.1 years. We therefore report the median, which describes the middle student and is less sensitive to extreme ages. For both age and admission grade, we compare each outcome group's median and interquartile range (the middle 50% of students). For application route, program and financial status, we calculated percentages within each subgroup and reported its size. This matters because program enrollments range from eight to several hundred training students. We used these comparisons to propose features for classification [@uci].
 
 ## Model and evaluation
 
@@ -49,13 +51,13 @@ We counted outcomes, checked missing values and duplicate records, and used the 
 
 We selected five predictors based on enrollment timing and the comparisons in the training data. Program and application route capture differences in how students enter higher education. Age and admission grade allow the model to examine differences among students who enter through the same route. We also included the scholarship indicator, assuming it reflects the student's status at enrollment. We excluded debt and fee status because the dates of those records are uncertain.
 
-For logistic regression, we use a separate indicator for each program and application route because their numeric codes identify categories. We standardize age and admission grade so their different units do not determine the strength of regularization. Scholarship status already uses a binary indicator. The modeling script fit the preprocessor inside each cross-validation fold so that its categories, means and standard deviations came only from that fold’s training observations. [3](#ref-validation)
+For logistic regression, we use a separate indicator for each program and application route because their numeric codes identify categories. We standardize age and admission grade so their different units do not determine the strength of regularization. Scholarship status already uses a binary indicator. The modeling script fit the preprocessor inside each cross-validation fold so that its categories, means and standard deviations came only from that fold’s training observations [@skcv].
 
 ### Classifiers, tuning and evaluation
 
 We selected a logistic regression classifier as our model for this problem as it natively models all three outcomes, has interpretable coefficients, and is less likely to overfit with only five predictors. We chose to compare the performance of the logistic regression classifier with a baseline model which always predicts the most common class, in this case being Graduate. Each of the baseline model and the logistic regression classifier are passed through a pipeline which includes the pre-processing. Then, cross-validation is completed on training data with 5 folds. This allows us to compare a logistic regression classifier with the baseline model without evaluating on the test set, and shows how metrics change between samples of students. We can progress to tuning the model now that we have a baseline model and a default logistic regression classifier cross-validated.
 
-We use F1 to evaluate the models since the classes are unbalanced, and using accuracy alone would be misleading when comparing with the baseline. Macro F1 was used to average the class-specific scores since it gives equal weight to each class. In our problem, the model’s ability to predict each class is important so using macro F1 is fitting. [4](#ref-f1) The grid search used five-fold cross-validation to tune the inverse regularization strength C (0.001 to 100) and class weighting. The model with hyper-parameters which optimize the macro F1 score is selected. The test set was held out for the entirety of the model building process, and after the model is finalized, it is refit (during grid search automatically) on all of the training data and evaluated using the test data.
+We use F1 to evaluate the models since the classes are unbalanced, and using accuracy alone would be misleading when comparing with the baseline. Macro F1 was used to average the class-specific scores since it gives equal weight to each class. In our problem, the model’s ability to predict each class is important so using macro F1 is fitting [@skf1]. The grid search used five-fold cross-validation to tune the inverse regularization strength C (0.001 to 100) and class weighting. The model with hyper-parameters which optimize the macro F1 score is selected. The test set was held out for the entirety of the model building process, and after the model is finalized, it is refit (during grid search automatically) on all of the training data and evaluated using the test data.
 
 # Results
 
@@ -173,9 +175,15 @@ The tuned model’s average training and validation macro F1 scores were close (
 
 A follow-up could verify scholarship award dates, add prior qualification and its grade, and compare logistic regression with a tree-based model that can capture differences across programs and entry routes. A separate question is how an adviser should use the estimated dropout probabilities. On a later cohort, we could test whether students assigned similar probabilities actually drop out at similar rates. We could then compare how many students an advising team could contact at different thresholds, how many dropouts it would reach, and how many it would miss.
 
+# Computational workflow
+
+Click provides the command-line interface to the four analysis scripts [@click]. GNU Make runs the download, preparation, exploration, modeling, and report steps in dependency order [@make]. The test suite uses pytest, and its figure checks use Pillow to open and verify the saved PNGs [@pytest; @pillow]. The team used Black to format the Milestone 3 scripts [@black].
+
+The reproducible environment uses a Rocker base image, curl to obtain Quarto during the image build, and uv to install the locked Python dependencies [@rocker; @curl; @uv]. Contributors run the container with Docker Desktop and Docker Compose [@desktop; @compose; @docker]. The contributor guide documents remote development with Positron and OpenSSH, and the Windows instructions use Git Bash [@positron; @ssh; @gitbash].
+
+The team tracks changes with Git and reviews them through GitHub pull requests [@git; @github]. GitHub Actions builds the container images and publishes them to Docker Hub, using Docker Buildx to combine the architecture-specific images under one tag [@actions; @hub; @buildx]. Quarto uses Jupyter to execute the report’s Python cells and Pandoc to produce the HTML report and its bibliography [@quarto; @jupyter; @pandoc]. GitHub Pages hosts the published report [@pages].
+
 # References
 
-1.  [Realinho, V., Vieira Martins, M., Machado, J., and Baptista, L. (2021). *Predict Students’ Dropout and Academic Success* (dataset). UCI Machine Learning Repository.]{#ref-data} [DOI 10.24432/C5MC89](https://doi.org/10.24432/C5MC89). [Dataset license (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
-2.  [Realinho, V., Machado, J., Baptista, L., and Martins, M. V. (2022). *Predicting Student Dropout and Academic Success*. Data, 7(11), 146.]{#ref-paper} [Dataset paper](https://doi.org/10.3390/data7110146)
-3.  [Scikit-learn developers. *Cross-validation*.]{#ref-validation} [User guide](https://scikit-learn.org/stable/modules/cross_validation.html)
-4.  [Scikit-learn developers. *F1 score*.]{#ref-f1} [Metric definition and averaging options](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html)
+::: {#refs}
+:::
