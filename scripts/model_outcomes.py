@@ -19,6 +19,7 @@ from sklearn.metrics import (
     precision_score,
     recall_score,
 )
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from src.check_outcome_shares import check_outcome_shares
 
@@ -50,6 +51,7 @@ def mean_std_cross_val_scores(model, X, y, **kwargs):
 
 
 # Data validation checks (9-11 from Milestone 3 doc), adapted from https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/data-validation-python-pointblank.html
+
 
 def max_feature_target_corr(df):
     """The largest correlation between a predictor and an outcome."""
@@ -101,18 +103,24 @@ def main(train_path, test_path, output_dir, seed):
 
     # Data validation function calls
 
+    # previously features + target were not ohe for pearson correlation checks. This caused variables like course code to give more weight to higher course codes (1000 vs 10).
+    # added one hot encoding to fix this, as per TA's suggestion and reviewer.
+    var_ohe = pd.get_dummies(
+        train[predictors + ["Target"]], columns=categorical_features, dtype=int
+    )
+
     if not check_outcome_shares(train):
         raise click.ClickException(
             "Check 9 failed. Training outcomes must be Dropout, Enrolled or "
             "Graduate, with no missing values and at least 10% of rows per class."
         )
 
-    if max_feature_target_corr(train) >= 0.9:
+    if max_feature_target_corr(var_ohe) >= 0.9:
         raise click.ClickException(
             "Check 10 failed: The correlation between one of the predictors and one of the outcomes exceeds the threshold of 0.9."
         )
 
-    if max_feature_feature_corr(train) >= 0.99:
+    if max_feature_feature_corr(var_ohe) >= 0.99:
         raise click.ClickException(
             "Check 11 failed: two (or more) predictors are nearly identical (correlation >= 0.99)."
         )
