@@ -33,7 +33,8 @@ results/eda_outcome_summary.csv \
 results/eda_entry_summary.csv \
 results/eda_application_routes.csv \
 results/eda_program_summary.csv \
-results/eda_financial_summary.csv : data/processed/train.csv scripts/eda.py
+results/eda_financial_summary.csv : data/processed/train.csv scripts/eda.py \
+    src/summarize_outcomes.py $(wildcard src/eda_*.py)
 	uv run python scripts/eda.py \
 		--input data/processed/train.csv \
 		--output-dir results

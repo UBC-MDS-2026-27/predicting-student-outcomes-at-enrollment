@@ -1,0 +1,7 @@
+Variable,Recorded status,Students,Dropped out (%),Still enrolled (%),Graduated (%)
+Tuition fees up to date,Fees outstanding,3,100.0,0.0,0.0
+Tuition fees up to date,Fees current,6,0.0,33.33333333333333,66.66666666666666
+Debtor,No recorded debt,6,0.0,33.33333333333333,66.66666666666666
+Debtor,Recorded debt,3,100.0,0.0,0.0
+Scholarship holder,No scholarship,4,75.0,25.0,0.0
+Scholarship holder,Scholarship holder,5,0.0,20.0,80.0
