@@ -1,6 +1,7 @@
 """Fit the baseline and tuned logistic regression models and save the results."""
 
 from pathlib import Path
+import sys
 import click
 import pandas as pd
 import numpy as np
@@ -18,6 +19,8 @@ from sklearn.metrics import (
     precision_score,
     recall_score,
 )
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from src.check_outcome_shares import check_outcome_shares
 
 categorical_features = ["Course", "Application mode"]
 numeric_features = ["Age at enrollment", "Admission grade"]
@@ -47,13 +50,6 @@ def mean_std_cross_val_scores(model, X, y, **kwargs):
 
 
 # Data validation checks (9-11 from Milestone 3 doc), adapted from https://ubc-dsci.github.io/reproducible-and-trustworthy-workflows-for-data-science/lectures/data-validation-python-pointblank.html
-
-
-def target_shares_ok(df):
-    """All three outcomes are present and each is at least 10% of the rows"""
-    shares = df["Target"].value_counts(normalize=True)
-    return len(shares) == 3 and shares.min() >= 0.10
-
 
 def max_feature_target_corr(df):
     """The largest correlation between a predictor and an outcome."""
@@ -105,9 +101,10 @@ def main(train_path, test_path, output_dir, seed):
 
     # Data validation function calls
 
-    if not target_shares_ok(train):
+    if not check_outcome_shares(train):
         raise click.ClickException(
-            "Check 9 failed: One of the outcomes (Dropout, Enrolled, Graduate) is missing or under 10% of the rows."
+            "Check 9 failed. Training outcomes must be Dropout, Enrolled or "
+            "Graduate, with no missing values and at least 10% of rows per class."
         )
 
     if max_feature_target_corr(train) >= 0.9:

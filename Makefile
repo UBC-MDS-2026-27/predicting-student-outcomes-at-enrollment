@@ -44,7 +44,7 @@ results/model_tuning.csv \
 results/model_cv_scores.csv \
 results/model_test_scores.csv \
 results/model_per_class.csv : data/processed/train.csv \
-    data/processed/test.csv scripts/model_outcomes.py
+    data/processed/test.csv scripts/model_outcomes.py src/check_outcome_shares.py
 	uv run python scripts/model_outcomes.py \
 		--train data/processed/train.csv \
 		--test data/processed/test.csv \
