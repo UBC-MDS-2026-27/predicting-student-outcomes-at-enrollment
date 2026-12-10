@@ -65,15 +65,18 @@ We use F1 to evaluate the models since the classes are unbalanced, and using acc
 
 ### What information is available for exploration?
 
-**Table 1. Size and completeness of the training data. The last two rows count explicit “unknown” codes in the source data dictionary.**
-
 ```{python}
-import pandas as pd
+#| label: tbl-training-profile
+#| tbl-cap: "Size and completeness of the training data. The last two rows count explicit “unknown” codes in the source data dictionary."
 
-pd.read_csv("results/eda_training_profile.csv")
+import pandas as pd
+from IPython.display import HTML
+
+profile = pd.read_csv("results/eda_training_profile.csv")
+HTML(profile.to_html(index=False))
 ```
 
-Table 1 shows why a simple missing-value check tells only part of the story. All cells have a recorded value, yet for 101 students the value for maternal qualification explicitly means “unknown.” We retain this category. We also read program and application route codes as names of categories, since the distance between two codes has no academic interpretation.
+@tbl-training-profile shows why a simple missing-value check tells only part of the story. All cells have a recorded value, yet for 101 students the value for maternal qualification explicitly means “unknown.” We retain this category. We also read program and application route codes as names of categories, since the distance between two codes has no academic interpretation.
 
 ### How common was each academic outcome?
 
@@ -113,13 +116,15 @@ Nursing provides a useful reference, with 71.4% of 622 students graduating. At t
 
 ### Which financial differences are large enough to investigate, and when were they observable?
 
-**Table 2. Academic outcomes within each recorded financial status. Each pair of rows describes the full training set. Percentages across a row may differ slightly from 100 because of rounding.**
-
 ```{python}
-pd.read_csv("results/eda_financial_summary.csv").round(1)
+#| label: tbl-financial-status
+#| tbl-cap: "Academic outcomes within each recorded financial status. Each pair of rows describes the full training set. Percentages across a row may differ slightly from 100 because of rounding."
+
+finances = pd.read_csv("results/eda_financial_summary.csv").round(1)
+HTML(finances.to_html(index=False))
 ```
 
-Table 2 shows that 88.2% of students with outstanding fees dropped out, compared with 24.7% of those whose fees were current. Reading across the scholarship rows reveals a different pattern. Graduation was recorded for 75.5% of scholarship holders and 41.4% of students without a scholarship. These comparisons describe associations. They cannot tell us whether paying fees or receiving a scholarship would change an individual student’s outcome.
+@tbl-financial-status shows that 88.2% of students with outstanding fees dropped out, compared with 24.7% of those whose fees were current. Reading across the scholarship rows reveals a different pattern. Graduation was recorded for 75.5% of scholarship holders and 41.4% of students without a scholarship. These comparisons describe associations. They cannot tell us whether paying fees or receiving a scholarship would change an individual student’s outcome.
 
 For the adviser, the decisive question is **when the status was recorded**. A balance updated after a student left could make past dropout easy to recognize without helping predict it at enrollment. The file supplies no student-level date for these financial records. That is why a large difference can justify investigating a feature while still leaving it out of the initial model.
 
@@ -127,51 +132,59 @@ The training data suggest that program, application route, and age at enrollment
 
 ## Hyper-parameter tuning and cross-validation
 
-We first compared different hyper parameters of C (regularization) and class weight on the logistic regression model. Table 3 shows the mean validation and training macro F1 scores for each combination of settings in the grid search.
-
-**Table 3. Grid search results for Logistic Regression ordered by macro F1 across 5 CV folds.**
+We first compared different hyper parameters of C (regularization) and class weight on the logistic regression model. @tbl-model-tuning shows the mean validation and training macro F1 scores for each combination of settings in the grid search.
 
 ```{python}
-pd.read_csv("results/model_tuning.csv").round(4)
+#| label: tbl-model-tuning
+#| tbl-cap: "Logistic regression tuning results ranked by mean validation macro F1 across five folds."
+
+tuning = pd.read_csv("results/model_tuning.csv").round(4)
+HTML(tuning.to_html(index=False))
 ```
 
 Balanced class weights gave a greater average macro F1 for every value of C than the unweighted models. Scores were similar for all values of C with balanced class weights, except at C = 0.001, the strongest regularization tested. A combination of C = 0.01 with balanced class weights gives the best performance, achieving a validation macro F1 score of 0.522.
 
-**Table 4. Cross-validation scores for the baseline and logistic regression models (base and tuned) on training data.**
-
 ```{python}
-pd.read_csv("results/model_cv_scores.csv").round(4)
+#| label: tbl-model-cv
+#| tbl-cap: "Cross-validation scores for the baseline and logistic regression models (base and tuned) on training data."
+
+cv_scores = pd.read_csv("results/model_cv_scores.csv").round(4)
+HTML(cv_scores.to_html(index=False))
 ```
 
-Table 4 compares the performance of the baseline model and the default and tuned logistic regression models. The baseline model, with most frequent class prediction, reached a macro F1 of 0.222. The un-tuned logistic regression model increased this to 0.471. Further tuning of regularization and class balance brought the macro F1 score of the model to 0.522.
+@tbl-model-cv compares the performance of the baseline model and the default and tuned logistic regression models. The baseline model, with most frequent class prediction, reached a macro F1 of 0.222. The un-tuned logistic regression model increased this to 0.471. Further tuning of regularization and class balance brought the macro F1 score of the model to 0.522.
 
 ## Held-out test performance
 
-**Table 5. Test performance metrics for the baseline and tuned logistic regression model.**
-
 ```{python}
-pd.read_csv("results/model_test_scores.csv").round(3)
+#| label: tbl-model-test
+#| tbl-cap: "Test performance metrics for the baseline and tuned logistic regression model."
+
+test_scores = pd.read_csv("results/model_test_scores.csv").round(3)
+HTML(test_scores.to_html(index=False))
 ```
 
-Running the tuned model on the test data resulted in a macro F1 of 0.509, while the baseline model was 0.222 in Table 5. This result is close to the validation result of 0.522. The accuracy for the baseline model is 0.499 where the tuned logistic regression model achieved 0.546.
-
-**Table 6. Test metrics for the tuned logistic regression model by class**
+Running the tuned model on the test data resulted in a macro F1 of 0.509, while the baseline model was 0.222 in @tbl-model-test. This result is close to the validation result of 0.522. The accuracy for the baseline model is 0.499 where the tuned logistic regression model achieved 0.546.
 
 ```{python}
-pd.read_csv("results/model_per_class.csv").round(3)
+#| label: tbl-class-metrics
+#| tbl-cap: "Test metrics for the tuned logistic regression model by class."
+
+class_metrics = pd.read_csv("results/model_per_class.csv").round(3)
+HTML(class_metrics.to_html(index=False))
 ```
 
 ![Confusion matrix for the tuned logistic regression model on 885 held-out students. Rows show recorded outcomes and columns show predicted outcomes.](../results/model_confusion_matrix.png){#fig-confusion}
 
-The performance of the tuned model differed by the three student outcomes as shown in Table 6. For students that graduated, the model performed the strongest achieving an F1 score of 0.663. The model performed worse for dropouts and enrolled students with F1 scores of 0.508 and 0.356, respectively. Of the 442 test students that graduated, the model identified 269 of them correctly. The confusion matrix in @fig-confusion shows where the errors were concentrated. Notably, 98 of the 442 test students that graduated were predicted as dropouts and 85 of test students that dropped out were classified as enrolled. The model was able to capture 145 of 284 of the test dropouts, with a recall of 0.511.
+The performance of the tuned model differed by the three student outcomes as shown in @tbl-class-metrics. For students that graduated, the model performed the strongest achieving an F1 score of 0.663. The model performed worse for dropouts and enrolled students with F1 scores of 0.508 and 0.356, respectively. Of the 442 test students that graduated, the model identified 269 of them correctly. The confusion matrix in @fig-confusion shows where the errors were concentrated. Notably, 98 of the 442 test students that graduated were predicted as dropouts and 85 of test students that dropped out were classified as enrolled. The model was able to capture 145 of 284 of the test dropouts, with a recall of 0.511.
 
 # Discussion
 
-The five enrollment predictors helped distinguish later academic outcomes, particularly graduation. Table 6 shows that the model’s test F1 score was highest for graduates (0.663) and lowest for students still enrolled (0.356). The training data give some context for that difference. Students who later dropped out and those still enrolled had the same median admission grade, 124.2 out of 200 (@fig-entry). Informatics Engineering and Evening Management also had similar dropout shares but different shares of students still studying (@fig-programs). We expected program to offer some information and admission grade alone to leave considerable uncertainty. The test results fit that expectation, although this analysis did not isolate the contribution of either predictor.
+The five enrollment predictors helped distinguish later academic outcomes, particularly graduation. @tbl-class-metrics shows that the model’s test F1 score was highest for graduates (0.663) and lowest for students still enrolled (0.356). The training data give some context for that difference. Students who later dropped out and those still enrolled had the same median admission grade, 124.2 out of 200 (@fig-entry). Informatics Engineering and Evening Management also had similar dropout shares but different shares of students still studying (@fig-programs). We expected program to offer some information and admission grade alone to leave considerable uncertainty. The test results fit that expectation, although this analysis did not isolate the contribution of either predictor.
 
 For an adviser, the two directions of error have different consequences. Of the 284 students who dropped out, the model classified 85 as still enrolled and 54 as graduates (@fig-confusion). All 139 could miss an offer of support if outreach depended on a dropout prediction. In the other direction, 98 students who graduated would have received a dropout flag. The overlap in admission grades offers one plausible reason why future graduates can resemble students who leave. The confusion matrix shows how often this happened, but it cannot tell us why a particular student received that prediction.
 
-The tuned model’s average training and validation macro F1 scores were close (0.529 and 0.522, Table 4), and its held-out score was 0.509. This small gap gives little evidence of severe overfitting within this cohort. The five predictors may carry limited information about events that occur after enrollment, or logistic regression may miss relationships among them. We also assumed scholarship status was known when the student enrolled. An award recorded later would give the model information an adviser did not yet have. All records came from one institution, so performance at another institution remains an open question.
+The tuned model’s average training and validation macro F1 scores were close (0.529 and 0.522, @tbl-model-cv), and its held-out score was 0.509. This small gap gives little evidence of severe overfitting within this cohort. The five predictors may carry limited information about events that occur after enrollment, or logistic regression may miss relationships among them. We also assumed scholarship status was known when the student enrolled. An award recorded later would give the model information an adviser did not yet have. All records came from one institution, so performance at another institution remains an open question.
 
 A follow-up could verify scholarship award dates, add prior qualification and its grade, and compare logistic regression with a tree-based model that can capture differences across programs and entry routes. A separate question is how an adviser should use the estimated dropout probabilities. On a later cohort, we could test whether students assigned similar probabilities actually drop out at similar rates. We could then compare how many students an advising team could contact at different thresholds, how many dropouts it would reach, and how many it would miss.
 
