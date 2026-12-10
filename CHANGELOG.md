@@ -1,4 +1,18 @@
+# Changelog
+
 ## Milestone 4
+
+### Test the training and test CSV exports
+
+@datasci201195 addressed [peer review item 4 from @AliceZYJ26](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/40#issuecomment-7541237280), which asked for focused tests of data preparation, including whether `save_split()` writes both files. Added four tests that check the CSV contents, overwrite behavior, one-record partitions and restoration of the previous training CSV when the test CSV cannot be replaced.
+
+[Split export test commit](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/commit/d3a80c438871350618445b4477c4148260cdfcc2)
+
+### Run the analysis from a fresh clone with Make
+
+@colbyy03 addressed [peer review item 2 from @AliceZYJ26](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/40#issuecomment-7541237280), which asked for one command to run the scripts in order and update the published report. Added the Makefile with `all`, `clean` and `publish` targets. @Bodie946 updated the README with the Make commands and the container test command.
+
+[Makefile PR #88](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/88) · [README PR #90](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/90)
 
 ### Validate training outcomes before model fitting
 
