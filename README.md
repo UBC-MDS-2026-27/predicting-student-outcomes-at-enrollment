@@ -8,11 +8,11 @@ How well can information available at enrollment predict whether a student will 
 
 Read the report online without installing anything:
 
-[Read the published report](https://ubc-mds-2026-27.github.io/predicting-student-outcomes-at-enrollment/) · [Quarto source](reports/student-academic-outcomes.qmd) · [Report HTML](reports/student-academic-outcomes.html)
+[Read the published report](https://ubc-mds-2026-27.github.io/predicting-student-outcomes-at-enrollment/) · [Quarto source](reports/student-academic-outcomes.qmd) · [Report HTML](docs/index.html)
 
 ## Usage
 
-To keep the analysis reproducible, we use a Docker container with the same software and package versions for everyone. You can find the image on Docker Hub at [rjcrystal786/predicting-student-outcomes-at-enrollment](https://hub.docker.com/r/rjcrystal786/predicting-student-outcomes-at-enrollment)
+To keep the analysis reproducible, we use a Docker container with the same software and package versions for everyone. You can find the image on Docker Hub at [rjcrystal786/predicting-student-outcomes-at-enrollment](https://hub.docker.com/r/rjcrystal786/predicting-student-outcomes-at-enrollment).
 
 ## Reproduce the analysis
 
@@ -69,99 +69,64 @@ docker compose pull
 
 Wait for the download to finish successfully before continuing to Step 5.
 
-### 5. Download the data
+### 5. Run the complete analysis
 
-Run all commands below from the repository root, in order. Continue to the next step only when the current command succeeds.
-
-```sh
-docker compose run --rm analysis-env uv run python scripts/download_data.py --url "https://archive.ics.uci.edu/static/public/697/predict+students+dropout+and+academic+success.zip" --output data/raw/data.csv
-```
-
-This downloads the UCI dataset and saves the original semicolon-delimited CSV to `data/raw/data.csv`. Internet access is required for this step.
-
-The `--rm` option removes each container after its command finishes. Generated files remain in your local repository because the project directory is mounted into the container.
-
-### 6. Validate and split the data
-
-Before splitting, the preparation script uses Pandera to check category codes and numeric ranges. Invalid values stop execution before output files are written. Category codes and grade limits follow the UCI data dictionary. Additional project plausibility bounds are 14–100 years for enrollment age, −20–30 for inflation, and −20–20 for GDP. These bounds are fixed rules, not estimated from the training or test data.
-```sh
-docker compose run --rm analysis-env uv run python scripts/prepare_data.py --input data/raw/data.csv --output-dir data/processed --seed 522
-```
-
-This checks the raw records, removes semester-performance columns, and creates a stratified training/test split. With seed 522, it saves:
-
-- `data/processed/train.csv`: 3,539 students.
-- `data/processed/test.csv`: 885 students.
-
-Each file contains 24 candidate predictors and `Target`. Exploration and model development use the training data; the test data are reserved for final evaluation.
-
-### 7. Generate the exploratory analysis
+From the repository root, run the full pipeline inside the container:
 
 ```sh
-docker compose run --rm analysis-env uv run python scripts/eda.py --input data/processed/train.csv --output-dir results
+docker compose run --rm analysis-env make all
 ```
 
-The script reads only the training data and saves five figures and six tables in `results/`.
+The [Makefile](Makefile) downloads the UCI dataset, validates and splits the records, generates the exploratory figures and tables, fits and evaluates the models, renders the Quarto report, and copies the rendered HTML to `docs/index.html`. Internet access is required when the raw dataset needs to be downloaded. Continue only after the command finishes successfully.
 
-Figures:
+Before splitting, the preparation script checks category codes and numeric ranges with Pandera. It removes semester-performance columns and creates a stratified split with seed 522. The resulting `data/processed/train.csv` contains 3,539 students, and `data/processed/test.csv` contains 885 students. Each file contains 24 candidate predictors and `Target`. Exploration and model development use the training data; the test data are reserved for final evaluation.
 
-- `eda_outcomes.png`
-- `eda_entry_intervals.png`
-- `eda_entry_boxplots.png`
-- `eda_application_routes.png`
-- `eda_programs.png`
+The EDA script calls the documented section functions in `src/eda_*.py`, including the outcome-summary helper, and saves five figures and six tables in `results/`. The modeling script saves its evaluation tables and confusion-matrix figure in the same directory. The report reads these saved outputs.
 
-Tables:
+The `--rm` option removes the temporary container when the command finishes. Generated files remain in your local repository because Compose mounts the project directory into the container. Make uses file targets and prerequisites to determine which steps need to run when data, scripts, or EDA helpers change. Run the same `make all` command after making changes.
 
-- `eda_training_profile.csv`
-- `eda_outcome_summary.csv`
-- `eda_entry_summary.csv`
-- `eda_application_routes.csv`
-- `eda_program_summary.csv`
-- `eda_financial_summary.csv`
+### 6. Open and publish the report
 
-### 8. Train and evaluate the models
+Open `docs/index.html` in your browser to inspect the local copy prepared for GitHub Pages. The rendered source report is also available at `reports/student-academic-outcomes.html`. Check that figures, tables, citations, and cross-references display correctly.
+
+The `publish` target is included in `make all`; it copies the rendered HTML to `docs/index.html` and creates `docs/.nojekyll`. To request that target separately, run:
 
 ```sh
-docker compose run --rm analysis-env uv run python scripts/model_outcomes.py --train data/processed/train.csv --test data/processed/test.csv --output-dir results --seed 522
+docker compose run --rm analysis-env make publish
 ```
 
-This fits and evaluates the baseline and logistic regression models, including cross-validation and hyperparameter tuning. It saves these outputs in `results/`:
+These commands update local files. To update the online report, include the changed files in `docs/` in a reviewed pull request and merge it into `main`. After GitHub Pages finishes publishing, check the [published report](https://ubc-mds-2026-27.github.io/predicting-student-outcomes-at-enrollment/). Generated analysis files outside `docs/` should not be added to Git.
 
-- `model_tuning.csv`
-- `model_cv_scores.csv`
-- `model_test_scores.csv`
-- `model_per_class.csv`
-- `model_confusion_matrix.png`
+### 7. Run the automated tests
 
-### 9. Render the report
-
-After all four scripts finish successfully, run:
+Run the test suite from the repository root inside the same container:
 
 ```sh
-docker compose run --rm analysis-env uv run quarto render
+docker compose run --rm analysis-env uv run python -m pytest -v
 ```
 
-The report reads the saved figures and tables. Rendering does not download the dataset, recreate the split, or fit the models.
+The environment includes pytest, pinned in `pyproject.toml` and recorded in `uv.lock`. Tests are stored in `tests/`, and reusable analysis functions are stored in `src/`. Using `python -m pytest` from the repository root makes the project modules available for import.
 
-### 10. Open the report
+The EDA tests use small offline fixtures in `tests/fixtures/eda/`, so they do not require downloading the full dataset or running the analysis first. They cover ordinary inputs, edge cases, invalid inputs, saved tables and figures, and the command-line entry point. The expected fixture tables are committed test data. Confirm that pytest discovers tests and that all tests pass; a message saying that no tests ran is not a successful check.
 
-Open `reports/student-academic-outcomes.html` in your browser. Check that the figures and tables display correctly.
+### 8. Rebuild from scratch
 
-Rerunning the scripts replaces outputs with the same filenames.
-
-### Script help
-
-To see the arguments accepted by each script, run:
+To remove the generated analysis files and then rebuild them, run these commands in order:
 
 ```sh
-docker compose run --rm analysis-env uv run python scripts/download_data.py --help
-docker compose run --rm analysis-env uv run python scripts/prepare_data.py --help
-docker compose run --rm analysis-env uv run python scripts/eda.py --help
-docker compose run --rm analysis-env uv run python scripts/model_outcomes.py --help
+docker compose run --rm analysis-env make clean
+docker compose run --rm analysis-env make all
 ```
 
-For container development, dependency updates, and report publishing, see [CONTRIBUTING.md](CONTRIBUTING.md).
+The current `clean` target removes `data/raw/data.csv`, both split CSVs in `data/processed/`, CSV and PNG outputs in `results/`, and `reports/student-academic-outcomes.html`. It preserves `docs/`, which contains the report served by GitHub Pages. Keep only generated analysis CSVs and PNGs in `results/`, because the cleanup command removes files matching those extensions there. Rebuilding after cleanup downloads the raw data again and replaces the published copy when rendering succeeds.
+
+### Check reproducibility before submission
+
+Follow these instructions from a fresh clone on both Windows and macOS using the same project commit and pinned Docker image. Run `make all`, then repeat it without changing any inputs and check that no analysis or rendering steps are repeated. Run the test suite, exercise the cleanup and rebuild commands above, and confirm that `docs/` survives cleanup.
+
+In a disposable test checkout, delete one generated result file and run `make all` again to check that Make restores it. Compare the rendered report with the final outputs and the report published on GitHub Pages. Record the operating system, commit SHA, Docker image tag, commands, and results in the relevant GitHub issue. These checks must be completed on the final version before submission.
+
+For container development, dependency updates, and the review workflow, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Dependencies
 
@@ -176,6 +141,8 @@ Realinho, V., Vieira Martins, M., Machado, J., & Baptista, L. (2021). *Predict S
 The original data contain 4,424 student records across 17 undergraduate programs at the Polytechnic Institute of Portalegre in Portugal. We randomly assigned 3,539 students to the training set and 885 to the test set, preserving the proportions of the three outcomes. We removed 12 first- and second-semester columns from both files because those observations occur after enrollment, and trimmed whitespace from column names. The source data and these derived files are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## AI use
+
+During Milestone 4, we used AI to help generate ideas for improvement on making the EDA section more readable my dividing into more sections. The prepared EDA refactor was tested in the pinned Docker image, and its six CSVs and five PNGs were compared with the original outputs on the same training data. All eleven files were byte-for-byte identical in that comparison. Contributors remain responsible for reviewing the code, running the documented checks in their own checkout, and explaining their changes.
 
 During Milestone 3, our team used AI tools to support script development, troubleshoot errors, and improve documentation. AI assistance included suggestions for moving existing analysis into command-line scripts, saving outputs, and documenting the workflow. Contributors made sure to understand and verify all AI-assisted work through code review, execution, and inspection of results. Team members make the analytical decisions and review and merge changes.
 
