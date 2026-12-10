@@ -1,0 +1,4 @@
+Target,Age at enrollment_count,Age at enrollment_median,Age at enrollment_min,Age at enrollment_max,Admission grade_count,Admission grade_median,Admission grade_min,Admission grade_max
+Dropout,3,19.0,19,24,3,110.0,110,120
+Enrolled,2,23.0,21,25,2,135.0,130,140
+Graduate,4,30.0,22,30,4,160.0,150,160
