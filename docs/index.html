@@ -27,7 +27,26 @@ ul.task-list li input[type="checkbox"] {
 width: 0.8em;
 margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
 }
-</style>
+
+div.csl-bib-body { }
+div.csl-entry {
+clear: both;
+}
+.hanging-indent div.csl-entry {
+margin-left:2em;
+text-indent:-2em;
+}
+div.csl-left-margin {
+min-width:2em;
+float:left;
+}
+div.csl-right-inline {
+margin-left:2em;
+padding-left:1em;
+}
+div.csl-indent {
+margin-left: 2em;
+}</style>
 
 
 <script>/*! jQuery v3.5.1 | (c) JS Foundation and other contributors | jquery.org/license */
@@ -2224,6 +2243,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
   <li><a href="#held-out-test-performance" id="toc-held-out-test-performance" class="nav-link" data-scroll-target="#held-out-test-performance">Held-out test performance</a></li>
   </ul></li>
   <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion">Discussion</a></li>
+  <li><a href="#computational-workflow" id="toc-computational-workflow" class="nav-link" data-scroll-target="#computational-workflow">Computational workflow</a></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
@@ -2267,13 +2287,13 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <h1>Introduction</h1>
 <p>An academic adviser meets a new student before the student has taken a course or earned a semester grade. At that point, the institution already knows the program the student entered, how they applied and their admission grade. If these details help distinguish later academic outcomes, they could inform which students are offered an early conversation about support. A missed dropout could mean a missed opportunity for outreach. Equally, a student who needs longer to finish could be misidentified as having left.</p>
 <p><strong>Using information available at enrollment, how well can we predict whether a student will have dropped out, still be enrolled, or have graduated by the end of their program’s normal duration?</strong></p>
-<p>We use the public <em>Predict Students’ Dropout and Academic Success</em> dataset. Each of the 4,424 rows represents one undergraduate student at the Polytechnic Institute of Portalegre in Portugal, across 17 programs. The source records 36 predictors covering prior education, demographics, socioeconomic conditions and academic performance. The target is their recorded academic status at the end of the program’s normal duration. A student labeled <em>Enrolled</em> was still studying at that cutoff and could graduate later. The source also contains academic performance recorded at the end of each of the first two semesters. This distinction between entry information and later observations determines which variables are eligible for an enrollment-time prediction. <a href="#ref-data">1</a>, <a href="#ref-paper">2</a></p>
+<p>We use the public <em>Predict Students’ Dropout and Academic Success</em> dataset. Each of the 4,424 rows represents one undergraduate student at the Polytechnic Institute of Portalegre in Portugal, across 17 programs. The source records 36 predictors covering prior education, demographics, socioeconomic conditions and academic performance. The target is their recorded academic status at the end of the program’s normal duration. A student labeled <em>Enrolled</em> was still studying at that cutoff and could graduate later. The source also contains academic performance recorded at the end of each of the first two semesters. This distinction between entry information and later observations determines which variables are eligible for an enrollment-time prediction <span class="citation" data-cites="uci cohort">(<a href="#ref-uci" role="doc-biblioref">Realinho et al. 2021</a>, <a href="#ref-cohort" role="doc-biblioref">2022</a>)</span>.</p>
 </section>
 <section id="methods" class="level1">
 <h1>Methods</h1>
 <section id="data-acquisition-and-computational-setup" class="level2">
 <h2 class="anchored" data-anchor-id="data-acquisition-and-computational-setup">Data acquisition and computational setup</h2>
-<p>We used Python for the analysis, pandas to organize the records, scikit-learn to partition the data, and Matplotlib to draw the figures. The download script extracted the original semicolon-delimited CSV from the UCI Machine Learning Repository archive. The preparation, exploration and modeling scripts produced the data partitions, figures and tables used here. <a href="#ref-data">1</a></p>
+<p>We downloaded the original semicolon-delimited CSV from the UCI Machine Learning Repository <span class="citation" data-cites="uci">(<a href="#ref-uci" role="doc-biblioref">Realinho et al. 2021</a>)</span>. The data are available under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We used Python and pandas to read the records and produce summary tables <span class="citation" data-cites="python pandas">(<a href="#ref-python" role="doc-biblioref">Python Software Foundation 2023</a>; <a href="#ref-pandas" role="doc-biblioref">McKinney 2010</a>)</span>. Pandera checked category codes and numeric ranges before splitting <span class="citation" data-cites="pandera">(<a href="#ref-pandera" role="doc-biblioref">Bantilan 2020</a>)</span>. We used scikit-learn to stratify the split, fit the models, and evaluate predictions <span class="citation" data-cites="sklearn">(<a href="#ref-sklearn" role="doc-biblioref">Pedregosa et al. 2011</a>)</span>. The modeling script used NumPy to exclude each predictor’s correlation with itself when checking for redundant predictors <span class="citation" data-cites="numpy">(<a href="#ref-numpy" role="doc-biblioref">Harris et al. 2020</a>)</span>. We drew the exploratory figures with Matplotlib <span class="citation" data-cites="matplotlib">(<a href="#ref-matplotlib" role="doc-biblioref">Hunter 2007</a>)</span>.</p>
 </section>
 <section id="training-and-test-split" class="level2">
 <h2 class="anchored" data-anchor-id="training-and-test-split">Training and test split</h2>
@@ -2281,19 +2301,19 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 </section>
 <section id="exploratory-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="exploratory-analysis">Exploratory analysis</h2>
-<p>We counted outcomes, checked missing values and duplicate records, and used the source dictionary to interpret numeric category codes. Most students enrolled in their late teens or early twenties. The median age was 20 years, but a few much older entrants, with ages reaching 70, pulled the mean up to 23.1 years. We therefore report the median, which describes the middle student and is less sensitive to extreme ages. For both age and admission grade, we compare each outcome group’s median and interquartile range (the middle 50% of students). For application route, program and financial status, we calculated percentages within each subgroup and reported its size. This matters because program enrollments range from eight to several hundred training students. We used these comparisons to propose features for classification. <a href="#ref-data">1</a></p>
+<p>We counted outcomes, checked missing values and duplicate records, and used the source dictionary to interpret numeric category codes. Most students enrolled in their late teens or early twenties. The median age was 20 years, but a few much older entrants, with ages reaching 70, pulled the mean up to 23.1 years. We therefore report the median, which describes the middle student and is less sensitive to extreme ages. For both age and admission grade, we compare each outcome group’s median and interquartile range (the middle 50% of students). For application route, program and financial status, we calculated percentages within each subgroup and reported its size. This matters because program enrollments range from eight to several hundred training students. We used these comparisons to propose features for classification <span class="citation" data-cites="uci">(<a href="#ref-uci" role="doc-biblioref">Realinho et al. 2021</a>)</span>.</p>
 </section>
 <section id="model-and-evaluation" class="level2">
 <h2 class="anchored" data-anchor-id="model-and-evaluation">Model and evaluation</h2>
 <section id="predictor-selection-and-preprocessing" class="level3">
 <h3 class="anchored" data-anchor-id="predictor-selection-and-preprocessing">Predictor selection and preprocessing</h3>
 <p>We selected five predictors based on enrollment timing and the comparisons in the training data. Program and application route capture differences in how students enter higher education. Age and admission grade allow the model to examine differences among students who enter through the same route. We also included the scholarship indicator, assuming it reflects the student’s status at enrollment. We excluded debt and fee status because the dates of those records are uncertain.</p>
-<p>For logistic regression, we use a separate indicator for each program and application route because their numeric codes identify categories. We standardize age and admission grade so their different units do not determine the strength of regularization. Scholarship status already uses a binary indicator. The modeling script fit the preprocessor inside each cross-validation fold so that its categories, means and standard deviations came only from that fold’s training observations. <a href="#ref-validation">3</a></p>
+<p>For logistic regression, we use a separate indicator for each program and application route because their numeric codes identify categories. We standardize age and admission grade so their different units do not determine the strength of regularization. Scholarship status already uses a binary indicator. The modeling script fit the preprocessor inside each cross-validation fold so that its categories, means and standard deviations came only from that fold’s training observations <span class="citation" data-cites="skcv">(<a href="#ref-skcv" role="doc-biblioref"><span class="nocase">scikit-learn developers</span> 2026a</a>)</span>.</p>
 </section>
 <section id="classifiers-tuning-and-evaluation" class="level3">
 <h3 class="anchored" data-anchor-id="classifiers-tuning-and-evaluation">Classifiers, tuning and evaluation</h3>
 <p>We selected a logistic regression classifier as our model for this problem as it natively models all three outcomes, has interpretable coefficients, and is less likely to overfit with only five predictors. We chose to compare the performance of the logistic regression classifier with a baseline model which always predicts the most common class, in this case being Graduate. Each of the baseline model and the logistic regression classifier are passed through a pipeline which includes the pre-processing. Then, cross-validation is completed on training data with 5 folds. This allows us to compare a logistic regression classifier with the baseline model without evaluating on the test set, and shows how metrics change between samples of students. We can progress to tuning the model now that we have a baseline model and a default logistic regression classifier cross-validated.</p>
-<p>We use F1 to evaluate the models since the classes are unbalanced, and using accuracy alone would be misleading when comparing with the baseline. Macro F1 was used to average the class-specific scores since it gives equal weight to each class. In our problem, the model’s ability to predict each class is important so using macro F1 is fitting. <a href="#ref-f1">4</a> The grid search used five-fold cross-validation to tune the inverse regularization strength C (0.001 to 100) and class weighting. The model with hyper-parameters which optimize the macro F1 score is selected. The test set was held out for the entirety of the model building process, and after the model is finalized, it is refit (during grid search automatically) on all of the training data and evaluated using the test data.</p>
+<p>We use F1 to evaluate the models since the classes are unbalanced, and using accuracy alone would be misleading when comparing with the baseline. Macro F1 was used to average the class-specific scores since it gives equal weight to each class. In our problem, the model’s ability to predict each class is important so using macro F1 is fitting <span class="citation" data-cites="skf1">(<a href="#ref-skf1" role="doc-biblioref"><span class="nocase">scikit-learn developers</span> 2026b</a>)</span>. The grid search used five-fold cross-validation to tune the inverse regularization strength C (0.001 to 100) and class weighting. The model with hyper-parameters which optimize the macro F1 score is selected. The test set was held out for the entirety of the model building process, and after the model is finalized, it is refit (during grid search automatically) on all of the training data and evaluated using the test data.</p>
 </section>
 </section>
 </section>
@@ -2304,7 +2324,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <section id="what-information-is-available-for-exploration" class="level3">
 <h3 class="anchored" data-anchor-id="what-information-is-available-for-exploration">What information is available for exploration?</h3>
 <p><strong>Table 1. Size and completeness of the training data. The last two rows count explicit “unknown” codes in the source data dictionary.</strong></p>
-<div id="b0eb0855" class="cell" data-execution_count="1">
+<div id="bfd1a471" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display" data-execution_count="1">
 <div>
 
@@ -2430,7 +2450,7 @@ Figure 5: Academic outcomes within each program. Each bar represents 100% of th
 <section id="which-financial-differences-are-large-enough-to-investigate-and-when-were-they-observable" class="level3">
 <h3 class="anchored" data-anchor-id="which-financial-differences-are-large-enough-to-investigate-and-when-were-they-observable">Which financial differences are large enough to investigate, and when were they observable?</h3>
 <p><strong>Table 2. Academic outcomes within each recorded financial status. Each pair of rows describes the full training set. Percentages across a row may differ slightly from 100 because of rounding.</strong></p>
-<div id="8f2c26f7" class="cell" data-execution_count="2">
+<div id="f2964d70" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display" data-execution_count="2">
 <div>
 
@@ -2517,7 +2537,7 @@ Figure 5: Academic outcomes within each program. Each bar represents 100% of th
 <h2 class="anchored" data-anchor-id="hyper-parameter-tuning-and-cross-validation">Hyper-parameter tuning and cross-validation</h2>
 <p>We first compared different hyper parameters of C (regularization) and class weight on the logistic regression model. Table 3 shows the mean validation and training macro F1 scores for each combination of settings in the grid search.</p>
 <p><strong>Table 3. Grid search results for Logistic Regression ordered by macro F1 across 5 CV folds.</strong></p>
-<div id="231d1407" class="cell" data-execution_count="3">
+<div id="42cad71e" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display" data-execution_count="3">
 <div>
 
@@ -2651,7 +2671,7 @@ Figure 5: Academic outcomes within each program. Each bar represents 100% of th
 </div>
 <p>Balanced class weights gave a greater average macro F1 for every value of C than the unweighted models. Scores were similar for all values of C with balanced class weights, except at C = 0.001, the strongest regularization tested. A combination of C = 0.01 with balanced class weights gives the best performance, achieving a validation macro F1 score of 0.522.</p>
 <p><strong>Table 4. Cross-validation scores for the baseline and logistic regression models (base and tuned) on training data.</strong></p>
-<div id="3caafbb8" class="cell" data-execution_count="4">
+<div id="b434b204" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display" data-execution_count="4">
 <div>
 
@@ -2699,7 +2719,7 @@ Figure 5: Academic outcomes within each program. Each bar represents 100% of th
 <section id="held-out-test-performance" class="level2">
 <h2 class="anchored" data-anchor-id="held-out-test-performance">Held-out test performance</h2>
 <p><strong>Table 5. Test performance metrics for the baseline and tuned logistic regression model.</strong></p>
-<div id="f030b55b" class="cell" data-execution_count="5">
+<div id="3a62c58f" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display" data-execution_count="5">
 <div>
 
@@ -2740,7 +2760,7 @@ Figure 5: Academic outcomes within each program. Each bar represents 100% of th
 </div>
 <p>Running the tuned model on the test data resulted in a macro F1 of 0.509, while the baseline model was 0.222 in Table 5. This result is close to the validation result of 0.522. The accuracy for the baseline model is 0.499 where the tuned logistic regression model achieved 0.546.</p>
 <p><strong>Table 6. Test metrics for the tuned logistic regression model by class</strong></p>
-<div id="a2a7ef9b" class="cell" data-execution_count="6">
+<div id="d48ddad8" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display" data-execution_count="6">
 <div>
 
@@ -2807,14 +2827,115 @@ Figure 6: Confusion matrix for the tuned logistic regression model on 885 held-
 <p>The tuned model’s average training and validation macro F1 scores were close (0.529 and 0.522, Table 4), and its held-out score was 0.509. This small gap gives little evidence of severe overfitting within this cohort. The five predictors may carry limited information about events that occur after enrollment, or logistic regression may miss relationships among them. We also assumed scholarship status was known when the student enrolled. An award recorded later would give the model information an adviser did not yet have. All records came from one institution, so performance at another institution remains an open question.</p>
 <p>A follow-up could verify scholarship award dates, add prior qualification and its grade, and compare logistic regression with a tree-based model that can capture differences across programs and entry routes. A separate question is how an adviser should use the estimated dropout probabilities. On a later cohort, we could test whether students assigned similar probabilities actually drop out at similar rates. We could then compare how many students an advising team could contact at different thresholds, how many dropouts it would reach, and how many it would miss.</p>
 </section>
+<section id="computational-workflow" class="level1">
+<h1>Computational workflow</h1>
+<p>Click provides the command-line interface to the four analysis scripts <span class="citation" data-cites="click">(<a href="#ref-click" role="doc-biblioref">Pallets, n.d.</a>)</span>. GNU Make runs the download, preparation, exploration, modeling, and report steps in dependency order <span class="citation" data-cites="make">(<a href="#ref-make" role="doc-biblioref">Free Software Foundation, n.d.</a>)</span>. The test suite uses pytest, and its figure checks use Pillow to open and verify the saved PNGs <span class="citation" data-cites="pytest pillow">(<a href="#ref-pytest" role="doc-biblioref"><span class="nocase">pytest developers</span>, n.d.</a>; <a href="#ref-pillow" role="doc-biblioref">Pillow contributors, n.d.</a>)</span>. The team used Black to format the Milestone 3 scripts <span class="citation" data-cites="black">(<a href="#ref-black" role="doc-biblioref">Python Software Foundation, n.d.</a>)</span>.</p>
+<p>The reproducible environment uses a Rocker base image, curl to obtain Quarto during the image build, and uv to install the locked Python dependencies <span class="citation" data-cites="rocker curl uv">(<a href="#ref-rocker" role="doc-biblioref">Boettiger and Eddelbuettel 2017</a>; <a href="#ref-curl" role="doc-biblioref"><span class="nocase">curl project</span>, n.d.</a>; <a href="#ref-uv" role="doc-biblioref">Astral, n.d.</a>)</span>. Contributors run the container with Docker Desktop and Docker Compose <span class="citation" data-cites="desktop compose docker">(<a href="#ref-desktop" role="doc-biblioref">Docker, Inc., n.d.-c</a>, <a href="#ref-compose" role="doc-biblioref">n.d.-b</a>, <a href="#ref-docker" role="doc-biblioref">n.d.-d</a>)</span>. The contributor guide documents remote development with Positron and OpenSSH, and the Windows instructions use Git Bash <span class="citation" data-cites="positron ssh gitbash">(<a href="#ref-positron" role="doc-biblioref">Posit Software, PBC, n.d.</a>; <a href="#ref-ssh" role="doc-biblioref">OpenBSD project, n.d.</a>; <a href="#ref-gitbash" role="doc-biblioref">Git for Windows project, n.d.</a>)</span>.</p>
+<p>The team tracks changes with Git and reviews them through GitHub pull requests <span class="citation" data-cites="git github">(<a href="#ref-git" role="doc-biblioref">Git project, n.d.</a>; <a href="#ref-github" role="doc-biblioref">GitHub, n.d.-c</a>)</span>. GitHub Actions builds the container images and publishes them to Docker Hub, using Docker Buildx to combine the architecture-specific images under one tag <span class="citation" data-cites="actions hub buildx">(<a href="#ref-actions" role="doc-biblioref">GitHub, n.d.-a</a>; <a href="#ref-hub" role="doc-biblioref">Docker, Inc., n.d.-e</a>, <a href="#ref-buildx" role="doc-biblioref">n.d.-a</a>)</span>. Quarto uses Jupyter to execute the report’s Python cells and Pandoc to produce the HTML report and its bibliography <span class="citation" data-cites="quarto jupyter pandoc">(<a href="#ref-quarto" role="doc-biblioref">Allaire et al. 2026</a>; <a href="#ref-jupyter" role="doc-biblioref">Kluyver et al. 2016</a>; <a href="#ref-pandoc" role="doc-biblioref">John MacFarlane and contributors, n.d.</a>)</span>. GitHub Pages hosts the published report <span class="citation" data-cites="pages">(<a href="#ref-pages" role="doc-biblioref">GitHub, n.d.-b</a>)</span>.</p>
+</section>
 <section id="references" class="level1">
 <h1>References</h1>
-<ol type="1">
-<li><span id="ref-data">Realinho, V., Vieira Martins, M., Machado, J., and Baptista, L. (2021). <em>Predict Students’ Dropout and Academic Success</em> (dataset). UCI Machine Learning Repository.</span> <a href="https://doi.org/10.24432/C5MC89">DOI 10.24432/C5MC89</a>. <a href="https://creativecommons.org/licenses/by/4.0/">Dataset license (CC BY 4.0)</a>.</li>
-<li><span id="ref-paper">Realinho, V., Machado, J., Baptista, L., and Martins, M. V. (2022). <em>Predicting Student Dropout and Academic Success</em>. Data, 7(11), 146.</span> <a href="https://doi.org/10.3390/data7110146">Dataset paper</a></li>
-<li><span id="ref-validation">Scikit-learn developers. <em>Cross-validation</em>.</span> <a href="https://scikit-learn.org/stable/modules/cross_validation.html">User guide</a></li>
-<li><span id="ref-f1">Scikit-learn developers. <em>F1 score</em>.</span> <a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.f1_score.html">Metric definition and averaging options</a></li>
-</ol>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-quarto" class="csl-entry" role="listitem">
+Allaire, J. J., Charles Teague, Carlos Scheidegger, Yihui Xie, Christophe Dervieux, and Gordon Woodhull. 2026. <em><span>Quarto</span></em>. <a href="https://doi.org/10.5281/zenodo.5960048">https://doi.org/10.5281/zenodo.5960048</a>.
+</div>
+<div id="ref-uv" class="csl-entry" role="listitem">
+Astral. n.d. <em><span class="nocase">uv</span></em>. Accessed December 10, 2026. <a href="https://docs.astral.sh/uv/">https://docs.astral.sh/uv/</a>.
+</div>
+<div id="ref-pandera" class="csl-entry" role="listitem">
+Bantilan, Niels. 2020. <span>“<span class="nocase">Pandera: Statistical Data Validation of Pandas Dataframes</span>.”</span> <em>Proceedings of the Python in Science Conference</em>. <a href="https://doi.org/10.25080/majora-342d178e-021">https://doi.org/10.25080/majora-342d178e-021</a>.
+</div>
+<div id="ref-rocker" class="csl-entry" role="listitem">
+Boettiger, Carl, and Dirk Eddelbuettel. 2017. <span>“<span class="nocase">An Introduction to Rocker: Docker Containers for R</span>.”</span> <em>The R Journal</em> 9 (2): 527–36. <a href="https://doi.org/10.32614/RJ-2017-065">https://doi.org/10.32614/RJ-2017-065</a>.
+</div>
+<div id="ref-curl" class="csl-entry" role="listitem">
+<span class="nocase">curl project</span>. n.d. <em><span class="nocase">curl</span></em>. Accessed December 10, 2026. <a href="https://curl.se/">https://curl.se/</a>.
+</div>
+<div id="ref-buildx" class="csl-entry" role="listitem">
+Docker, Inc. n.d.-a. <em><span>Docker Buildx</span></em>. Accessed December 10, 2026. <a href="https://docs.docker.com/build/builders/">https://docs.docker.com/build/builders/</a>.
+</div>
+<div id="ref-compose" class="csl-entry" role="listitem">
+Docker, Inc. n.d.-b. <em><span>Docker Compose</span></em>. Accessed December 10, 2026. <a href="https://docs.docker.com/compose/">https://docs.docker.com/compose/</a>.
+</div>
+<div id="ref-desktop" class="csl-entry" role="listitem">
+Docker, Inc. n.d.-c. <em><span>Docker Desktop</span></em>. Accessed December 10, 2026. <a href="https://docs.docker.com/desktop/">https://docs.docker.com/desktop/</a>.
+</div>
+<div id="ref-docker" class="csl-entry" role="listitem">
+Docker, Inc. n.d.-d. <em><span>Docker Engine</span></em>. Accessed December 10, 2026. <a href="https://docs.docker.com/engine/">https://docs.docker.com/engine/</a>.
+</div>
+<div id="ref-hub" class="csl-entry" role="listitem">
+Docker, Inc. n.d.-e. <em><span>Docker Hub</span></em>. Accessed December 10, 2026. <a href="https://docs.docker.com/docker-hub/">https://docs.docker.com/docker-hub/</a>.
+</div>
+<div id="ref-make" class="csl-entry" role="listitem">
+Free Software Foundation. n.d. <em><span>GNU Make</span></em>. Accessed December 10, 2026. <a href="https://www.gnu.org/software/make/">https://www.gnu.org/software/make/</a>.
+</div>
+<div id="ref-gitbash" class="csl-entry" role="listitem">
+Git for Windows project. n.d. <em><span class="nocase">Git for Windows (Git Bash)</span></em>. Accessed December 10, 2026. <a href="https://gitforwindows.org/">https://gitforwindows.org/</a>.
+</div>
+<div id="ref-git" class="csl-entry" role="listitem">
+Git project. n.d. <em><span>Git</span></em>. Accessed December 10, 2026. <a href="https://git-scm.com/">https://git-scm.com/</a>.
+</div>
+<div id="ref-actions" class="csl-entry" role="listitem">
+GitHub. n.d.-a. <em><span>GitHub Actions</span></em>. Accessed December 10, 2026. <a href="https://docs.github.com/en/actions">https://docs.github.com/en/actions</a>.
+</div>
+<div id="ref-pages" class="csl-entry" role="listitem">
+GitHub. n.d.-b. <em><span>GitHub Pages</span></em>. Accessed December 10, 2026. <a href="https://docs.github.com/en/pages">https://docs.github.com/en/pages</a>.
+</div>
+<div id="ref-github" class="csl-entry" role="listitem">
+GitHub. n.d.-c. <em><span class="nocase">GitHub pull requests</span></em>. Accessed December 10, 2026. <a href="https://docs.github.com/en/pull-requests">https://docs.github.com/en/pull-requests</a>.
+</div>
+<div id="ref-numpy" class="csl-entry" role="listitem">
+Harris, Charles R., K. Jarrod Millman, Stéfan J. van der Walt, et al. 2020. <span>“<span class="nocase">Array programming with NumPy</span>.”</span> <em>Nature</em> 585 (7825): 357–62. <a href="https://doi.org/10.1038/s41586-020-2649-2">https://doi.org/10.1038/s41586-020-2649-2</a>.
+</div>
+<div id="ref-matplotlib" class="csl-entry" role="listitem">
+Hunter, John D. 2007. <span>“<span>Matplotlib: A 2D Graphics Environment</span>.”</span> <em>Computing in Science and Engineering</em> 9 (3): 90–95. <a href="https://doi.org/10.1109/MCSE.2007.55">https://doi.org/10.1109/MCSE.2007.55</a>.
+</div>
+<div id="ref-pandoc" class="csl-entry" role="listitem">
+John MacFarlane and contributors. n.d. <em><span>Pandoc</span></em>. Accessed December 10, 2026. <a href="https://pandoc.org/">https://pandoc.org/</a>.
+</div>
+<div id="ref-jupyter" class="csl-entry" role="listitem">
+Kluyver, Thomas, Benjamin Ragan-Kelley, Fernando Pérez, et al. 2016. <span>“<span class="nocase">Jupyter Notebooks – a publishing format for reproducible computational workflows</span>.”</span> In <em>Positioning and Power in Academic Publishing: Players, Agents and Agendas</em>. <a href="https://doi.org/10.3233/978-1-61499-649-1-87">https://doi.org/10.3233/978-1-61499-649-1-87</a>.
+</div>
+<div id="ref-pandas" class="csl-entry" role="listitem">
+McKinney, Wes. 2010. <span>“<span class="nocase">Data Structures for Statistical Computing in Python</span>.”</span> <em>Proceedings of the Python in Science Conference</em>, 56–61. <a href="https://doi.org/10.25080/Majora-92bf1922-00a">https://doi.org/10.25080/Majora-92bf1922-00a</a>.
+</div>
+<div id="ref-ssh" class="csl-entry" role="listitem">
+OpenBSD project. n.d. <em><span>OpenSSH</span></em>. Accessed December 10, 2026. <a href="https://www.openssh.com/">https://www.openssh.com/</a>.
+</div>
+<div id="ref-click" class="csl-entry" role="listitem">
+Pallets. n.d. <em><span>Click</span></em>. Accessed December 10, 2026. <a href="https://click.palletsprojects.com/">https://click.palletsprojects.com/</a>.
+</div>
+<div id="ref-sklearn" class="csl-entry" role="listitem">
+Pedregosa, Fabian, Gaël Varoquaux, Alexandre Gramfort, et al. 2011. <span>“Scikit-Learn: Machine Learning in Python.”</span> <em>Journal of Machine Learning Research</em> 12 (85): 2825–30. <a href="https://jmlr.org/papers/v12/pedregosa11a.html">https://jmlr.org/papers/v12/pedregosa11a.html</a>.
+</div>
+<div id="ref-pillow" class="csl-entry" role="listitem">
+Pillow contributors. n.d. <em><span>Pillow</span></em>. Accessed December 10, 2026. <a href="https://pillow.readthedocs.io/">https://pillow.readthedocs.io/</a>.
+</div>
+<div id="ref-positron" class="csl-entry" role="listitem">
+Posit Software, PBC. n.d. <em><span>Positron</span></em>. Accessed December 10, 2026. <a href="https://positron.posit.co/">https://positron.posit.co/</a>.
+</div>
+<div id="ref-pytest" class="csl-entry" role="listitem">
+<span class="nocase">pytest developers</span>. n.d. <em><span class="nocase">pytest</span></em>. Accessed December 10, 2026. <a href="https://docs.pytest.org/">https://docs.pytest.org/</a>.
+</div>
+<div id="ref-python" class="csl-entry" role="listitem">
+Python Software Foundation. 2023. <em><span class="nocase">Python 3.12 release series</span></em>. <a href="https://www.python.org/downloads/release/python-3120/">https://www.python.org/downloads/release/python-3120/</a>.
+</div>
+<div id="ref-black" class="csl-entry" role="listitem">
+Python Software Foundation. n.d. <em><span>Black</span></em>. Accessed December 10, 2026. <a href="https://black.readthedocs.io/">https://black.readthedocs.io/</a>.
+</div>
+<div id="ref-cohort" class="csl-entry" role="listitem">
+Realinho, Valentim, Jorge Machado, Luís Baptista, and Mónica V. Martins. 2022. <span>“<span class="nocase">Predicting Student Dropout and Academic Success</span>.”</span> <em>Data</em> 7 (11): 146. <a href="https://doi.org/10.3390/data7110146">https://doi.org/10.3390/data7110146</a>.
+</div>
+<div id="ref-uci" class="csl-entry" role="listitem">
+Realinho, Valentim, Mónica Vieira Martins, Jorge Machado, and Luís Baptista. 2021. <em><span class="nocase">Predict Students’ Dropout and Academic Success</span></em>. UCI Machine Learning Repository. <a href="https://doi.org/10.24432/C5MC89">https://doi.org/10.24432/C5MC89</a>.
+</div>
+<div id="ref-skcv" class="csl-entry" role="listitem">
+<span class="nocase">scikit-learn developers</span>. 2026a. <em><span class="nocase">Cross-validation: evaluating estimator performance (scikit-learn 1.9 documentation)</span></em>. <a href="https://scikit-learn.org/1.9/modules/cross_validation.html">https://scikit-learn.org/1.9/modules/cross_validation.html</a>.
+</div>
+<div id="ref-skf1" class="csl-entry" role="listitem">
+<span class="nocase">scikit-learn developers</span>. 2026b. <em><span class="nocase">f1_score (scikit-learn 1.9 documentation)</span></em>. <a href="https://scikit-learn.org/1.9/modules/generated/sklearn.metrics.f1_score.html">https://scikit-learn.org/1.9/modules/generated/sklearn.metrics.f1_score.html</a>.
+</div>
+</div>
 </section>
 
 </main>

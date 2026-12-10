@@ -54,7 +54,7 @@ results/model_per_class.csv : data/processed/train.csv \
 
 # Render report
 reports/student-academic-outcomes.html : reports/student-academic-outcomes.qmd \
-_quarto.yml \
+_quarto.yml reports/references.bib \
 results/eda_outcomes.png \
 results/eda_entry_intervals.png \
 results/eda_entry_boxplots.png \
