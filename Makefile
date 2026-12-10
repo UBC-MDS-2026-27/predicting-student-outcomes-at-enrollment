@@ -22,7 +22,7 @@ data/processed/train.csv data/processed/test.csv : data/raw/data.csv \
 		--output-dir data/processed \
 		--seed 522
 
-# Create the EDA tables and figures (from training set)
+# Create the EDA tables and figures together from the training set.
 results/eda_outcomes.png \
 results/eda_entry_intervals.png \
 results/eda_entry_boxplots.png \
@@ -33,18 +33,18 @@ results/eda_outcome_summary.csv \
 results/eda_entry_summary.csv \
 results/eda_application_routes.csv \
 results/eda_program_summary.csv \
-results/eda_financial_summary.csv : data/processed/train.csv scripts/eda.py \
+results/eda_financial_summary.csv &: data/processed/train.csv scripts/eda.py \
     src/summarize_outcomes.py $(wildcard src/eda_*.py)
 	uv run python scripts/eda.py \
 		--input data/processed/train.csv \
 		--output-dir results
 
-# Fit and evaluate the models
+# Fit and evaluate the models and save their outputs together.
 results/model_confusion_matrix.png \
 results/model_tuning.csv \
 results/model_cv_scores.csv \
 results/model_test_scores.csv \
-results/model_per_class.csv : data/processed/train.csv \
+results/model_per_class.csv &: data/processed/train.csv \
     data/processed/test.csv scripts/model_outcomes.py src/check_outcome_shares.py
 	uv run python scripts/model_outcomes.py \
 		--train data/processed/train.csv \
@@ -52,7 +52,7 @@ results/model_per_class.csv : data/processed/train.csv \
 		--output-dir results \
 		--seed 522
 
-# Render report
+# Render the report after all analysis outputs are available.
 reports/student-academic-outcomes.html : reports/student-academic-outcomes.qmd \
 _quarto.yml reports/references.bib \
 results/eda_outcomes.png \
@@ -61,6 +61,10 @@ results/eda_entry_boxplots.png \
 results/eda_application_routes.png \
 results/eda_programs.png \
 results/eda_training_profile.csv \
+results/eda_outcome_summary.csv \
+results/eda_entry_summary.csv \
+results/eda_application_routes.csv \
+results/eda_program_summary.csv \
 results/eda_financial_summary.csv \
 results/model_confusion_matrix.png \
 results/model_tuning.csv \
