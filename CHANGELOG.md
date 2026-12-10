@@ -2,6 +2,12 @@
 
 ## Milestone 4
 
+### Add author affiliations to the report
+
+@Abbiefied addressed [peer review item 4 from @Rohan-CH](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/40#issuecomment-7538949081). Added the University of British Columbia as a shared affiliation in the Quarto author metadata and linked all four authors to it.
+
+[Project issue #107](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/issues/107)
+
 ### Number report tables and hide the display index
 
 @Abbiefied addressed [peer review item 2 from @Rohan-CH](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/40#issuecomment-7538949081). All six report tables now have Quarto captions and labels, and the text links to them by label. The HTML tables omit the pandas display index while retaining the saved CSV columns, including the tuning rank, model names, and outcomes.

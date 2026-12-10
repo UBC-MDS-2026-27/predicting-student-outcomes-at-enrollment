@@ -2,10 +2,21 @@
 title: "Predicting academic outcomes from student enrollment records"
 subtitle: "DSCI 522 · Group 5"
 author:
-  - "Bodie (YiChuan) Li"
-  - "Colby Yurkiw"
-  - "Ganiyat Adekunle"
-  - "Rupesh Patel"
+  - name: "Bodie (YiChuan) Li"
+    affiliation:
+      - ref: ubc
+  - name: "Colby Yurkiw"
+    affiliation:
+      - ref: ubc
+  - name: "Ganiyat Adekunle"
+    affiliation:
+      - ref: ubc
+  - name: "Rupesh Patel"
+    affiliation:
+      - ref: ubc
+affiliations:
+  - id: ubc
+    name: "Faculty of Science, University of British Columbia"
 bibliography: references.bib
 link-citations: true
 jupyter: python3
