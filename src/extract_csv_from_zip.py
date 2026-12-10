@@ -3,8 +3,9 @@
 from io import BytesIO
 from zipfile import BadZipFile, ZipFile
 
-def extract_csv_from_zip(archive, member = "data.csv"):
-    """Extracts a csv file from a ZIP archive. 
+
+def extract_csv_from_zip(archive, member="data.csv"):
+    """Extracts a csv file from a ZIP archive.
 
     Parameters
     ----------
