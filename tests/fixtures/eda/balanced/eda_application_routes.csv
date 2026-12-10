@@ -1,0 +1,5 @@
+Population,Route,Students,Dropouts,Dropout percentage
+All ages,Over-23 route,2,0,0.0
+All ages,Other routes,4,2,50.0
+Age 24 and older,Over-23 route,2,0,0.0
+Age 24 and older,Other routes,1,1,100.0
