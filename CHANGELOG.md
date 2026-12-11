@@ -2,6 +2,12 @@
 
 ## Milestone 4
 
+### Correct the remaining conduct-policy typos
+
+The TA feedback on the Code of Conduct (Gradescope, Milestone 1) pointed out two punctuation errors. @Bodie946 added the missing space in “behaviour. They” and the final period on the meeting-times bullet, then proofread the rest of the policy for similar slips and found none. The rendered Markdown on GitHub shows both fixes.
+
+[Pull request](PR-LINK-HERE)
+
 ### Publish a PDF alongside the HTML report
 
 The TA asked where readers could find the report’s “Other Formats” link. @Abbiefied added a PDF option to the Quarto report and updated Make to build both formats and copy them into the GitHub Pages directory. Readers can open the printable report from the HTML sidebar. The PDF arranges the four authors in two columns so adjacent affiliations have room to wrap.
