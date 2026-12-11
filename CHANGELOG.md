@@ -20,6 +20,10 @@ The TA asked where readers could find the report’s “Other Formats” link. @
 
 [Project issue #107](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/issues/107)
 
+### Make the weekly workload adjustable
+
+TA feedback on the team contract questioned whether the six-hour cap left enough time for development, review and testing. Added a [workload addendum](TEAM_CONTRACT_WORKLOAD.md) that uses six hours as a planning estimate and explains how to flag overruns, redistribute work, and confirm revised handoffs. Increases to the agreed workload still require team agreement. [Original contract in issue #29](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/issues/29)
+
 ### Number report tables and hide the display index
 
 @Abbiefied addressed [peer review item 2 from @Rohan-CH](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/40#issuecomment-7538949081). All six report tables now have Quarto captions and labels, and the text links to them by label. The HTML tables omit the pandas display index while retaining the saved CSV columns, including the tuning rank, model names, and outcomes.
