@@ -6,12 +6,16 @@
 
 The TA feedback on the README (Gradescope, Milestone 1) found spelling and grammar errors. After the Make instructions landed, @Bodie946 proofread the whole README, ran a spell check on its prose and read the steps as a new reader would. The changes fix the grammar in the AI use paragraph (“my dividing” is now “by dividing it”), name the container command in full when telling readers to rerun `make all`, say which file holds the `summarize_outcomes` helper, and make the Dockerfile dependency note use the same “Docker Desktop” name as Step 1. All commands remain copyable.
 
-[Pull request](PR-LINK-HERE)
+<<<<<<< Updated upstream
+[Pull request #123](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/123)
 ### Keep the boxplots and remove the overlapping interval plot
 
 @michaelchan0491 noted in [peer review item 2](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/40#issuecomment-7539954798) that the median-and-interval plot and the boxplots both show medians and the middle 50% of each group. The boxplots also show the whiskers and outliers used in the discussion, so @Bodie946 kept them and removed `eda_entry_intervals.png`. The change removes the plot from `src/eda_entry.py` and the Makefile, updates the report text and the `@fig-entry-box` references, and changes the EDA tests and README from five figures to four. The quartiles that the interval plot drew remain in `eda_entry_distribution.csv`. `make all` still builds the report, and the rendered HTML has no broken figure links.
 
 [Pull request](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/122)
+=======
+[Pull request](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/123)
+>>>>>>> Stashed changes
 
 ### Break the EDA script into focused functions
 
