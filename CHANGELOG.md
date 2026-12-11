@@ -20,11 +20,13 @@
 
 [Project issue #96](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/issues/96)
 
-### Test the training and test CSV exports
+### Test preparation validation and the training and test CSV exports
 
 @datasci201195 addressed [peer review item 4 from @AliceZYJ26](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/40#issuecomment-7541237280), which asked for focused tests of data preparation, including whether `save_split()` writes both files. Added four tests that check the CSV contents, overwrite behavior, one-record partitions and restoration of the previous training CSV when the test CSV cannot be replaced.
 
-[Split export test commit](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/commit/d3a80c438871350618445b4477c4148260cdfcc2)
+Added five split tests covering stratification, seed reproducibility and small or sparse classes. Added five raw-record validation tests covering valid inputs and clear errors for invalid category codes, misspelled outcome labels and duplicate raw records. The full Docker suite passed with 56 tests when the validation tests were added.
+
+[Split tests PR #99](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/99) · [CSV export tests PR #100](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/100) · [Raw record validation tests PR #105](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/105)
 
 ### Run the analysis from a fresh clone with Make
 
