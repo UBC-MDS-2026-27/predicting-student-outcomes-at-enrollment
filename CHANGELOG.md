@@ -6,7 +6,7 @@
 
 @michaelchan0491 noted in [peer review item 2](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/40#issuecomment-7539954798) that the median-and-interval plot and the boxplots both show medians and the middle 50% of each group. The boxplots also show the whiskers and outliers used in the discussion, so @Bodie946 kept them and removed `eda_entry_intervals.png`. The change removes the plot from `src/eda_entry.py` and the Makefile, updates the report text and the `@fig-entry-box` references, and changes the EDA tests and README from five figures to four. The quartiles that the interval plot drew remain in `eda_entry_distribution.csv`. `make all` still builds the report, and the rendered HTML has no broken figure links.
 
-[Pull request](PR-LINK-HERE)
+[Pull request](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/122)
 
 ### Break the EDA script into focused functions
 
