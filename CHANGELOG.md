@@ -50,6 +50,10 @@ The TA asked where readers could find the report’s “Other Formats” link. @
 
 [Project issue #92](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/issues/92)
 
+### Clarify private conduct reporting and escalation
+
+TA feedback identified a mismatch between the reporting instructions and the acknowledgment in the code of conduct. The updated policy names Abbie as the primary team contact and Rupesh as the backup, gives a private Slack route, and explains when to contact course staff directly. [Updated reporting instructions](CODE_OF_CONDUCT.md#reporting-concerns) · [Earlier contact update in PR #40](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/40)
+
 ### Cite project software and generate the report bibliography
 
 @Abbiefied addressed the TA’s feedback on missing software citations and
