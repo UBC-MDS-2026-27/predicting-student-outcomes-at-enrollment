@@ -1,6 +1,7 @@
 """Generate the entry statistics, interval plot and boxplots."""
 
 import click
+import pandas as pd
 import matplotlib.pyplot as plt
 
 from src.eda_constants import CLASSES, COLORS
@@ -40,6 +41,16 @@ def write_entry(eda, output_dir):
 
     entry_summary.to_csv(output_dir / "eda_entry_summary.csv")
     click.echo("Saved entry summary.")
+
+    # Export the group quartiles shown in the plots and the cohort age summary.
+    measures = ["Age at enrollment", "Admission grade"]
+    groups = [("All students", eda), *eda.groupby("Target")]
+    distributions = {
+        name: records[measures].describe().T for name, records in groups
+    }
+    pd.concat(distributions, names=["Population", "Measure"]).to_csv(
+        output_dir / "eda_entry_distribution.csv"
+    )
 
     fig, axes = plt.subplots(1, 2, figsize=(8.2, 3.0), layout="constrained")
 

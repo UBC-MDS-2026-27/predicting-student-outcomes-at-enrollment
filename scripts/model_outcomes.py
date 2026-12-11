@@ -264,6 +264,12 @@ def main(train_path, test_path, output_dir, seed):
         y_test, lr_pred, labels=["Dropout", "Enrolled", "Graduate"], cmap="Blues"
     )
 
+    pd.DataFrame(
+        matrix.confusion_matrix,
+        index=matrix.display_labels,
+        columns=matrix.display_labels,
+    ).to_csv(output_dir / "model_confusion_counts.csv", index_label="Actual outcome")
+
     matrix.figure_.savefig(output_dir / "model_confusion_matrix.png")
 
 

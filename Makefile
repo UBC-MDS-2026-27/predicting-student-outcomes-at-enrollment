@@ -31,6 +31,7 @@ results/eda_programs.png \
 results/eda_training_profile.csv \
 results/eda_outcome_summary.csv \
 results/eda_entry_summary.csv \
+results/eda_entry_distribution.csv \
 results/eda_application_routes.csv \
 results/eda_program_summary.csv \
 results/eda_financial_summary.csv &: data/processed/train.csv scripts/eda.py \
@@ -41,6 +42,7 @@ results/eda_financial_summary.csv &: data/processed/train.csv scripts/eda.py \
 
 # Fit and evaluate the models and save their outputs together.
 results/model_confusion_matrix.png \
+results/model_confusion_counts.csv \
 results/model_tuning.csv \
 results/model_cv_scores.csv \
 results/model_test_scores.csv \
@@ -63,10 +65,12 @@ results/eda_programs.png \
 results/eda_training_profile.csv \
 results/eda_outcome_summary.csv \
 results/eda_entry_summary.csv \
+results/eda_entry_distribution.csv \
 results/eda_application_routes.csv \
 results/eda_program_summary.csv \
 results/eda_financial_summary.csv \
 results/model_confusion_matrix.png \
+results/model_confusion_counts.csv \
 results/model_tuning.csv \
 results/model_cv_scores.csv \
 results/model_test_scores.csv \
