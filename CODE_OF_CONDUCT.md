@@ -12,7 +12,7 @@ Contributors should:
 - Give constructive feedback focused on the work rather than the person.
 - Accept feedback thoughtfully and acknowledge mistakes rather than avoiding responsibility.
 - Credit others' contributions and respect their time and boundaries.
-- Show up to group meeting times scheduled and agreed by the group
+- Show up to group meeting times scheduled and agreed by the group.
 - Respect privacy and obtain permission before sharing personal information.
 
 ## Unacceptable behaviour
@@ -49,7 +49,7 @@ Alternatively, contact either teaching assistant privately on Slack:
 
 The team contact who receives the report will acknowledge it, review the available information, and share details only with people who need them to respond. The contact may consult an uninvolved teammate or course staff when appropriate. For concerns the team can address, the contact can follow the team contract’s written notice and follow-up meeting process.
 
-Responses will depend on the seriousness and frequency of the behaviour.They may include requesting a change in behaviour, issuing a warning, moderating inappropriate content, or referring the matter to the instructor and TA. Any restrictions affecting assessed course participation will be coordinated with the teaching team.
+Responses will depend on the seriousness and frequency of the behaviour. They may include requesting a change in behaviour, issuing a warning, moderating inappropriate content, or referring the matter to the instructor and TA. Any restrictions affecting assessed course participation will be coordinated with the teaching team.
 
 Anyone involved in a complaint will not be responsible for deciding how that complaint is handled.
 
