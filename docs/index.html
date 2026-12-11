@@ -2257,19 +2257,47 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 </div>
 
 
+<div class="quarto-title-meta-author">
+  <div class="quarto-title-meta-heading">Authors</div>
+  <div class="quarto-title-meta-heading">Affiliation</div>
+  
+    <div class="quarto-title-meta-contents">
+    <p class="author">Bodie (YiChuan) Li </p>
+  </div>
+  <div class="quarto-title-meta-contents">
+        <p class="affiliation">
+            Faculty of Science, University of British Columbia
+          </p>
+      </div>
+    <div class="quarto-title-meta-contents">
+    <p class="author">Colby Yurkiw </p>
+  </div>
+  <div class="quarto-title-meta-contents">
+        <p class="affiliation">
+            Faculty of Science, University of British Columbia
+          </p>
+      </div>
+    <div class="quarto-title-meta-contents">
+    <p class="author">Ganiyat Adekunle </p>
+  </div>
+  <div class="quarto-title-meta-contents">
+        <p class="affiliation">
+            Faculty of Science, University of British Columbia
+          </p>
+      </div>
+    <div class="quarto-title-meta-contents">
+    <p class="author">Rupesh Patel </p>
+  </div>
+  <div class="quarto-title-meta-contents">
+        <p class="affiliation">
+            Faculty of Science, University of British Columbia
+          </p>
+      </div>
+  </div>
 
 <div class="quarto-title-meta">
 
-    <div>
-    <div class="quarto-title-meta-heading">Authors</div>
-    <div class="quarto-title-meta-contents">
-             <p>Bodie (YiChuan) Li </p>
-             <p>Colby Yurkiw </p>
-             <p>Ganiyat Adekunle </p>
-             <p>Rupesh Patel </p>
-          </div>
-  </div>
-    
+      
   
     
   </div>
@@ -2323,58 +2351,54 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <h2 class="anchored" data-anchor-id="exploratory-findings">Exploratory findings</h2>
 <section id="what-information-is-available-for-exploration" class="level3">
 <h3 class="anchored" data-anchor-id="what-information-is-available-for-exploration">What information is available for exploration?</h3>
-<p><strong>Table 1. Size and completeness of the training data. The last two rows count explicit “unknown” codes in the source data dictionary.</strong></p>
-<div id="bfd1a471" class="cell" data-execution_count="1">
+<div class="cell" data-execution_count="1">
+<div id="tbl-training-profile" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="1">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-training-profile-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 1: Size and completeness of the training data. The last two rows count explicit “unknown” codes in the source data dictionary.
+</figcaption>
+<div aria-describedby="tbl-training-profile-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output cell-output-display" data-execution_count="1">
-<div>
-
-
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<table class="dataframe cell caption-top table table-sm table-striped small" data-border="1">
 <thead>
 <tr class="header">
-<th data-quarto-table-cell-role="th"></th>
 <th data-quarto-table-cell-role="th">Training-data check</th>
 <th data-quarto-table-cell-role="th">Count</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">0</th>
 <td>Student records</td>
 <td>3539</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
 <td>Candidate predictors</td>
 <td>24</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">2</th>
 <td>Empty cells</td>
 <td>0</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">3</th>
 <td>Exact duplicate rows</td>
 <td>0</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">4</th>
 <td>Unknown maternal qualification</td>
 <td>101</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">5</th>
 <td>Unknown paternal qualification</td>
 <td>91</td>
 </tr>
 </tbody>
 </table>
-
 </div>
 </div>
+</figure>
 </div>
-<p>Table 1 shows why a simple missing-value check tells only part of the story. All cells have a recorded value, yet for 101 students the value for maternal qualification explicitly means “unknown.” We retain this category. We also read program and application route codes as names of categories, since the distance between two codes has no academic interpretation.</p>
+</div>
+<p><a href="#tbl-training-profile" class="quarto-xref">Table 1</a> shows why a simple missing-value check tells only part of the story. All cells have a recorded value, yet for 101 students the value for maternal qualification explicitly means “unknown.” We retain this category. We also read program and application route codes as names of categories, since the distance between two codes has no academic interpretation.</p>
 </section>
 <section id="how-common-was-each-academic-outcome" class="level3">
 <h3 class="anchored" data-anchor-id="how-common-was-each-academic-outcome">How common was each academic outcome?</h3>
@@ -2449,16 +2473,17 @@ Figure 5: Academic outcomes within each program. Each bar represents 100% of th
 </section>
 <section id="which-financial-differences-are-large-enough-to-investigate-and-when-were-they-observable" class="level3">
 <h3 class="anchored" data-anchor-id="which-financial-differences-are-large-enough-to-investigate-and-when-were-they-observable">Which financial differences are large enough to investigate, and when were they observable?</h3>
-<p><strong>Table 2. Academic outcomes within each recorded financial status. Each pair of rows describes the full training set. Percentages across a row may differ slightly from 100 because of rounding.</strong></p>
-<div id="f2964d70" class="cell" data-execution_count="2">
+<div class="cell" data-execution_count="2">
+<div id="tbl-financial-status" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="2">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-financial-status-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 2: Academic outcomes within each recorded financial status. Each pair of rows describes the full training set. Percentages across a row may differ slightly from 100 because of rounding.
+</figcaption>
+<div aria-describedby="tbl-financial-status-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output cell-output-display" data-execution_count="2">
-<div>
-
-
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<table class="dataframe cell caption-top table table-sm table-striped small" data-border="1">
 <thead>
 <tr class="header">
-<th data-quarto-table-cell-role="th"></th>
 <th data-quarto-table-cell-role="th">Variable</th>
 <th data-quarto-table-cell-role="th">Recorded status</th>
 <th data-quarto-table-cell-role="th">Students</th>
@@ -2469,7 +2494,6 @@ Figure 5: Academic outcomes within each program. Each bar represents 100% of th
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">0</th>
 <td>Tuition fees up to date</td>
 <td>Fees outstanding</td>
 <td>416</td>
@@ -2478,7 +2502,6 @@ Figure 5: Academic outcomes within each program. Each bar represents 100% of th
 <td>4.3</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
 <td>Tuition fees up to date</td>
 <td>Fees current</td>
 <td>3123</td>
@@ -2487,7 +2510,6 @@ Figure 5: Academic outcomes within each program. Each bar represents 100% of th
 <td>56.0</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">2</th>
 <td>Debtor</td>
 <td>No recorded debt</td>
 <td>3133</td>
@@ -2496,7 +2518,6 @@ Figure 5: Academic outcomes within each program. Each bar represents 100% of th
 <td>53.8</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">3</th>
 <td>Debtor</td>
 <td>Recorded debt</td>
 <td>406</td>
@@ -2505,7 +2526,6 @@ Figure 5: Academic outcomes within each program. Each bar represents 100% of th
 <td>19.7</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">4</th>
 <td>Scholarship holder</td>
 <td>No scholarship</td>
 <td>2651</td>
@@ -2514,7 +2534,6 @@ Figure 5: Academic outcomes within each program. Each bar represents 100% of th
 <td>41.4</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">5</th>
 <td>Scholarship holder</td>
 <td>Scholarship holder</td>
 <td>888</td>
@@ -2524,28 +2543,30 @@ Figure 5: Academic outcomes within each program. Each bar represents 100% of th
 </tr>
 </tbody>
 </table>
-
 </div>
 </div>
+</figure>
 </div>
-<p>Table 2 shows that 88.2% of students with outstanding fees dropped out, compared with 24.7% of those whose fees were current. Reading across the scholarship rows reveals a different pattern. Graduation was recorded for 75.5% of scholarship holders and 41.4% of students without a scholarship. These comparisons describe associations. They cannot tell us whether paying fees or receiving a scholarship would change an individual student’s outcome.</p>
+</div>
+<p><a href="#tbl-financial-status" class="quarto-xref">Table 2</a> shows that 88.2% of students with outstanding fees dropped out, compared with 24.7% of those whose fees were current. Reading across the scholarship rows reveals a different pattern. Graduation was recorded for 75.5% of scholarship holders and 41.4% of students without a scholarship. These comparisons describe associations. They cannot tell us whether paying fees or receiving a scholarship would change an individual student’s outcome.</p>
 <p>For the adviser, the decisive question is <strong>when the status was recorded</strong>. A balance updated after a student left could make past dropout easy to recognize without helping predict it at enrollment. The file supplies no student-level date for these financial records. That is why a large difference can justify investigating a feature while still leaving it out of the initial model.</p>
 <p>The training data suggest that program, application route, and age at enrollment are worth examining together. Students with different outcomes often had similar admission grades, so the value of grade alongside those other predictors remains a question for model validation. We included all four predictors in the model, along with scholarship status, which we assumed was recorded at enrollment. We excluded debt and tuition-payment status because we could not confirm when those values were recorded.</p>
 </section>
 </section>
 <section id="hyper-parameter-tuning-and-cross-validation" class="level2">
 <h2 class="anchored" data-anchor-id="hyper-parameter-tuning-and-cross-validation">Hyper-parameter tuning and cross-validation</h2>
-<p>We first compared different hyper parameters of C (regularization) and class weight on the logistic regression model. Table 3 shows the mean validation and training macro F1 scores for each combination of settings in the grid search.</p>
-<p><strong>Table 3. Grid search results for Logistic Regression ordered by macro F1 across 5 CV folds.</strong></p>
-<div id="42cad71e" class="cell" data-execution_count="3">
+<p>We first compared different hyper parameters of C (regularization) and class weight on the logistic regression model. <a href="#tbl-model-tuning" class="quarto-xref">Table 3</a> shows the mean validation and training macro F1 scores for each combination of settings in the grid search.</p>
+<div class="cell" data-execution_count="3">
+<div id="tbl-model-tuning" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="3">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-model-tuning-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 3: Logistic regression tuning results ranked by mean validation macro F1 across five folds.
+</figcaption>
+<div aria-describedby="tbl-model-tuning-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output cell-output-display" data-execution_count="3">
-<div>
-
-
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<table class="dataframe cell caption-top table table-sm table-striped small" data-border="1">
 <thead>
 <tr class="header">
-<th data-quarto-table-cell-role="th"></th>
 <th data-quarto-table-cell-role="th">Rank</th>
 <th data-quarto-table-cell-role="th">C</th>
 <th data-quarto-table-cell-role="th">Class Weight</th>
@@ -2556,7 +2577,6 @@ Figure 5: Academic outcomes within each program. Each bar represents 100% of th
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">0</th>
 <td>1</td>
 <td>0.010</td>
 <td>balanced</td>
@@ -2565,7 +2585,6 @@ Figure 5: Academic outcomes within each program. Each bar represents 100% of th
 <td>0.5290</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
 <td>2</td>
 <td>0.100</td>
 <td>balanced</td>
@@ -2574,7 +2593,6 @@ Figure 5: Academic outcomes within each program. Each bar represents 100% of th
 <td>0.5336</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">2</th>
 <td>3</td>
 <td>10.000</td>
 <td>balanced</td>
@@ -2583,7 +2601,6 @@ Figure 5: Academic outcomes within each program. Each bar represents 100% of th
 <td>0.5351</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">3</th>
 <td>4</td>
 <td>1.000</td>
 <td>balanced</td>
@@ -2592,7 +2609,6 @@ Figure 5: Academic outcomes within each program. Each bar represents 100% of th
 <td>0.5349</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">4</th>
 <td>5</td>
 <td>100.000</td>
 <td>balanced</td>
@@ -2601,7 +2617,6 @@ Figure 5: Academic outcomes within each program. Each bar represents 100% of th
 <td>0.5345</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">5</th>
 <td>6</td>
 <td>0.001</td>
 <td>balanced</td>
@@ -2610,7 +2625,6 @@ Figure 5: Academic outcomes within each program. Each bar represents 100% of th
 <td>0.4988</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">6</th>
 <td>7</td>
 <td>100.000</td>
 <td>none</td>
@@ -2619,7 +2633,6 @@ Figure 5: Academic outcomes within each program. Each bar represents 100% of th
 <td>0.4880</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">7</th>
 <td>8</td>
 <td>10.000</td>
 <td>none</td>
@@ -2628,7 +2641,6 @@ Figure 5: Academic outcomes within each program. Each bar represents 100% of th
 <td>0.4873</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">8</th>
 <td>9</td>
 <td>1.000</td>
 <td>none</td>
@@ -2637,7 +2649,6 @@ Figure 5: Academic outcomes within each program. Each bar represents 100% of th
 <td>0.4838</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">9</th>
 <td>10</td>
 <td>0.100</td>
 <td>none</td>
@@ -2646,7 +2657,6 @@ Figure 5: Academic outcomes within each program. Each bar represents 100% of th
 <td>0.4604</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">10</th>
 <td>11</td>
 <td>0.010</td>
 <td>none</td>
@@ -2655,7 +2665,6 @@ Figure 5: Academic outcomes within each program. Each bar represents 100% of th
 <td>0.4149</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">11</th>
 <td>12</td>
 <td>0.001</td>
 <td>none</td>
@@ -2665,21 +2674,23 @@ Figure 5: Academic outcomes within each program. Each bar represents 100% of th
 </tr>
 </tbody>
 </table>
-
 </div>
+</div>
+</figure>
 </div>
 </div>
 <p>Balanced class weights gave a greater average macro F1 for every value of C than the unweighted models. Scores were similar for all values of C with balanced class weights, except at C = 0.001, the strongest regularization tested. A combination of C = 0.01 with balanced class weights gives the best performance, achieving a validation macro F1 score of 0.522.</p>
-<p><strong>Table 4. Cross-validation scores for the baseline and logistic regression models (base and tuned) on training data.</strong></p>
-<div id="b434b204" class="cell" data-execution_count="4">
+<div class="cell" data-execution_count="4">
+<div id="tbl-model-cv" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="4">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-model-cv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 4: Cross-validation scores for the baseline and logistic regression models (base and tuned) on training data.
+</figcaption>
+<div aria-describedby="tbl-model-cv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output cell-output-display" data-execution_count="4">
-<div>
-
-
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<table class="dataframe cell caption-top table table-sm table-striped small" data-border="1">
 <thead>
 <tr class="header">
-<th data-quarto-table-cell-role="th"></th>
 <th data-quarto-table-cell-role="th">Model</th>
 <th data-quarto-table-cell-role="th">Validation macro F1</th>
 <th data-quarto-table-cell-role="th">Validation Std</th>
@@ -2688,21 +2699,18 @@ Figure 5: Academic outcomes within each program. Each bar represents 100% of th
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">0</th>
 <td>Baseline (most frequent class)</td>
 <td>0.2220</td>
 <td>0.0002</td>
 <td>0.2220</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
 <td>Logistic Regression (default param)</td>
 <td>0.4706</td>
 <td>0.0113</td>
 <td>0.4838</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">2</th>
 <td>Logistic Regression (tuned)</td>
 <td>0.5220</td>
 <td>0.0277</td>
@@ -2710,24 +2718,26 @@ Figure 5: Academic outcomes within each program. Each bar represents 100% of th
 </tr>
 </tbody>
 </table>
-
 </div>
 </div>
+</figure>
 </div>
-<p>Table 4 compares the performance of the baseline model and the default and tuned logistic regression models. The baseline model, with most frequent class prediction, reached a macro F1 of 0.222. The un-tuned logistic regression model increased this to 0.471. Further tuning of regularization and class balance brought the macro F1 score of the model to 0.522.</p>
+</div>
+<p><a href="#tbl-model-cv" class="quarto-xref">Table 4</a> compares the performance of the baseline model and the default and tuned logistic regression models. The baseline model, with most frequent class prediction, reached a macro F1 of 0.222. The un-tuned logistic regression model increased this to 0.471. Further tuning of regularization and class balance brought the macro F1 score of the model to 0.522.</p>
 </section>
 <section id="held-out-test-performance" class="level2">
 <h2 class="anchored" data-anchor-id="held-out-test-performance">Held-out test performance</h2>
-<p><strong>Table 5. Test performance metrics for the baseline and tuned logistic regression model.</strong></p>
-<div id="3a62c58f" class="cell" data-execution_count="5">
+<div class="cell" data-execution_count="5">
+<div id="tbl-model-test" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="5">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-model-test-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 5: Test performance metrics for the baseline and tuned logistic regression model.
+</figcaption>
+<div aria-describedby="tbl-model-test-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output cell-output-display" data-execution_count="5">
-<div>
-
-
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<table class="dataframe cell caption-top table table-sm table-striped small" data-border="1">
 <thead>
 <tr class="header">
-<th data-quarto-table-cell-role="th"></th>
 <th data-quarto-table-cell-role="th">Model</th>
 <th data-quarto-table-cell-role="th">Accuracy</th>
 <th data-quarto-table-cell-role="th">Macro Precision</th>
@@ -2737,7 +2747,6 @@ Figure 5: Academic outcomes within each program. Each bar represents 100% of th
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">0</th>
 <td>Baseline (most frequent)</td>
 <td>0.499</td>
 <td>0.166</td>
@@ -2745,7 +2754,6 @@ Figure 5: Academic outcomes within each program. Each bar represents 100% of th
 <td>0.222</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
 <td>Logistic Regression (tuned)</td>
 <td>0.546</td>
 <td>0.512</td>
@@ -2754,21 +2762,23 @@ Figure 5: Academic outcomes within each program. Each bar represents 100% of th
 </tr>
 </tbody>
 </table>
-
 </div>
 </div>
+</figure>
 </div>
-<p>Running the tuned model on the test data resulted in a macro F1 of 0.509, while the baseline model was 0.222 in Table 5. This result is close to the validation result of 0.522. The accuracy for the baseline model is 0.499 where the tuned logistic regression model achieved 0.546.</p>
-<p><strong>Table 6. Test metrics for the tuned logistic regression model by class</strong></p>
-<div id="d48ddad8" class="cell" data-execution_count="6">
+</div>
+<p>Running the tuned model on the test data resulted in a macro F1 of 0.509, while the baseline model was 0.222 in <a href="#tbl-model-test" class="quarto-xref">Table 5</a>. This result is close to the validation result of 0.522. The accuracy for the baseline model is 0.499 where the tuned logistic regression model achieved 0.546.</p>
+<div class="cell" data-execution_count="6">
+<div id="tbl-class-metrics" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="6">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-class-metrics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 6: Test metrics for the tuned logistic regression model by class.
+</figcaption>
+<div aria-describedby="tbl-class-metrics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output cell-output-display" data-execution_count="6">
-<div>
-
-
-<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<table class="dataframe cell caption-top table table-sm table-striped small" data-border="1">
 <thead>
 <tr class="header">
-<th data-quarto-table-cell-role="th"></th>
 <th data-quarto-table-cell-role="th">Outcome</th>
 <th data-quarto-table-cell-role="th">Precision</th>
 <th data-quarto-table-cell-role="th">Recall</th>
@@ -2778,7 +2788,6 @@ Figure 5: Academic outcomes within each program. Each bar represents 100% of th
 </thead>
 <tbody>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">0</th>
 <td>Dropout</td>
 <td>0.505</td>
 <td>0.511</td>
@@ -2786,7 +2795,6 @@ Figure 5: Academic outcomes within each program. Each bar represents 100% of th
 <td>284</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">1</th>
 <td>Enrolled</td>
 <td>0.301</td>
 <td>0.434</td>
@@ -2794,7 +2802,6 @@ Figure 5: Academic outcomes within each program. Each bar represents 100% of th
 <td>159</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">2</th>
 <td>Graduate</td>
 <td>0.729</td>
 <td>0.609</td>
@@ -2803,8 +2810,9 @@ Figure 5: Academic outcomes within each program. Each bar represents 100% of th
 </tr>
 </tbody>
 </table>
-
 </div>
+</div>
+</figure>
 </div>
 </div>
 <div id="fig-confusion" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -2817,14 +2825,14 @@ Figure 6: Confusion matrix for the tuned logistic regression model on 885 held-
 </figcaption>
 </figure>
 </div>
-<p>The performance of the tuned model differed by the three student outcomes as shown in Table 6. For students that graduated, the model performed the strongest achieving an F1 score of 0.663. The model performed worse for dropouts and enrolled students with F1 scores of 0.508 and 0.356, respectively. Of the 442 test students that graduated, the model identified 269 of them correctly. The confusion matrix in <a href="#fig-confusion" class="quarto-xref">Figure 6</a> shows where the errors were concentrated. Notably, 98 of the 442 test students that graduated were predicted as dropouts and 85 of test students that dropped out were classified as enrolled. The model was able to capture 145 of 284 of the test dropouts, with a recall of 0.511.</p>
+<p>The performance of the tuned model differed by the three student outcomes as shown in <a href="#tbl-class-metrics" class="quarto-xref">Table 6</a>. For students that graduated, the model performed the strongest achieving an F1 score of 0.663. The model performed worse for dropouts and enrolled students with F1 scores of 0.508 and 0.356, respectively. Of the 442 test students that graduated, the model identified 269 of them correctly. The confusion matrix in <a href="#fig-confusion" class="quarto-xref">Figure 6</a> shows where the errors were concentrated. Notably, 98 of the 442 test students that graduated were predicted as dropouts and 85 of test students that dropped out were classified as enrolled. The model was able to capture 145 of 284 of the test dropouts, with a recall of 0.511.</p>
 </section>
 </section>
 <section id="discussion" class="level1">
 <h1>Discussion</h1>
-<p>The five enrollment predictors helped distinguish later academic outcomes, particularly graduation. Table 6 shows that the model’s test F1 score was highest for graduates (0.663) and lowest for students still enrolled (0.356). The training data give some context for that difference. Students who later dropped out and those still enrolled had the same median admission grade, 124.2 out of 200 (<a href="#fig-entry" class="quarto-xref">Figure 2</a>). Informatics Engineering and Evening Management also had similar dropout shares but different shares of students still studying (<a href="#fig-programs" class="quarto-xref">Figure 5</a>). We expected program to offer some information and admission grade alone to leave considerable uncertainty. The test results fit that expectation, although this analysis did not isolate the contribution of either predictor.</p>
+<p>The five enrollment predictors helped distinguish later academic outcomes, particularly graduation. <a href="#tbl-class-metrics" class="quarto-xref">Table 6</a> shows that the model’s test F1 score was highest for graduates (0.663) and lowest for students still enrolled (0.356). The training data give some context for that difference. Students who later dropped out and those still enrolled had the same median admission grade, 124.2 out of 200 (<a href="#fig-entry" class="quarto-xref">Figure 2</a>). Informatics Engineering and Evening Management also had similar dropout shares but different shares of students still studying (<a href="#fig-programs" class="quarto-xref">Figure 5</a>). We expected program to offer some information and admission grade alone to leave considerable uncertainty. The test results fit that expectation, although this analysis did not isolate the contribution of either predictor.</p>
 <p>For an adviser, the two directions of error have different consequences. Of the 284 students who dropped out, the model classified 85 as still enrolled and 54 as graduates (<a href="#fig-confusion" class="quarto-xref">Figure 6</a>). All 139 could miss an offer of support if outreach depended on a dropout prediction. In the other direction, 98 students who graduated would have received a dropout flag. The overlap in admission grades offers one plausible reason why future graduates can resemble students who leave. The confusion matrix shows how often this happened, but it cannot tell us why a particular student received that prediction.</p>
-<p>The tuned model’s average training and validation macro F1 scores were close (0.529 and 0.522, Table 4), and its held-out score was 0.509. This small gap gives little evidence of severe overfitting within this cohort. The five predictors may carry limited information about events that occur after enrollment, or logistic regression may miss relationships among them. We also assumed scholarship status was known when the student enrolled. An award recorded later would give the model information an adviser did not yet have. All records came from one institution, so performance at another institution remains an open question.</p>
+<p>The tuned model’s average training and validation macro F1 scores were close (0.529 and 0.522, <a href="#tbl-model-cv" class="quarto-xref">Table 4</a>), and its held-out score was 0.509. This small gap gives little evidence of severe overfitting within this cohort. The five predictors may carry limited information about events that occur after enrollment, or logistic regression may miss relationships among them. We also assumed scholarship status was known when the student enrolled. An award recorded later would give the model information an adviser did not yet have. All records came from one institution, so performance at another institution remains an open question.</p>
 <p>A follow-up could verify scholarship award dates, add prior qualification and its grade, and compare logistic regression with a tree-based model that can capture differences across programs and entry routes. A separate question is how an adviser should use the estimated dropout probabilities. On a later cohort, we could test whether students assigned similar probabilities actually drop out at similar rates. We could then compare how many students an advising team could contact at different thresholds, how many dropouts it would reach, and how many it would miss.</p>
 </section>
 <section id="computational-workflow" class="level1">
