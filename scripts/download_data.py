@@ -1,12 +1,16 @@
 """Download the UCI student outcomes archive and save its original CSV."""
 
 import csv
-from io import BytesIO, StringIO
+import os
+import sys
+from io import StringIO
 from pathlib import Path
 from urllib.request import urlopen
-from zipfile import BadZipFile, ZipFile
 
 import click
+
+sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
+from src.extract_csv_from_zip import extract_csv_from_zip
 
 
 @click.command()
@@ -24,15 +28,14 @@ def main(url, output):
 
     try:
         with urlopen(url, timeout=30) as response:
-            archive = BytesIO(response.read())
-        with ZipFile(archive) as dataset:
-            raw = dataset.read("data.csv")
-    except BadZipFile as error:
-        raise click.ClickException("Invalid ZIP archive.") from error
-    except KeyError as error:
-        raise click.ClickException("The ZIP is missing data.csv.") from error
+            archive = response.read()
     except (OSError, ValueError) as error:
         raise click.ClickException(f"Download failed: {error}") from error
+
+    try:
+        raw = extract_csv_from_zip(archive)
+    except ValueError as error:
+        raise click.ClickException(str(error)) from error
 
     try:
         text = StringIO(raw.decode("utf-8-sig"), newline="")

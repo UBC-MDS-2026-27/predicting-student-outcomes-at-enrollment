@@ -9,7 +9,7 @@
 all : publish
 
 # Download the data from UCI
-data/raw/data.csv : scripts/download_data.py
+data/raw/data.csv : scripts/download_data.py src/extract_csv_from_zip.py
 	uv run python scripts/download_data.py \
 		--url https://archive.ics.uci.edu/static/public/697/predict+students+dropout+and+academic+success.zip \
 		--output data/raw/data.csv
