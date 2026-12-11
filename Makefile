@@ -55,7 +55,7 @@ results/model_per_class.csv &: data/processed/train.csv \
 		--seed 522
 
 # Render the report after all analysis outputs are available.
-reports/student-academic-outcomes.html : reports/student-academic-outcomes.qmd \
+reports/student-academic-outcomes.html reports/student-academic-outcomes.pdf &: reports/student-academic-outcomes.qmd \
 _quarto.yml reports/references.bib \
 results/eda_outcomes.png \
 results/eda_entry_intervals.png \
@@ -75,20 +75,24 @@ results/model_tuning.csv \
 results/model_cv_scores.csv \
 results/model_test_scores.csv \
 results/model_per_class.csv
-	uv run quarto render reports/student-academic-outcomes.qmd
+	uv run quarto render reports/student-academic-outcomes.qmd --to all
 
 # Copy the report to docs/ for GitHub pages to publish the report from
-publish : docs/index.html
+publish : docs/index.html docs/student-academic-outcomes.pdf
 
 docs/index.html : reports/student-academic-outcomes.html
 	mkdir -p docs
 	cp reports/student-academic-outcomes.html docs/index.html
 	touch docs/.nojekyll
 
+docs/student-academic-outcomes.pdf : reports/student-academic-outcomes.pdf
+	mkdir -p docs
+	cp $< $@
+
 # Delete everything the pipeline made, but keep docs/. `make all` will then start from scratch.
 clean :
 	rm -f data/raw/data.csv data/processed/train.csv data/processed/test.csv
-	rm -f results/*.csv results/*.png reports/student-academic-outcomes.html
+	rm -f results/*.csv results/*.png reports/student-academic-outcomes.html reports/student-academic-outcomes.pdf
 
 
 # adapted from https://github.com/UBC-MDS/DSCI_522_project-template-breast-cancer-predictor/blob/3.0.0/Makefile

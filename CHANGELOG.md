@@ -2,6 +2,12 @@
 
 ## Milestone 4
 
+### Publish a PDF alongside the HTML report
+
+The TA asked where readers could find the report’s “Other Formats” link. @Abbiefied added a PDF option to the Quarto report and updated Make to build both formats and copy them into the GitHub Pages directory. Readers can open the printable report from the HTML sidebar. The PDF arranges the four authors in two columns so adjacent affiliations have room to wrap.
+
+[Project issue #111](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/issues/111)
+
 ### Read reported sample sizes and results from saved outputs
 
 @Abbiefied replaced typed results in the Summary, Methods, Results, Discussion, and figure captions with inline Python expressions. The tables and text share the same unrounded source values. The EDA script now exports age and grade distributions, and the model script saves the exact counts behind the confusion-matrix figure. Make tracks both CSVs when building the report.
