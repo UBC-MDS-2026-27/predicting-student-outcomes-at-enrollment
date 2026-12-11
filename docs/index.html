@@ -2309,13 +2309,13 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 
 <section id="summary" class="level1">
 <h1>Summary</h1>
-<p>How well can information available at enrollment predict whether a student will drop out, still be studying, or graduate by the end of their program’s normal duration? We studied 4,424 students at one Portuguese institution. On the 885 students held out for testing, logistic regression with five enrollment predictors scored 0.509 on macro F1, which balances precision and recall within each outcome and gives all three outcomes equal weight. Always predicting graduation scored 0.222. The model identified 145 of the 284 students who dropped out. Using its predictions alone to decide whom to contact would therefore miss nearly half the students an adviser hoped to reach.</p>
+<p>How well can information available at enrollment predict whether a student will drop out, still be studying, or graduate by the end of their program’s normal duration? We studied 4,424 students at one Portuguese institution. On the 885 students held out for testing, logistic regression with five enrollment predictors scored 0.509 on macro F1, which balances precision and recall within each outcome and gives all three outcomes equal weight. Always predicting graduation scored 0.222. The model identified 145 of the 284 students who dropped out. Using its predictions alone to decide whom to contact would therefore miss 48.9% of the students an adviser hoped to reach.</p>
 </section>
 <section id="introduction" class="level1">
 <h1>Introduction</h1>
 <p>An academic adviser meets a new student before the student has taken a course or earned a semester grade. At that point, the institution already knows the program the student entered, how they applied and their admission grade. If these details help distinguish later academic outcomes, they could inform which students are offered an early conversation about support. A missed dropout could mean a missed opportunity for outreach. Equally, a student who needs longer to finish could be misidentified as having left.</p>
 <p><strong>Using information available at enrollment, how well can we predict whether a student will have dropped out, still be enrolled, or have graduated by the end of their program’s normal duration?</strong></p>
-<p>We use the public <em>Predict Students’ Dropout and Academic Success</em> dataset. Each of the 4,424 rows represents one undergraduate student at the Polytechnic Institute of Portalegre in Portugal, across 17 programs. The source records 36 predictors covering prior education, demographics, socioeconomic conditions and academic performance. The target is their recorded academic status at the end of the program’s normal duration. A student labeled <em>Enrolled</em> was still studying at that cutoff and could graduate later. The source also contains academic performance recorded at the end of each of the first two semesters. This distinction between entry information and later observations determines which variables are eligible for an enrollment-time prediction <span class="citation" data-cites="uci cohort">(<a href="#ref-uci" role="doc-biblioref">Realinho et al. 2021</a>, <a href="#ref-cohort" role="doc-biblioref">2022</a>)</span>.</p>
+<p>We use the public <em>Predict Students’ Dropout and Academic Success</em> dataset. Each of the 4,424 rows represents one undergraduate student at the Polytechnic Institute of Portalegre in Portugal. The training split includes 17 programs. The source records 36 predictors covering prior education, demographics, socioeconomic conditions and academic performance. The target is their recorded academic status at the end of the program’s normal duration. A student labeled <em>Enrolled</em> was still studying at that cutoff and could graduate later. The source also contains academic performance recorded at the end of each of the first two semesters. This distinction between entry information and later observations determines which variables are eligible for an enrollment-time prediction <span class="citation" data-cites="uci cohort">(<a href="#ref-uci" role="doc-biblioref">Realinho et al. 2021</a>, <a href="#ref-cohort" role="doc-biblioref">2022</a>)</span>.</p>
 </section>
 <section id="methods" class="level1">
 <h1>Methods</h1>
@@ -2329,7 +2329,7 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 </section>
 <section id="exploratory-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="exploratory-analysis">Exploratory analysis</h2>
-<p>We counted outcomes, checked missing values and duplicate records, and used the source dictionary to interpret numeric category codes. Most students enrolled in their late teens or early twenties. The median age was 20 years, but a few much older entrants, with ages reaching 70, pulled the mean up to 23.1 years. We therefore report the median, which describes the middle student and is less sensitive to extreme ages. For both age and admission grade, we compare each outcome group’s median and interquartile range (the middle 50% of students). For application route, program and financial status, we calculated percentages within each subgroup and reported its size. This matters because program enrollments range from eight to several hundred training students. We used these comparisons to propose features for classification <span class="citation" data-cites="uci">(<a href="#ref-uci" role="doc-biblioref">Realinho et al. 2021</a>)</span>.</p>
+<p>We counted outcomes, checked missing values and duplicate records, and used the source dictionary to interpret numeric category codes. Most students enrolled in their late teens or early twenties. The median age was 20 years, but a few much older entrants, with ages reaching 70, pulled the mean up to 23.1 years. We therefore report the median, which describes the middle student and is less sensitive to extreme ages. For both age and admission grade, we compare each outcome group’s median and interquartile range (the middle 50% of students). For application route, program and financial status, we calculated percentages within each subgroup and reported its size. This matters because program enrollments range from 8 to 622 training students. We used these comparisons to propose features for classification <span class="citation" data-cites="uci">(<a href="#ref-uci" role="doc-biblioref">Realinho et al. 2021</a>)</span>.</p>
 </section>
 <section id="model-and-evaluation" class="level2">
 <h2 class="anchored" data-anchor-id="model-and-evaluation">Model and evaluation</h2>
@@ -2351,14 +2351,14 @@ var requirejs,require,define;(function(global,setTimeout){var req,s,head,baseEle
 <h2 class="anchored" data-anchor-id="exploratory-findings">Exploratory findings</h2>
 <section id="what-information-is-available-for-exploration" class="level3">
 <h3 class="anchored" data-anchor-id="what-information-is-available-for-exploration">What information is available for exploration?</h3>
-<div class="cell" data-execution_count="1">
-<div id="tbl-training-profile" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="1">
+<div class="cell" data-execution_count="2">
+<div id="tbl-training-profile" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="2">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-training-profile-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table 1: Size and completeness of the training data. The last two rows count explicit “unknown” codes in the source data dictionary.
 </figcaption>
 <div aria-describedby="tbl-training-profile-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output cell-output-display" data-execution_count="1">
+<div class="cell-output cell-output-display" data-execution_count="2">
 <table class="dataframe cell caption-top table table-sm table-striped small" data-border="1">
 <thead>
 <tr class="header">
@@ -2398,7 +2398,7 @@ Table 1: Size and completeness of the training data. The last two rows count ex
 </figure>
 </div>
 </div>
-<p><a href="#tbl-training-profile" class="quarto-xref">Table 1</a> shows why a simple missing-value check tells only part of the story. All cells have a recorded value, yet for 101 students the value for maternal qualification explicitly means “unknown.” We retain this category. We also read program and application route codes as names of categories, since the distance between two codes has no academic interpretation.</p>
+<p><a href="#tbl-training-profile" class="quarto-xref">Table 1</a> shows why a simple missing-value check tells only part of the story. The profile records 0 empty cells, yet for 101 students the value for maternal qualification explicitly means “unknown.” We retain this category. We also read program and application route codes as names of categories, since the distance between two codes has no academic interpretation.</p>
 </section>
 <section id="how-common-was-each-academic-outcome" class="level3">
 <h3 class="anchored" data-anchor-id="how-common-was-each-academic-outcome">How common was each academic outcome?</h3>
@@ -2438,7 +2438,7 @@ Figure 3: Age at enrollment and admission grade by outcome. The black line mark
 </figure>
 </div>
 <p>In <a href="#fig-entry-box" class="quarto-xref">Figure 3</a>, older entrants appear beyond the upper age whisker in every outcome group. Even among graduates, whose median entry age was 19, the oldest entrant was 62. The admission grade boxes overlap substantially across all three outcomes.</p>
-<p>The dropout and still-enrolled groups had the same median admission grade, <strong>124.2 out of 200</strong> (<a href="#fig-entry" class="quarto-xref">Figure 2</a>). Even the graduate median of 127.3 sits inside the middle half of the dropout group, which spans 115.2 to 133.8. A grade near 125 would therefore give the adviser little basis, on its own, for distinguishing these outcomes.</p>
+<p>The dropout and still-enrolled groups had median admission grades of <strong>124.2 and 124.2 out of 200</strong>, respectively (<a href="#fig-entry" class="quarto-xref">Figure 2</a>). Even the graduate median of 127.3 sits inside the middle half of the dropout group, which spans 115.2 to 133.8. A grade near 125 would therefore give the adviser little basis, on its own, for distinguishing these outcomes.</p>
 <p>Age shows a clearer difference. The median entry ages were 23, 20 and 19 years for students who dropped out, remained enrolled and graduated, respectively. The middle half of the dropout group spanned ages 19 to 30, compared with 18 to 21 for graduates. This wider spread raises an important follow-up. One application route is specifically for applicants over 23, so its dropout share may partly reflect whom it admits.</p>
 </section>
 <section id="how-does-the-difference-between-application-routes-change-among-older-entrants" class="level3">
@@ -2453,7 +2453,7 @@ Figure 4: Dropout percentage by application route across all ages and among stu
 </figcaption>
 </figure>
 </div>
-<p>Across all ages, 56.1% of students entering through the over-23 route dropped out, compared with 26.9% through other routes (<a href="#fig-route" class="quarto-xref">Figure 4</a>). But those two groups draw from different age ranges. All 631 students on the over-23 route were at least 24. When we apply the same age restriction to other routes, 375 students remain and their dropout share rises to 52.0%.</p>
+<p>Across all ages, 56.1% of students entering through the over-23 route dropped out, compared with 26.9% through other routes (<a href="#fig-route" class="quarto-xref">Figure 4</a>). But those two groups draw from different age ranges. 631 of the 631 students on the over-23 route were at least 24. When we apply the same age restriction to other routes, 375 students remain and their dropout share rises to 52.0%.</p>
 <p>The observed gap falls from <strong>29.2 to 4.1 percentage points</strong>. That gives us a reason to test age and route together. Even within this age range, students can differ in exact age, program and other circumstances. Looking at program next also brings the students still enrolled back into view.</p>
 </section>
 <section id="what-can-two-programs-with-similar-dropout-shares-tell-us-about-continued-enrollment" class="level3">
@@ -2469,18 +2469,18 @@ Figure 5: Academic outcomes within each program. Each bar represents 100% of th
 </figure>
 </div>
 <p>Evening Management and Informatics Engineering look almost identical if we compare only dropout, at <strong>53.8% and 53.2%</strong> (<a href="#fig-programs" class="quarto-xref">Figure 5</a>). The difference emerges when we ask where the rest of their students were at the cutoff. In Informatics Engineering, 36.9% were still enrolled and 9.9% had graduated. In Evening Management, 21.0% were still enrolled and 25.2% had graduated. That distinction is precisely what the three-class prediction question preserves.</p>
-<p>Nursing provides a useful reference, with 71.4% of 622 students graduating. At the other end of the figure, Biofuel Production Technologies has only eight training students. One student accounts for 12.5 percentage points there. Program is worth testing, but the smallest groups provide little evidence for a precise program-specific prediction. Program is recorded at entry. Financial records raise a different question about what was known at that point.</p>
+<p>Nursing provides a useful reference, with 71.4% of 622 students graduating. At the other end of the figure, Biofuel Production Technologies has only 8 training students. One student accounts for 12.5 percentage points there. Program is worth testing, but the smallest groups provide little evidence for a precise program-specific prediction. Program is recorded at entry. Financial records raise a different question about what was known at that point.</p>
 </section>
 <section id="which-financial-differences-are-large-enough-to-investigate-and-when-were-they-observable" class="level3">
 <h3 class="anchored" data-anchor-id="which-financial-differences-are-large-enough-to-investigate-and-when-were-they-observable">Which financial differences are large enough to investigate, and when were they observable?</h3>
-<div class="cell" data-execution_count="2">
-<div id="tbl-financial-status" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="2">
+<div class="cell" data-execution_count="3">
+<div id="tbl-financial-status" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="3">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-financial-status-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table 2: Academic outcomes within each recorded financial status. Each pair of rows describes the full training set. Percentages across a row may differ slightly from 100 because of rounding.
 </figcaption>
 <div aria-describedby="tbl-financial-status-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output cell-output-display" data-execution_count="2">
+<div class="cell-output cell-output-display" data-execution_count="3">
 <table class="dataframe cell caption-top table table-sm table-striped small" data-border="1">
 <thead>
 <tr class="header">
@@ -2556,14 +2556,14 @@ Table 2: Academic outcomes within each recorded financial status. Each pair of 
 <section id="hyper-parameter-tuning-and-cross-validation" class="level2">
 <h2 class="anchored" data-anchor-id="hyper-parameter-tuning-and-cross-validation">Hyper-parameter tuning and cross-validation</h2>
 <p>We first compared different hyper parameters of C (regularization) and class weight on the logistic regression model. <a href="#tbl-model-tuning" class="quarto-xref">Table 3</a> shows the mean validation and training macro F1 scores for each combination of settings in the grid search.</p>
-<div class="cell" data-execution_count="3">
-<div id="tbl-model-tuning" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="3">
+<div class="cell" data-execution_count="4">
+<div id="tbl-model-tuning" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="4">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-model-tuning-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table 3: Logistic regression tuning results ranked by mean validation macro F1 across five folds.
 </figcaption>
 <div aria-describedby="tbl-model-tuning-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output cell-output-display" data-execution_count="3">
+<div class="cell-output cell-output-display" data-execution_count="4">
 <table class="dataframe cell caption-top table table-sm table-striped small" data-border="1">
 <thead>
 <tr class="header">
@@ -2679,15 +2679,15 @@ Table 3: Logistic regression tuning results ranked by mean validation macro F1 
 </figure>
 </div>
 </div>
-<p>Balanced class weights gave a greater average macro F1 for every value of C than the unweighted models. Scores were similar for all values of C with balanced class weights, except at C = 0.001, the strongest regularization tested. A combination of C = 0.01 with balanced class weights gives the best performance, achieving a validation macro F1 score of 0.522.</p>
-<div class="cell" data-execution_count="4">
-<div id="tbl-model-cv" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="4">
+<p>Balanced class weights gave a greater average macro F1 for every value of C than the unweighted models. Scores were similar for all values of C with balanced class weights, except at C = 0.001, the strongest regularization tested. A combination of C = 0.01 with class weight balanced gives the best performance, achieving a validation macro F1 score of 0.522.</p>
+<div class="cell" data-execution_count="5">
+<div id="tbl-model-cv" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="5">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-model-cv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table 4: Cross-validation scores for the baseline and logistic regression models (base and tuned) on training data.
 </figcaption>
 <div aria-describedby="tbl-model-cv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output cell-output-display" data-execution_count="4">
+<div class="cell-output cell-output-display" data-execution_count="5">
 <table class="dataframe cell caption-top table table-sm table-striped small" data-border="1">
 <thead>
 <tr class="header">
@@ -2727,14 +2727,14 @@ Table 4: Cross-validation scores for the baseline and logistic regression model
 </section>
 <section id="held-out-test-performance" class="level2">
 <h2 class="anchored" data-anchor-id="held-out-test-performance">Held-out test performance</h2>
-<div class="cell" data-execution_count="5">
-<div id="tbl-model-test" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="5">
+<div class="cell" data-execution_count="6">
+<div id="tbl-model-test" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="6">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-model-test-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table 5: Test performance metrics for the baseline and tuned logistic regression model.
 </figcaption>
 <div aria-describedby="tbl-model-test-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output cell-output-display" data-execution_count="5">
+<div class="cell-output cell-output-display" data-execution_count="6">
 <table class="dataframe cell caption-top table table-sm table-striped small" data-border="1">
 <thead>
 <tr class="header">
@@ -2768,14 +2768,14 @@ Table 5: Test performance metrics for the baseline and tuned logistic regressio
 </div>
 </div>
 <p>Running the tuned model on the test data resulted in a macro F1 of 0.509, while the baseline model was 0.222 in <a href="#tbl-model-test" class="quarto-xref">Table 5</a>. This result is close to the validation result of 0.522. The accuracy for the baseline model is 0.499 where the tuned logistic regression model achieved 0.546.</p>
-<div class="cell" data-execution_count="6">
-<div id="tbl-class-metrics" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="6">
+<div class="cell" data-execution_count="7">
+<div id="tbl-class-metrics" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="7">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-class-metrics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table 6: Test metrics for the tuned logistic regression model by class.
 </figcaption>
 <div aria-describedby="tbl-class-metrics-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<div class="cell-output cell-output-display" data-execution_count="6">
+<div class="cell-output cell-output-display" data-execution_count="7">
 <table class="dataframe cell caption-top table table-sm table-striped small" data-border="1">
 <thead>
 <tr class="header">
@@ -2830,7 +2830,7 @@ Figure 6: Confusion matrix for the tuned logistic regression model on 885 held-
 </section>
 <section id="discussion" class="level1">
 <h1>Discussion</h1>
-<p>The five enrollment predictors helped distinguish later academic outcomes, particularly graduation. <a href="#tbl-class-metrics" class="quarto-xref">Table 6</a> shows that the model’s test F1 score was highest for graduates (0.663) and lowest for students still enrolled (0.356). The training data give some context for that difference. Students who later dropped out and those still enrolled had the same median admission grade, 124.2 out of 200 (<a href="#fig-entry" class="quarto-xref">Figure 2</a>). Informatics Engineering and Evening Management also had similar dropout shares but different shares of students still studying (<a href="#fig-programs" class="quarto-xref">Figure 5</a>). We expected program to offer some information and admission grade alone to leave considerable uncertainty. The test results fit that expectation, although this analysis did not isolate the contribution of either predictor.</p>
+<p>The five enrollment predictors helped distinguish later academic outcomes, particularly graduation. <a href="#tbl-class-metrics" class="quarto-xref">Table 6</a> shows that the model’s test F1 score was highest for graduates (0.663) and lowest for students still enrolled (0.356). The training data give some context for that difference. Students who later dropped out and those still enrolled had median admission grades of 124.2 and 124.2 out of 200, respectively (<a href="#fig-entry" class="quarto-xref">Figure 2</a>). Informatics Engineering and Evening Management also had similar dropout shares but different shares of students still studying (<a href="#fig-programs" class="quarto-xref">Figure 5</a>). We expected program to offer some information and admission grade alone to leave considerable uncertainty. The test results fit that expectation, although this analysis did not isolate the contribution of either predictor.</p>
 <p>For an adviser, the two directions of error have different consequences. Of the 284 students who dropped out, the model classified 85 as still enrolled and 54 as graduates (<a href="#fig-confusion" class="quarto-xref">Figure 6</a>). All 139 could miss an offer of support if outreach depended on a dropout prediction. In the other direction, 98 students who graduated would have received a dropout flag. The overlap in admission grades offers one plausible reason why future graduates can resemble students who leave. The confusion matrix shows how often this happened, but it cannot tell us why a particular student received that prediction.</p>
 <p>The tuned model’s average training and validation macro F1 scores were close (0.529 and 0.522, <a href="#tbl-model-cv" class="quarto-xref">Table 4</a>), and its held-out score was 0.509. This small gap gives little evidence of severe overfitting within this cohort. The five predictors may carry limited information about events that occur after enrollment, or logistic regression may miss relationships among them. We also assumed scholarship status was known when the student enrolled. An award recorded later would give the model information an adviser did not yet have. All records came from one institution, so performance at another institution remains an open question.</p>
 <p>A follow-up could verify scholarship award dates, add prior qualification and its grade, and compare logistic regression with a tree-based model that can capture differences across programs and entry routes. A separate question is how an adviser should use the estimated dropout probabilities. On a later cohort, we could test whether students assigned similar probabilities actually drop out at similar rates. We could then compare how many students an advising team could contact at different thresholds, how many dropouts it would reach, and how many it would miss.</p>

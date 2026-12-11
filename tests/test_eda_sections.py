@@ -24,7 +24,12 @@ SECTIONS = [
     (
         "entry",
         "Age at enrollment",
-        ["eda_entry_summary.csv", "eda_entry_intervals.png", "eda_entry_boxplots.png"],
+        [
+            "eda_entry_summary.csv",
+            "eda_entry_distribution.csv",
+            "eda_entry_intervals.png",
+            "eda_entry_boxplots.png",
+        ],
     ),
     ("routes", "Application mode", ["eda_application_routes.csv", "eda_application_routes.png"]),
     ("programs", "Course", ["eda_program_summary.csv", "eda_programs.png"]),
@@ -55,7 +60,21 @@ def test_section_preserves_outputs(section, missing_column, filenames, case, tmp
     assert sorted(p.name for p in tmp_path.iterdir()) == sorted(filenames)
     for filename in filenames:
         path = tmp_path / filename
-        if path.suffix == ".csv":
+        if filename == "eda_entry_distribution.csv":
+            stats = pd.read_csv(path).set_index(["Population", "Measure"])
+            for (population, measure), row in stats.iterrows():
+                group = data
+                if population != "All students":
+                    group = data.loc[data["Target"] == population]
+                assert row["count"] == len(group)
+                assert row["mean"] == pytest.approx(group[measure].mean())
+                for column, q in [("25%", 0.25), ("50%", 0.5), ("75%", 0.75)]:
+                    assert row[column] == pytest.approx(group[measure].quantile(q))
+            assert set(stats.index.get_level_values("Population")) == {
+                "All students",
+                *data["Target"],
+            }
+        elif path.suffix == ".csv":
             pd.testing.assert_frame_equal(
                 pd.read_csv(path),
                 pd.read_csv(FIXTURES / case / filename),
