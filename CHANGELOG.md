@@ -6,7 +6,7 @@
 
 The TA feedback on the Code of Conduct (Gradescope, Milestone 1) pointed out two punctuation errors. @Bodie946 added the missing space in “behaviour. They” and the final period on the meeting-times bullet, then proofread the rest of the policy for similar slips and found none. The rendered Markdown on GitHub shows both fixes.
 
-[Pull request](PR-LINK-HERE)
+[Project issue #199](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/119)
 
 ### Publish a PDF alongside the HTML report
 
