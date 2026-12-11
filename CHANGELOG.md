@@ -2,11 +2,17 @@
 
 ## Milestone 4
 
+### Tell outside users where to ask for help
+
+@michaelchan0491 noted in [peer review item 1](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/40#issuecomment-7539954798) that CONTRIBUTING.md explained how to report bugs and suggest changes but gave no route for a usage question. @Bodie946 added a “Getting help” section that tells readers to open an issue in the project tracker with a title starting “Question:”, lists what to include, and links to both the new-issue page and the existing issues.
+
+[Project issue #120](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/120)
+
 ### Correct the remaining conduct-policy typos
 
 The TA feedback on the Code of Conduct (Gradescope, Milestone 1) pointed out two punctuation errors. @Bodie946 added the missing space in “behaviour. They” and the final period on the meeting-times bullet, then proofread the rest of the policy for similar slips and found none. The rendered Markdown on GitHub shows both fixes.
 
-[Pull request](PR-LINK-HERE)
+[Project issue #119](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/119)
 
 ### Publish a PDF alongside the HTML report
 

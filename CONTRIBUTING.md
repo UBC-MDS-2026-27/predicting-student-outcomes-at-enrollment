@@ -10,6 +10,10 @@ For a **bug report**, explain what you expected to happen, what actually happene
 
 For a **suggested change**, identify the affected part of the project and explain why the change would help. For example, if a figure is difficult to interpret, give its number or section heading and describe the comparison you want readers to be able to make.
 
+## Getting help
+
+If you have a question about using the project, such as running the analysis in the container or reproducing the report, [open a new issue](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/issues/new) in the project issue tracker and start the title with “Question:”. Describe what you were trying to do, the command you ran, any error message, and your operating system. Search the [existing issues](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/issues) first, because someone may already have asked. A team member will reply in the issue. Use the same tracker for bug reports and suggested changes, as described above.
+
 ## Setting up the project
 *Instructions adapted from [Milestone 2, step 6](https://ubc-mds.github.io/DSCI_522_dsci-workflows_students/assignments/milestone2.html#positron-ssh)*
 
