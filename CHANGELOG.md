@@ -2,6 +2,12 @@
 
 ## Milestone 4
 
+### Proofread the reader instructions
+
+The TA feedback on the README (Gradescope, Milestone 1) found spelling and grammar errors. After the Make instructions landed, @Bodie946 proofread the whole README, ran a spell check on its prose and read the steps as a new reader would. The changes fix the grammar in the AI use paragraph (“my dividing” is now “by dividing it”), name the container command in full when telling readers to rerun `make all`, say which file holds the `summarize_outcomes` helper, and make the Dockerfile dependency note use the same “Docker Desktop” name as Step 1. All commands remain copyable.
+
+[Pull request](PR-LINK-HERE)
+
 ### Break the EDA script into focused functions
 
 The TA feedback on the EDA script (Gradescope, Milestone 3) found it hard to follow because it mixed data summaries, plotting and file output. @Bodie946 moved each EDA section into its own helper in `src/eda_*.py` (`write_profile`, `write_outcomes`, `write_entry`, `write_routes`, `write_programs` and `write_financial`). `scripts/eda.py` now only reads the options and the training data, calls the helpers in order and reports progress. New tests in `tests/test_eda_sections.py` and `tests/test_eda_cli.py` use small fixtures to check each helper’s output files and tables, the missing-column errors, the unchanged input data and the command-line entry point. The Makefile lists `src/eda_*.py` as a prerequisite of the EDA outputs. In the pinned Docker image, the six CSVs and five PNGs produced before and after the refactor were byte-for-byte identical. The full test suite reports 60 passed on `main` (commit `595d4d9`).
