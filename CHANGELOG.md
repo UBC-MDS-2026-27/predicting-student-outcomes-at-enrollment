@@ -36,6 +36,8 @@ The TA asked where readers could find the report’s “Other Formats” link. @
 
 @colbyy03 addressed [peer review item 2 from @AliceZYJ26](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/40#issuecomment-7541237280), which asked for one command to run the scripts in order and update the published report. Added the Makefile with `all`, `clean` and `publish` targets. @Bodie946 updated the README with the Make commands and the container test command.
 
+@Bodie946 verified the revised instructions in a fresh clone on Windows 11 (Git Bash, Docker Desktop, Linux containers) at commit `<SHA>` with image `rjcrystal786/predicting-student-outcomes-at-enrollment:sha-eb506e2`. `make all` built the report and published `docs/index.html` and the PDF. A second `make all` ran no steps. After deleting `results/model_per_class.csv`, `make all` regenerated it. `pytest` reported `<N> passed`. `make clean` preserved `docs/`, and `make all` rebuilt the outputs afterward.
+
 [Makefile PR #88](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/88) · [README PR #90](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/90)
 
 ### Validate training outcomes before model fitting
