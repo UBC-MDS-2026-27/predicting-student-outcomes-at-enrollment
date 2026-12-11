@@ -27,7 +27,6 @@ SECTIONS = [
         [
             "eda_entry_summary.csv",
             "eda_entry_distribution.csv",
-            "eda_entry_intervals.png",
             "eda_entry_boxplots.png",
         ],
     ),
