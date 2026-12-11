@@ -6,22 +6,20 @@
 
 The TA feedback on the README (Gradescope, Milestone 1) found spelling and grammar errors. After the Make instructions landed, @Bodie946 proofread the whole README, ran a spell check on its prose and read the steps as a new reader would. The changes fix the grammar in the AI use paragraph (“my dividing” is now “by dividing it”), name the container command in full when telling readers to rerun `make all`, say which file holds the `summarize_outcomes` helper, and make the Dockerfile dependency note use the same “Docker Desktop” name as Step 1. All commands remain copyable.
 
-<<<<<<< Updated upstream
 [Pull request #123](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/123)
+
 ### Keep the boxplots and remove the overlapping interval plot
 
 @michaelchan0491 noted in [peer review item 2](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/40#issuecomment-7539954798) that the median-and-interval plot and the boxplots both show medians and the middle 50% of each group. The boxplots also show the whiskers and outliers used in the discussion, so @Bodie946 kept them and removed `eda_entry_intervals.png`. The change removes the plot from `src/eda_entry.py` and the Makefile, updates the report text and the `@fig-entry-box` references, and changes the EDA tests and README from five figures to four. The quartiles that the interval plot drew remain in `eda_entry_distribution.csv`. `make all` still builds the report, and the rendered HTML has no broken figure links.
 
 [Pull request](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/122)
-=======
-[Pull request](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/123)
->>>>>>> Stashed changes
 
 ### Break the EDA script into focused functions
 
 The TA feedback on the EDA script (Gradescope, Milestone 3) found it hard to follow because it mixed data summaries, plotting and file output. @Bodie946 moved each EDA section into its own helper in `src/eda_*.py` (`write_profile`, `write_outcomes`, `write_entry`, `write_routes`, `write_programs` and `write_financial`). `scripts/eda.py` now only reads the options and the training data, calls the helpers in order and reports progress. New tests in `tests/test_eda_sections.py` and `tests/test_eda_cli.py` use small fixtures to check each helper’s output files and tables, the missing-column errors, the unchanged input data and the command-line entry point. The Makefile lists `src/eda_*.py` as a prerequisite of the EDA outputs. In the pinned Docker image, the six CSVs and five PNGs produced before and after the refactor were byte-for-byte identical. The full test suite reports 60 passed on `main` (commit `595d4d9`).
 
 [Pull request #90](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/90)
+
 ### Tell outside users where to ask for help
 
 @michaelchan0491 noted in [peer review item 1](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/40#issuecomment-7539954798) that CONTRIBUTING.md explained how to report bugs and suggest changes but gave no route for a usage question. @Bodie946 added a “Getting help” section that tells readers to open an issue in the project tracker with a title starting “Question:”, lists what to include, and links to both the new-issue page and the existing issues.
