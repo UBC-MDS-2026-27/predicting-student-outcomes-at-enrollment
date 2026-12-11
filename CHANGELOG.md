@@ -2,6 +2,12 @@
 
 ## Milestone 4
 
+### Read reported sample sizes and results from saved outputs
+
+@Abbiefied replaced typed results in the Summary, Methods, Results, Discussion, and figure captions with inline Python expressions. The tables and text share the same unrounded source values. The EDA script now exports age and grade distributions, and the model script saves the exact counts behind the confusion-matrix figure. Make tracks both CSVs when building the report.
+
+[Project issue #109](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/issues/109)
+
 ### Add author affiliations to the report
 
 @Abbiefied addressed [peer review item 4 from @Rohan-CH](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/40#issuecomment-7538949081). Added the University of British Columbia as a shared affiliation in the Quarto author metadata and linked all four authors to it.
