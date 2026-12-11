@@ -81,7 +81,7 @@ The [Makefile](Makefile) downloads the UCI dataset, validates and splits the rec
 
 Before splitting, the preparation script checks category codes and numeric ranges with Pandera. It removes semester-performance columns and creates a stratified split with seed 522. The resulting `data/processed/train.csv` contains 3,539 students, and `data/processed/test.csv` contains 885 students. Each file contains 24 candidate predictors and `Target`. Exploration and model development use the training data; the test data are reserved for final evaluation.
 
-The EDA script calls the documented section functions in `src/eda_*.py`, including the outcome-summary helper, and saves five figures and seven tables in `results/`. The modeling script saves its evaluation tables, labeled confusion counts, and confusion-matrix figure in the same directory. The report reads these saved outputs.
+The EDA script calls the documented section functions in `src/eda_*.py`, including the outcome-summary helper, and saves four figures and seven tables in `results/`. The modeling script saves its evaluation tables, labeled confusion counts, and confusion-matrix figure in the same directory. The report reads these saved outputs.
 
 The `--rm` option removes the temporary container when the command finishes. Generated files remain in your local repository because Compose mounts the project directory into the container. Make uses file targets and prerequisites to determine which steps need to run when data, scripts, or EDA helpers change. Run the same `make all` command after making changes.
 

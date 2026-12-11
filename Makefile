@@ -24,7 +24,6 @@ data/processed/train.csv data/processed/test.csv &: data/raw/data.csv \
 
 # Create the EDA tables and figures together from the training set.
 results/eda_outcomes.png \
-results/eda_entry_intervals.png \
 results/eda_entry_boxplots.png \
 results/eda_application_routes.png \
 results/eda_programs.png \
@@ -58,7 +57,6 @@ results/model_per_class.csv &: data/processed/train.csv \
 reports/student-academic-outcomes.html reports/student-academic-outcomes.pdf &: reports/student-academic-outcomes.qmd \
 _quarto.yml reports/references.bib \
 results/eda_outcomes.png \
-results/eda_entry_intervals.png \
 results/eda_entry_boxplots.png \
 results/eda_application_routes.png \
 results/eda_programs.png \

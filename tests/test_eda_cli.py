@@ -12,7 +12,7 @@ FIXTURES = Path(__file__).parent / "fixtures" / "eda"
 
 
 def test_cli_creates_all_outputs(tmp_path):
-    """The original CLI options produce all seven tables and five figures."""
+    """The original CLI options produce all seven tables and four figures."""
     output = tmp_path / "new-results"
     result = CliRunner().invoke(
         main,
@@ -21,7 +21,7 @@ def test_cli_creates_all_outputs(tmp_path):
 
     assert result.exit_code == 0, result.output
     assert len(list(output.glob("*.csv"))) == 7
-    assert len(list(output.glob("*.png"))) == 5
+    assert len(list(output.glob("*.png"))) == 4
     for expected in (FIXTURES / "balanced").glob("*.csv"):
         pd.testing.assert_frame_equal(
             pd.read_csv(output / expected.name), pd.read_csv(expected)
