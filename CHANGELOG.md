@@ -2,6 +2,10 @@
 
 ## Milestone 4
 
+### Give dependent tasks deadlines and named reviewers
+
+TA feedback on the team contract identified missing handoff times and named reviewers. Added a [Milestone 4 handoff schedule](MILESTONE_4_HANDOFFS.md) with owners, recipients, internal deadlines and reviewers. The schedule retains the eight-hour review window and requires contributors and reviewers to record the checks they ran. [Original contract in issue #29](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/issues/29)
+
 ### Read reported sample sizes and results from saved outputs
 
 @Abbiefied replaced typed results in the Summary, Methods, Results, Discussion, and figure captions with inline Python expressions. The tables and text share the same unrounded source values. The EDA script now exports age and grade distributions, and the model script saves the exact counts behind the confusion-matrix figure. Make tracks both CSVs when building the report.
