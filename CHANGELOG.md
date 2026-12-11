@@ -2,6 +2,12 @@
 
 ## Milestone 4
 
+### Keep the boxplots and remove the overlapping interval plot
+
+@michaelchan0491 noted in [peer review item 2](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/40#issuecomment-7539954798) that the median-and-interval plot and the boxplots both show medians and the middle 50% of each group. The boxplots also show the whiskers and outliers used in the discussion, so @Bodie946 kept them and removed `eda_entry_intervals.png`. The change removes the plot from `src/eda_entry.py` and the Makefile, updates the report text and the `@fig-entry-box` references, and changes the EDA tests and README from five figures to four. The quartiles that the interval plot drew remain in `eda_entry_distribution.csv`. `make all` still builds the report, and the rendered HTML has no broken figure links.
+
+[Pull request](PR-LINK-HERE)
+
 ### Break the EDA script into focused functions
 
 The TA feedback on the EDA script (Gradescope, Milestone 3) found it hard to follow because it mixed data summaries, plotting and file output. @Bodie946 moved each EDA section into its own helper in `src/eda_*.py` (`write_profile`, `write_outcomes`, `write_entry`, `write_routes`, `write_programs` and `write_financial`). `scripts/eda.py` now only reads the options and the training data, calls the helpers in order and reports progress. New tests in `tests/test_eda_sections.py` and `tests/test_eda_cli.py` use small fixtures to check each helper’s output files and tables, the missing-column errors, the unchanged input data and the command-line entry point. The Makefile lists `src/eda_*.py` as a prerequisite of the EDA outputs. In the pinned Docker image, the six CSVs and five PNGs produced before and after the refactor were byte-for-byte identical. The full test suite reports 60 passed on `main` (commit `595d4d9`).
