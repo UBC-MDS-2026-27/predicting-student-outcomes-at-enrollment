@@ -45,6 +45,7 @@ results/model_confusion_counts.csv \
 results/model_tuning.csv \
 results/model_cv_scores.csv \
 results/model_test_scores.csv \
+results/model_outreach_capacity.csv \
 results/model_per_class.csv &: data/processed/train.csv \
     data/processed/test.csv scripts/model_outcomes.py src/check_outcome_shares.py
 	uv run python scripts/model_outcomes.py \
@@ -72,7 +73,8 @@ results/model_confusion_counts.csv \
 results/model_tuning.csv \
 results/model_cv_scores.csv \
 results/model_test_scores.csv \
-results/model_per_class.csv
+results/model_per_class.csv \
+results/model_outreach_capacity.csv
 	uv run quarto render reports/student-academic-outcomes.qmd --to all
 
 # Copy the report to docs/ for GitHub pages to publish the report from

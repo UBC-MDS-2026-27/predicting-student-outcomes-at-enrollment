@@ -2225,6 +2225,7 @@ vertical-align: -.125em;
   </ul></li>
   <li><a href="#hyper-parameter-tuning-and-cross-validation" id="toc-hyper-parameter-tuning-and-cross-validation" class="nav-link" data-scroll-target="#hyper-parameter-tuning-and-cross-validation">Hyper-parameter tuning and cross-validation</a></li>
   <li><a href="#held-out-test-performance" id="toc-held-out-test-performance" class="nav-link" data-scroll-target="#held-out-test-performance">Held-out test performance</a></li>
+  <li><a href="#outreach-with-limited-capacity" id="toc-outreach-with-limited-capacity" class="nav-link" data-scroll-target="#outreach-with-limited-capacity">Outreach with limited capacity</a></li>
   </ul></li>
   <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion">Discussion</a></li>
   <li><a href="#computational-workflow" id="toc-computational-workflow" class="nav-link" data-scroll-target="#computational-workflow">Computational workflow</a></li>
@@ -2862,13 +2863,61 @@ Table 7: Confusion matrix as row percentages. Each row is divided by the number
 </div>
 <p>The three outcomes have different numbers of test students. <a href="#tbl-confusion-pct" class="quarto-xref">Table 7</a> shows each row as a percentage of each outcome. The model found 51.1% of dropouts, 43.4% of students still enrolled and 60.9% of graduates. This matches the recall in <a href="#tbl-class-metrics" class="quarto-xref">Table 6</a>.</p>
 </section>
+<section id="outreach-with-limited-capacity" class="level2">
+<h2 class="anchored" data-anchor-id="outreach-with-limited-capacity">Outreach with limited capacity</h2>
+<p>In a practical setting, Macro F1 is unable to tell an advisor how many actual dropouts their appointments would reach with our model. To address this, we ranked the top potential dropout students (predicted for our model) for different capacities (number of possible appointments). The students were ranked by our models predictions of how likely they are to be a dropout, and the top 10%, 20% and 30% were theoretically “contacted” by an advisor. Then, we are able to evaluate how many of the contacted students would be dropouts.</p>
+<div class="cell" data-execution_count="9">
+<div id="tbl-outreach" class="cell quarto-float quarto-figure quarto-figure-center anchored" data-execution_count="9">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-outreach-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table 8: Dropouts reached when contacting the test students with the highest probability of dropping out (per our tuned model). Capacity is the share of test students contacted.
+</figcaption>
+<div aria-describedby="tbl-outreach-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output cell-output-display cell-output-markdown" data-execution_count="9">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th>Capacity</th>
+<th>Students contacted</th>
+<th>Dropouts reached</th>
+<th>Precision</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0.1</td>
+<td>88</td>
+<td>49</td>
+<td>0.557</td>
+</tr>
+<tr class="even">
+<td>0.2</td>
+<td>177</td>
+<td>104</td>
+<td>0.588</td>
+</tr>
+<tr class="odd">
+<td>0.3</td>
+<td>265</td>
+<td>139</td>
+<td>0.525</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>For example, with a capacity for 20% of students an advisor would be able to contact 177 students and reach 104 of the 284 dropouts (<a href="#tbl-outreach" class="quarto-xref">Table 8</a>). 58.8% of the students that are contacted would be dropouts.</p>
+</section>
 </section>
 <section id="discussion" class="level1">
 <h1>Discussion</h1>
 <p>The five enrollment predictors helped distinguish later academic outcomes, particularly graduation. <a href="#tbl-class-metrics" class="quarto-xref">Table 6</a> shows that the model’s test F1 score was highest for graduates (0.663) and lowest for students still enrolled (0.356). The training data give some context for that difference. Students who later dropped out and those still enrolled had median admission grades of 124.2 and 124.2 out of 200, respectively (<a href="#fig-entry-box" class="quarto-xref">Figure 2</a>). Informatics Engineering and Evening Management also had similar dropout shares but different shares of students still studying (<a href="#fig-programs" class="quarto-xref">Figure 4</a>). We expected program to offer some information and admission grade alone to leave considerable uncertainty. The test results fit that expectation, although this analysis did not isolate the contribution of either predictor.</p>
 <p>For an adviser, the two directions of error have different consequences. Of the 284 students who dropped out, the model classified 85 as still enrolled and 54 as graduates (<a href="#fig-confusion" class="quarto-xref">Figure 5</a>). All 139 could miss an offer of support if outreach depended on a dropout prediction. In the other direction, 98 students who graduated would have received a dropout flag. The overlap in admission grades offers one plausible reason why future graduates can resemble students who leave. The confusion matrix shows how often this happened, but it cannot tell us why a particular student received that prediction.</p>
 <p>The tuned model’s average training and validation macro F1 scores were close (0.529 and 0.522, <a href="#tbl-model-cv" class="quarto-xref">Table 4</a>), and its held-out score was 0.509. This small gap gives little evidence of severe overfitting within this cohort. The five predictors may carry limited information about events that occur after enrollment, or logistic regression may miss relationships among them. We also assumed scholarship status was known when the student enrolled. An award recorded later would give the model information an adviser did not yet have. All records came from one institution, so performance at another institution remains an open question.</p>
-<p>A follow-up could verify scholarship award dates, add prior qualification and its grade, and compare logistic regression with a tree-based model that can capture differences across programs and entry routes. A separate question is how an adviser should use the estimated dropout probabilities. On a later cohort, we could test whether students assigned similar probabilities actually drop out at similar rates. We could then compare how many students an advising team could contact at different thresholds, how many dropouts it would reach, and how many it would miss.</p>
+<p>A follow-up could verify scholarship award dates, add prior qualification and its grade, and compare logistic regression with a tree-based model that can capture differences across programs and entry routes. A separate question is how an adviser should use the estimated dropout probabilities. On a later cohort, we could test whether students assigned similar probabilities actually drop out at similar rates. We could then check whether the outreach results in <a href="#tbl-outreach" class="quarto-xref">Table 8</a> are consistent for a new group of students.</p>
 </section>
 <section id="computational-workflow" class="level1">
 <h1>Computational workflow</h1>

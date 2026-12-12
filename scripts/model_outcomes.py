@@ -272,6 +272,18 @@ def main(train_path, test_path, output_dir, seed):
 
     matrix.figure_.savefig(output_dir / "model_confusion_matrix.png")
 
+    # show possabilities for an advisor
+    # fix as per : https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/40#issuecomment-7541237280
+    dropout_column = list(search.classes_).index("Dropout")
+    dropout_prob = search.best_estimator_.predict_proba(X_test)[:, dropout_column]
+    ranked_drop = pd.DataFrame({"actual" : y_test, "prob_dropout": dropout_prob}).sort_values("prob_dropout", ascending = False)
+
+    outreach = []
+    for share in [0.1, 0.2, 0.3]:
+        contacted = int(share*len(ranked_drop))
+        reached = (ranked_drop["actual"].head(contacted) == "Dropout").sum()
+        outreach.append({"Capacity": share, "Students contacted": contacted, "Dropouts reached": reached, "Precision": reached/contacted})
+    pd.DataFrame(outreach).to_csv(output_dir / "model_outreach_capacity.csv", index=False)
 
 if __name__ == "__main__":
     main()

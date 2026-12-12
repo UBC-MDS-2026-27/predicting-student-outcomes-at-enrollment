@@ -79,6 +79,7 @@ test_scores = pd.read_csv("results/model_test_scores.csv", index_col="Model")
 class_metrics = pd.read_csv("results/model_per_class.csv", index_col="Outcome")
 confusion = pd.read_csv("results/model_confusion_counts.csv", index_col="Actual outcome")
 confusion_pct = confusion.div(confusion.sum(axis=1), axis=0) * 100
+outreach = pd.read_csv("results/model_outreach_capacity.csv")
 
 n_train = profile.at["Student records", "Count"]
 n_test = class_metrics["# students"].sum()
@@ -257,6 +258,19 @@ report_table(confusion_pct.round(1).reset_index())
 
 The three outcomes have different numbers of test students. @tbl-confusion-pct shows each row as a percentage of each outcome. The model found `{python} format(confusion_pct.at["Dropout", "Dropout"], '.1f')`% of dropouts, `{python} format(confusion_pct.at["Enrolled", "Enrolled"], '.1f')`% of students still enrolled and `{python} format(confusion_pct.at["Graduate", "Graduate"], '.1f')`% of graduates. This matches the recall in @tbl-class-metrics.
 
+## Outreach with limited capacity
+
+In a practical setting, Macro F1 is unable to tell an advisor how many actual dropouts their appointments would reach with our model. To address this, we ranked the top potential dropout students (predicted for our model) for different capacities (number of possible appointments). The students were ranked by our models predictions of how likely they are to be a dropout, and the top 10%, 20% and 30% were theoretically "contacted" by an advisor. Then, we are able to evaluate how many of the contacted students would be dropouts.
+
+```{python}
+#| label: tbl-outreach
+#| tbl-cap: "Dropouts reached when contacting the test students with the highest probability of dropping out (per our tuned model). Capacity is the share of test students contacted."
+
+report_table(outreach.round(3))
+```
+
+For example, with a capacity for 20% of students an advisor would be able to contact `{python} str(outreach.at[1, "Students contacted"])` students and reach `{python} str(outreach.at[1, "Dropouts reached"])` of the `{python} str(class_metrics.at["Dropout", "# students"])` dropouts (@tbl-outreach). `{python} format(outreach.at[1, "Precision"], '.1%')` of the students that are contacted would be dropouts.
+
 # Discussion
 
 The five enrollment predictors helped distinguish later academic outcomes, particularly graduation. @tbl-class-metrics shows that the model’s test F1 score was highest for graduates (`{python} format(class_metrics.at["Graduate", "F1"], '.3f')`) and lowest for students still enrolled (`{python} format(class_metrics.at["Enrolled", "F1"], '.3f')`). The training data give some context for that difference. Students who later dropped out and those still enrolled had median admission grades of `{python} format(grade.at["Dropout", "50%"], '.1f')` and `{python} format(grade.at["Enrolled", "50%"], '.1f')` out of 200, respectively (@fig-entry-box). Informatics Engineering and Evening Management also had similar dropout shares but different shares of students still studying (@fig-programs). We expected program to offer some information and admission grade alone to leave considerable uncertainty. The test results fit that expectation, although this analysis did not isolate the contribution of either predictor.
@@ -265,7 +279,7 @@ For an adviser, the two directions of error have different consequences. Of the 
 
 The tuned model’s average training and validation macro F1 scores were close (`{python} format(tuned_cv["Training macro F1"], '.3f')` and `{python} format(tuned_cv["Validation macro F1"], '.3f')`, @tbl-model-cv), and its held-out score was `{python} format(tuned_test["Macro F1"], '.3f')`. This small gap gives little evidence of severe overfitting within this cohort. The five predictors may carry limited information about events that occur after enrollment, or logistic regression may miss relationships among them. We also assumed scholarship status was known when the student enrolled. An award recorded later would give the model information an adviser did not yet have. All records came from one institution, so performance at another institution remains an open question.
 
-A follow-up could verify scholarship award dates, add prior qualification and its grade, and compare logistic regression with a tree-based model that can capture differences across programs and entry routes. A separate question is how an adviser should use the estimated dropout probabilities. On a later cohort, we could test whether students assigned similar probabilities actually drop out at similar rates. We could then compare how many students an advising team could contact at different thresholds, how many dropouts it would reach, and how many it would miss.
+A follow-up could verify scholarship award dates, add prior qualification and its grade, and compare logistic regression with a tree-based model that can capture differences across programs and entry routes. A separate question is how an adviser should use the estimated dropout probabilities. On a later cohort, we could test whether students assigned similar probabilities actually drop out at similar rates. We could then check whether the outreach results in @tbl-outreach are consistent for a new group of students.
 
 # Computational workflow
 
