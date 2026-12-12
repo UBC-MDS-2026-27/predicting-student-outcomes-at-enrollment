@@ -7,7 +7,6 @@ import pandas as pd
 
 from scripts.eda import main
 
-
 FIXTURES = Path(__file__).parent / "fixtures" / "eda"
 
 

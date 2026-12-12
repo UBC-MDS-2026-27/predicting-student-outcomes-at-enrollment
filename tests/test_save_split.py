@@ -19,7 +19,9 @@ def test_writes_both_partitions_without_dataframe_indices(tmp_path):
     assert (output / "train.csv").read_bytes() == (
         b"Age at enrollment,Target\n18,Graduate\n20,Enrolled\n"
     )
-    assert (output / "test.csv").read_bytes() == b"Age at enrollment,Target\n27,Dropout\n"
+    assert (
+        output / "test.csv"
+    ).read_bytes() == b"Age at enrollment,Target\n27,Dropout\n"
 
 
 def test_replaces_both_outputs_if_a_split_already_exists(tmp_path):
