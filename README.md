@@ -77,19 +77,19 @@ From the repository root, run the full pipeline inside the container:
 docker compose run --rm analysis-env make all
 ```
 
-The [Makefile](Makefile) downloads the UCI dataset, validates and splits the records, generates the exploratory figures and tables, fits and evaluates the models, renders the Quarto report, and copies the rendered HTML to `docs/index.html`. Internet access is required when the raw dataset needs to be downloaded. Continue only after the command finishes successfully.
+The [Makefile](Makefile) downloads the UCI dataset, validates and splits the records, generates the exploratory figures and tables, fits and evaluates the models, renders the Quarto report, and copies both the HTML and PDF into `docs/`. Internet access is required when the raw dataset needs to be downloaded. Continue only after the command finishes successfully.
 
 Before splitting, the preparation script checks category codes and numeric ranges with Pandera. It removes semester-performance columns and creates a stratified split with seed 522. The resulting `data/processed/train.csv` contains 3,539 students, and `data/processed/test.csv` contains 885 students. Each file contains 24 candidate predictors and `Target`. Exploration and model development use the training data; the test data are reserved for final evaluation.
 
-The EDA script calls the documented section functions in `src/eda_*.py`, including the outcome-summary helper, and saves five figures and seven tables in `results/`. The modeling script saves its evaluation tables, labeled confusion counts, and confusion-matrix figure in the same directory. The report reads these saved outputs.
+The EDA script calls the documented section functions in `src/eda_*.py`, including the outcome-summary helper, and saves four figures and seven tables in `results/`. The modeling script saves its evaluation tables, labeled confusion counts, and confusion-matrix figure in the same directory. The report reads these saved outputs.
 
 The `--rm` option removes the temporary container when the command finishes. Generated files remain in your local repository because Compose mounts the project directory into the container. Make uses file targets and prerequisites to determine which steps need to run when data, scripts, or EDA helpers change. Run the same `make all` command after making changes.
 
 ### 6. Open and publish the report
 
-Open `docs/index.html` in your browser to inspect the local copy prepared for GitHub Pages. The rendered source report is also available at `reports/student-academic-outcomes.html`. Check that figures, tables, citations, and cross-references display correctly.
+Open `docs/index.html` in your browser to inspect the local copy prepared for GitHub Pages. Under **Other Formats**, choose **PDF** to open the printable report. The local PDF is `docs/student-academic-outcomes.pdf`. Check that figures, tables, citations, and cross-references display correctly.
 
-The `publish` target is included in `make all`; it copies the rendered HTML to `docs/index.html` and creates `docs/.nojekyll`. To request that target separately, run:
+The `publish` target is included in `make all`; it copies the HTML to `docs/index.html`, copies the PDF alongside it, and creates `docs/.nojekyll`. To request that target separately, run:
 
 ```sh
 docker compose run --rm analysis-env make publish
@@ -118,7 +118,7 @@ docker compose run --rm analysis-env make clean
 docker compose run --rm analysis-env make all
 ```
 
-The current `clean` target removes `data/raw/data.csv`, both split CSVs in `data/processed/`, CSV and PNG outputs in `results/`, and `reports/student-academic-outcomes.html`. It preserves `docs/`, which contains the report served by GitHub Pages. Keep only generated analysis CSVs and PNGs in `results/`, because the cleanup command removes files matching those extensions there. Rebuilding after cleanup downloads the raw data again and replaces the published copy when rendering succeeds.
+The current `clean` target removes `data/raw/data.csv`, both split CSVs in `data/processed/`, CSV and PNG outputs in `results/`, and the generated HTML and PDF in `reports/`. It preserves `docs/`, which contains the report served by GitHub Pages. Keep only generated analysis CSVs and PNGs in `results/`, because the cleanup command removes files matching those extensions there. Rebuilding after cleanup downloads the raw data again and replaces the published copy when rendering succeeds.
 
 ### Check reproducibility before submission
 

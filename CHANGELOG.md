@@ -5,6 +5,34 @@
 ### Give dependent tasks deadlines and named reviewers
 
 TA feedback on the team contract identified missing handoff times and named reviewers. Added a [Milestone 4 handoff schedule](MILESTONE_4_HANDOFFS.md) with owners, recipients, internal deadlines and reviewers. The schedule retains the eight-hour review window and requires contributors and reviewers to record the checks they ran. [Original contract in issue #29](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/issues/29)
+### Keep the boxplots and remove the overlapping interval plot
+
+@michaelchan0491 noted in [peer review item 2](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/40#issuecomment-7539954798) that the median-and-interval plot and the boxplots both show medians and the middle 50% of each group. The boxplots also show the whiskers and outliers used in the discussion, so @Bodie946 kept them and removed `eda_entry_intervals.png`. The change removes the plot from `src/eda_entry.py` and the Makefile, updates the report text and the `@fig-entry-box` references, and changes the EDA tests and README from five figures to four. The quartiles that the interval plot drew remain in `eda_entry_distribution.csv`. `make all` still builds the report, and the rendered HTML has no broken figure links.
+
+[Pull request](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/122)
+
+### Break the EDA script into focused functions
+
+The TA feedback on the EDA script (Gradescope, Milestone 3) found it hard to follow because it mixed data summaries, plotting and file output. @Bodie946 moved each EDA section into its own helper in `src/eda_*.py` (`write_profile`, `write_outcomes`, `write_entry`, `write_routes`, `write_programs` and `write_financial`). `scripts/eda.py` now only reads the options and the training data, calls the helpers in order and reports progress. New tests in `tests/test_eda_sections.py` and `tests/test_eda_cli.py` use small fixtures to check each helper’s output files and tables, the missing-column errors, the unchanged input data and the command-line entry point. The Makefile lists `src/eda_*.py` as a prerequisite of the EDA outputs. In the pinned Docker image, the six CSVs and five PNGs produced before and after the refactor were byte-for-byte identical. The full test suite reports 60 passed on `main` (commit `595d4d9`).
+
+[Pull request #90](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/90)
+### Tell outside users where to ask for help
+
+@michaelchan0491 noted in [peer review item 1](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/40#issuecomment-7539954798) that CONTRIBUTING.md explained how to report bugs and suggest changes but gave no route for a usage question. @Bodie946 added a “Getting help” section that tells readers to open an issue in the project tracker with a title starting “Question:”, lists what to include, and links to both the new-issue page and the existing issues.
+
+[Project issue #120](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/120)
+
+### Correct the remaining conduct-policy typos
+
+The TA feedback on the Code of Conduct (Gradescope, Milestone 1) pointed out two punctuation errors. @Bodie946 added the missing space in “behaviour. They” and the final period on the meeting-times bullet, then proofread the rest of the policy for similar slips and found none. The rendered Markdown on GitHub shows both fixes.
+
+[Project issue #119](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/119)
+
+### Publish a PDF alongside the HTML report
+
+The TA asked where readers could find the report’s “Other Formats” link. @Abbiefied added a PDF option to the Quarto report and updated Make to build both formats and copy them into the GitHub Pages directory. Readers can open the printable report from the HTML sidebar. The PDF arranges the four authors in two columns so adjacent affiliations have room to wrap.
+
+[Project issue #111](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/issues/111)
 
 ### Read reported sample sizes and results from saved outputs
 
@@ -18,21 +46,29 @@ TA feedback on the team contract identified missing handoff times and named revi
 
 [Project issue #107](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/issues/107)
 
+### Make the weekly workload adjustable
+
+TA feedback on the team contract questioned whether the six-hour cap left enough time for development, review and testing. Added a [workload addendum](TEAM_CONTRACT_WORKLOAD.md) that uses six hours as a planning estimate and explains how to flag overruns, redistribute work, and confirm revised handoffs. Increases to the agreed workload still require team agreement. [Original contract in issue #29](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/issues/29)
+
 ### Number report tables and hide the display index
 
 @Abbiefied addressed [peer review item 2 from @Rohan-CH](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/40#issuecomment-7538949081). All six report tables now have Quarto captions and labels, and the text links to them by label. The HTML tables omit the pandas display index while retaining the saved CSV columns, including the tuning rank, model names, and outcomes.
 
 [Project issue #96](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/issues/96)
 
-### Test the training and test CSV exports
+### Test preparation validation and the training and test CSV exports
 
 @datasci201195 addressed [peer review item 4 from @AliceZYJ26](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/40#issuecomment-7541237280), which asked for focused tests of data preparation, including whether `save_split()` writes both files. Added four tests that check the CSV contents, overwrite behavior, one-record partitions and restoration of the previous training CSV when the test CSV cannot be replaced.
 
-[Split export test commit](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/commit/d3a80c438871350618445b4477c4148260cdfcc2)
+Added five split tests covering stratification, seed reproducibility and small or sparse classes. Added five raw-record validation tests covering valid inputs and clear errors for invalid category codes, misspelled outcome labels and duplicate raw records. The full Docker suite passed with 56 tests when the validation tests were added.
+
+[Split tests PR #99](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/99) · [CSV export tests PR #100](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/100) · [Raw record validation tests PR #105](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/105)
 
 ### Run the analysis from a fresh clone with Make
 
 @colbyy03 addressed [peer review item 2 from @AliceZYJ26](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/40#issuecomment-7541237280), which asked for one command to run the scripts in order and update the published report. Added the Makefile with `all`, `clean` and `publish` targets. @Bodie946 updated the README with the Make commands and the container test command.
+
+@Bodie946 verified the revised instructions in a fresh clone on Windows 11 (Git Bash, Docker Desktop, Linux containers) at commit `<SHA>` with image `rjcrystal786/predicting-student-outcomes-at-enrollment:sha-eb506e2`. `make all` built the report and published `docs/index.html` and the PDF. A second `make all` ran no steps. After deleting `results/model_per_class.csv`, `make all` regenerated it. `pytest` reported `<N> passed`. `make clean` preserved `docs/`, and `make all` rebuilt the outputs afterward.
 
 [Makefile PR #88](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/88) · [README PR #90](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/90)
 
@@ -47,6 +83,10 @@ TA feedback on the team contract identified missing handoff times and named revi
 - Added `src/check_outcome_shares.py` as a prerequisite of the model outputs in `Makefile` so editing the helper triggers a model rebuild.
 
 [Project issue #92](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/issues/92)
+
+### Clarify private conduct reporting and escalation
+
+TA feedback identified a mismatch between the reporting instructions and the acknowledgment in the code of conduct. The updated policy names Abbie as the primary team contact and Rupesh as the backup, gives a private Slack route, and explains when to contact course staff directly. [Updated reporting instructions](CODE_OF_CONDUCT.md#reporting-concerns) · [Earlier contact update in PR #40](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/40)
 
 ### Cite project software and generate the report bibliography
 

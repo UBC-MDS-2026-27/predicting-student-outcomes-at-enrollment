@@ -11,4 +11,5 @@ data/raw/data.csv
 data/processed/*.csv
 results/
 reports/student-academic-outcomes.html
+reports/student-academic-outcomes.pdf
 .Rhistory

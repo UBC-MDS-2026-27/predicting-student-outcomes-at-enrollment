@@ -28,13 +28,43 @@ format:
     toc: true
     toc-title: "In this analysis"
     theme: cosmo
+  typst:
+    include-in-header:
+      text: |
+        // Lay out the four authors in pairs with room for each affiliation.
+        #show grid.where(columns: (1fr, 1fr, 1fr)): authors => {
+          set par(justify: false)
+          set text(hyphenate: false)
+          grid(
+            columns: (1fr, 1fr),
+            column-gutter: 1.5em,
+            row-gutter: 1em,
+            ..authors.children,
+          )
+        }
+format-links:
+  - format: typst
+    text: PDF
+    icon: file-pdf
 ---
 
 ```{python}
 #| include: false
 
 import pandas as pd
-from IPython.display import HTML
+from IPython.display import Markdown
+
+
+def report_table(frame):
+    """Display a Markdown table that Quarto can render in HTML and PDF."""
+    def row(values):
+        cells = [str(value).replace("|", r"\|") for value in values]
+        return "| " + " | ".join(cells) + " |"
+
+    lines = [row(frame.columns), row(["---"] * len(frame.columns))]
+    lines.extend(row(values) for values in frame.itertuples(index=False, name=None))
+    return Markdown("\n".join(lines))
+
 
 profile = pd.read_csv("results/eda_training_profile.csv", index_col="Training-data check")
 outcomes = pd.read_csv("results/eda_outcome_summary.csv", index_col="Outcome")
@@ -117,7 +147,7 @@ We use F1 to evaluate the models since the classes are unbalanced, and using acc
 #| label: tbl-training-profile
 #| tbl-cap: "Size and completeness of the training data. The last two rows count explicit “unknown” codes in the source data dictionary."
 
-HTML(profile.reset_index().to_html(index=False))
+report_table(profile.reset_index())
 ```
 
 @tbl-training-profile shows why a simple missing-value check tells only part of the story. The profile records `{python} str(profile.at["Empty cells", "Count"])` empty cells, yet for `{python} str(profile.at["Unknown maternal qualification", "Count"])` students the value for maternal qualification explicitly means “unknown.” We retain this category. We also read program and application route codes as names of categories, since the distance between two codes has no academic interpretation.
@@ -130,15 +160,13 @@ In @fig-outcomes, `{python} format(outcomes.at["Graduate", "Students"], ',d')` s
 
 ### Do admission grades or ages differ across the three outcomes?
 
-![Age at enrollment and admission grade by outcome. Dots mark the medians and the lines span the middle 50% of students in each group.](../results/eda_entry_intervals.png){#fig-entry}
-
-The median-and-interval plot (@fig-entry) shows where the middle half of each group falls. How far do ages and grades extend beyond that middle half?
+The boxplots in @fig-entry-box show where the middle half of each group falls and how far ages and grades extend beyond it.
 
 ![Age at enrollment and admission grade by outcome. The black line marks the median and the box spans the middle 50%. Whiskers extend to the most extreme observed values within 1.5 interquartile ranges of the box. Points show observations beyond the whiskers.](../results/eda_entry_boxplots.png){#fig-entry-box}
 
 In @fig-entry-box, older entrants appear beyond the upper age whisker in every outcome group. Even among graduates, whose median entry age was `{python} format(age.at["Graduate", "50%"], 'g')`, the oldest entrant was `{python} format(age.at["Graduate", "max"], 'g')`. The admission grade boxes overlap substantially across all three outcomes.
 
-The dropout and still-enrolled groups had median admission grades of **`{python} format(grade.at["Dropout", "50%"], '.1f')` and `{python} format(grade.at["Enrolled", "50%"], '.1f')` out of 200**, respectively (@fig-entry). Even the graduate median of `{python} format(grade.at["Graduate", "50%"], '.1f')` sits inside the middle half of the dropout group, which spans `{python} format(grade.at["Dropout", "25%"], '.1f')` to `{python} format(grade.at["Dropout", "75%"], '.1f')`. A grade near 125 would therefore give the adviser little basis, on its own, for distinguishing these outcomes.
+The dropout and still-enrolled groups had median admission grades of **`{python} format(grade.at["Dropout", "50%"], '.1f')` and `{python} format(grade.at["Enrolled", "50%"], '.1f')` out of 200**, respectively (@fig-entry-box). Even the graduate median of `{python} format(grade.at["Graduate", "50%"], '.1f')` sits inside the middle half of the dropout group, which spans `{python} format(grade.at["Dropout", "25%"], '.1f')` to `{python} format(grade.at["Dropout", "75%"], '.1f')`. A grade near 125 would therefore give the adviser little basis, on its own, for distinguishing these outcomes.
 
 Age shows a clearer difference. The median entry ages were `{python} format(age.at["Dropout", "50%"], 'g')`, `{python} format(age.at["Enrolled", "50%"], 'g')` and `{python} format(age.at["Graduate", "50%"], 'g')` years for students who dropped out, remained enrolled and graduated, respectively. The middle half of the dropout group spanned ages `{python} format(age.at["Dropout", "25%"], 'g')` to `{python} format(age.at["Dropout", "75%"], 'g')`, compared with `{python} format(age.at["Graduate", "25%"], 'g')` to `{python} format(age.at["Graduate", "75%"], 'g')` for graduates. This wider spread raises an important follow-up. One application route is specifically for applicants over 23, so its dropout share may partly reflect whom it admits.
 
@@ -164,7 +192,7 @@ Nursing provides a useful reference, with `{python} format(programs.at["Nursing"
 #| label: tbl-financial-status
 #| tbl-cap: "Academic outcomes within each recorded financial status. Each pair of rows describes the full training set. Percentages across a row may differ slightly from 100 because of rounding."
 
-HTML(finances.reset_index().round(1).to_html(index=False))
+report_table(finances.reset_index().round(1))
 ```
 
 @tbl-financial-status shows that `{python} format(fees.at["Fees outstanding", "Dropped out (%)"], '.1f')`% of students with outstanding fees dropped out, compared with `{python} format(fees.at["Fees current", "Dropped out (%)"], '.1f')`% of those whose fees were current. Reading across the scholarship rows reveals a different pattern. Graduation was recorded for `{python} format(scholarships.at["Scholarship holder", "Graduated (%)"], '.1f')`% of scholarship holders and `{python} format(scholarships.at["No scholarship", "Graduated (%)"], '.1f')`% of students without a scholarship. These comparisons describe associations. They cannot tell us whether paying fees or receiving a scholarship would change an individual student’s outcome.
@@ -181,7 +209,7 @@ We first compared different hyper parameters of C (regularization) and class wei
 #| label: tbl-model-tuning
 #| tbl-cap: "Logistic regression tuning results ranked by mean validation macro F1 across five folds."
 
-HTML(tuning.round(4).to_html(index=False))
+report_table(tuning.round(4))
 ```
 
 Balanced class weights gave a greater average macro F1 for every value of C than the unweighted models. Scores were similar for all values of C with balanced class weights, except at C = 0.001, the strongest regularization tested. A combination of C = `{python} format(best_setting["C"], 'g')` with class weight `{python} best_setting["Class Weight"]` gives the best performance, achieving a validation macro F1 score of `{python} format(best_setting["Validation Macro F1"], '.3f')`.
@@ -190,7 +218,7 @@ Balanced class weights gave a greater average macro F1 for every value of C than
 #| label: tbl-model-cv
 #| tbl-cap: "Cross-validation scores for the baseline and logistic regression models (base and tuned) on training data."
 
-HTML(cv_scores.reset_index().round(4).to_html(index=False))
+report_table(cv_scores.reset_index().round(4))
 ```
 
 @tbl-model-cv compares the performance of the baseline model and the default and tuned logistic regression models. The baseline model, with most frequent class prediction, reached a macro F1 of `{python} format(cv_scores.at["Baseline (most frequent class)", "Validation macro F1"], '.3f')`. The un-tuned logistic regression model increased this to `{python} format(cv_scores.at["Logistic Regression (default param)", "Validation macro F1"], '.3f')`. Further tuning of regularization and class balance brought the macro F1 score of the model to `{python} format(tuned_cv["Validation macro F1"], '.3f')`.
@@ -201,7 +229,7 @@ HTML(cv_scores.reset_index().round(4).to_html(index=False))
 #| label: tbl-model-test
 #| tbl-cap: "Test performance metrics for the baseline and tuned logistic regression model."
 
-HTML(test_scores.reset_index().round(3).to_html(index=False))
+report_table(test_scores.reset_index().round(3))
 ```
 
 Running the tuned model on the test data resulted in a macro F1 of `{python} format(tuned_test["Macro F1"], '.3f')`, while the baseline model was `{python} format(baseline_test["Macro F1"], '.3f')` in @tbl-model-test. This result is close to the validation result of `{python} format(tuned_cv["Validation macro F1"], '.3f')`. The accuracy for the baseline model is `{python} format(baseline_test["Accuracy"], '.3f')` where the tuned logistic regression model achieved `{python} format(tuned_test["Accuracy"], '.3f')`.
@@ -210,7 +238,7 @@ Running the tuned model on the test data resulted in a macro F1 of `{python} for
 #| label: tbl-class-metrics
 #| tbl-cap: "Test metrics for the tuned logistic regression model by class."
 
-HTML(class_metrics.reset_index().round(3).to_html(index=False))
+report_table(class_metrics.reset_index().round(3))
 ```
 
 ![Confusion matrix for the tuned logistic regression model on `{python} format(n_test, 'd')` held-out students. Rows show recorded outcomes and columns show predicted outcomes.](../results/model_confusion_matrix.png){#fig-confusion}
@@ -219,7 +247,7 @@ The performance of the tuned model differed by the three student outcomes as sho
 
 # Discussion
 
-The five enrollment predictors helped distinguish later academic outcomes, particularly graduation. @tbl-class-metrics shows that the model’s test F1 score was highest for graduates (`{python} format(class_metrics.at["Graduate", "F1"], '.3f')`) and lowest for students still enrolled (`{python} format(class_metrics.at["Enrolled", "F1"], '.3f')`). The training data give some context for that difference. Students who later dropped out and those still enrolled had median admission grades of `{python} format(grade.at["Dropout", "50%"], '.1f')` and `{python} format(grade.at["Enrolled", "50%"], '.1f')` out of 200, respectively (@fig-entry). Informatics Engineering and Evening Management also had similar dropout shares but different shares of students still studying (@fig-programs). We expected program to offer some information and admission grade alone to leave considerable uncertainty. The test results fit that expectation, although this analysis did not isolate the contribution of either predictor.
+The five enrollment predictors helped distinguish later academic outcomes, particularly graduation. @tbl-class-metrics shows that the model’s test F1 score was highest for graduates (`{python} format(class_metrics.at["Graduate", "F1"], '.3f')`) and lowest for students still enrolled (`{python} format(class_metrics.at["Enrolled", "F1"], '.3f')`). The training data give some context for that difference. Students who later dropped out and those still enrolled had median admission grades of `{python} format(grade.at["Dropout", "50%"], '.1f')` and `{python} format(grade.at["Enrolled", "50%"], '.1f')` out of 200, respectively (@fig-entry-box). Informatics Engineering and Evening Management also had similar dropout shares but different shares of students still studying (@fig-programs). We expected program to offer some information and admission grade alone to leave considerable uncertainty. The test results fit that expectation, although this analysis did not isolate the contribution of either predictor.
 
 For an adviser, the two directions of error have different consequences. Of the `{python} str(class_metrics.at["Dropout", "# students"])` students who dropped out, the model classified `{python} str(confusion.at["Dropout", "Enrolled"])` as still enrolled and `{python} str(confusion.at["Dropout", "Graduate"])` as graduates (@fig-confusion). All `{python} str(class_metrics.at["Dropout", "# students"] - confusion.at["Dropout", "Dropout"])` could miss an offer of support if outreach depended on a dropout prediction. In the other direction, `{python} str(confusion.at["Graduate", "Dropout"])` students who graduated would have received a dropout flag. The overlap in admission grades offers one plausible reason why future graduates can resemble students who leave. The confusion matrix shows how often this happened, but it cannot tell us why a particular student received that prediction.
 

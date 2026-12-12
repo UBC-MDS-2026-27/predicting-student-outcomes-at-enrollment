@@ -12,7 +12,7 @@ Contributors should:
 - Give constructive feedback focused on the work rather than the person.
 - Accept feedback thoughtfully and acknowledge mistakes rather than avoiding responsibility.
 - Credit others' contributions and respect their time and boundaries.
-- Show up to group meeting times scheduled and agreed by the group
+- Show up to group meeting times scheduled and agreed by the group.
 - Respect privacy and obtain permission before sharing personal information.
 
 ## Unacceptable behaviour
@@ -30,14 +30,13 @@ This code of conduct applies to project issues, pull requests, reviews, meetings
 
 ## Reporting concerns
 
-Failure to follow the code of conduct will result in a three-step warning system:
+Send a private direct message to **Ganiyat Adekunle (Abbie)** in the course Slack workspace to report a concern to the team. Abbie monitors this route. If Abbie is involved in the concern or unavailable, send a private direct message to **Rupesh Patel**, the backup contact.
 
-1. A written Slack notice that outlines the violation of the conduct and reminds the member of the team contract and code of conduct conditions.
-2. A meeting to discuss the behaviour, after which the member writes an agreement to follow the team contract and code of conduct.
-3. Reaching out to the lab instructor or TAs about the issues with the teammate.
+Use a direct message for the report and share only the details needed to explain the concern. Keep reports out of public GitHub issues, pull requests, and group channels.
 
+### Course staff escalation
 
-To report a concern privately, email Sky Kehan Sheng (Instructor)
+You can contact course staff directly if the concern is serious, either team contact is unsuitable, the team has been unable to resolve the issue, or you prefer to speak with someone outside the team. Email Sky Kehan Sheng (Instructor)
 at [skysheng@cs.ubc.ca](mailto:skysheng@cs.ubc.ca), or send a direct
 message to `@Sky` in the course Slack workspace.
 
@@ -48,9 +47,9 @@ Alternatively, contact either teaching assistant privately on Slack:
 
 ## Responding to concerns
 
-The designated contact will acknowledge the report, review the available information, and consult an uninvolved team member or the course teaching team when appropriate.
+The team contact who receives the report will acknowledge it, review the available information, and share details only with people who need them to respond. The contact may consult an uninvolved teammate or course staff when appropriate. For concerns the team can address, the contact can follow the team contract’s written notice and follow-up meeting process.
 
-Responses will depend on the seriousness and frequency of the behaviour.They may include requesting a change in behaviour, issuing a warning, moderating inappropriate content, or referring the matter to the instructor and TA. Any restrictions affecting assessed course participation will be coordinated with the teaching team.
+Responses will depend on the seriousness and frequency of the behaviour. They may include requesting a change in behaviour, issuing a warning, moderating inappropriate content, or referring the matter to the instructor and TA. Any restrictions affecting assessed course participation will be coordinated with the teaching team.
 
 Anyone involved in a complaint will not be responsible for deciding how that complaint is handled.
 
@@ -61,4 +60,4 @@ This code of conduct took inspiration from the
 and the
 [Tidyverse Code of Conduct](https://github.com/tidyverse/tidyverse.org/blob/master/CODE_OF_CONDUCT.md).
 
-However this specific code has been tailored to our project, with reporting contacts updated to reach our team.
+Group 5 adapted this code for the project. The reporting section identifies the private team contacts and the course staff available for escalation.
