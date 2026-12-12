@@ -81,9 +81,9 @@ The [Makefile](Makefile) downloads the UCI dataset, validates and splits the rec
 
 Before splitting, the preparation script checks category codes and numeric ranges with Pandera. It removes semester-performance columns and creates a stratified split with seed 522. The resulting `data/processed/train.csv` contains 3,539 students, and `data/processed/test.csv` contains 885 students. Each file contains 24 candidate predictors and `Target`. Exploration and model development use the training data; the test data are reserved for final evaluation.
 
-The EDA script calls the documented section functions in `src/eda_*.py`, including the outcome-summary helper, and saves four figures and seven tables in `results/`. The modeling script saves its evaluation tables, labeled confusion counts, and confusion-matrix figure in the same directory. The report reads these saved outputs.
+The EDA script calls one documented function per section in `src/eda_*.py`, and the outcomes section also uses the `summarize_outcomes` helper in `src/summarize_outcomes.py`. Together they save four figures and seven tables in `results/`. The modeling script saves its evaluation tables, labeled confusion counts, and confusion-matrix figure in the same directory. The report reads these saved outputs.
 
-The `--rm` option removes the temporary container when the command finishes. Generated files remain in your local repository because Compose mounts the project directory into the container. Make uses file targets and prerequisites to determine which steps need to run when data, scripts, or EDA helpers change. Run the same `make all` command after making changes.
+The `--rm` option removes the temporary container when the command finishes. Generated files remain in your local repository because Compose mounts the project directory into the container. Make uses file targets and prerequisites to determine which steps need to run when data, scripts, or EDA helpers change. After making changes, run the same `docker compose run --rm analysis-env make all` command again.
 
 ### 6. Open and publish the report
 
@@ -130,7 +130,7 @@ For container development, dependency updates, and the review workflow, see [CON
 
 ## Dependencies
 
-Install [Docker](https://www.docker.com/) to run the analysis in a container.
+Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) to run the analysis in a container, as described in Step 1 above.
 
 The repository’s [Dockerfile](Dockerfile) builds the image with Quarto, uv, Python, and the Python packages listed in [pyproject.toml](pyproject.toml). The [uv.lock](uv.lock) file records the exact package versions.
 
@@ -142,7 +142,7 @@ The original data contain 4,424 student records across 17 undergraduate programs
 
 ## AI use
 
-During Milestone 4, we used AI to help generate ideas for improvement on making the EDA section more readable my dividing into more sections. The prepared EDA refactor was tested in the pinned Docker image, and its six CSVs and five PNGs were compared with the original outputs on the same training data. All eleven files were byte-for-byte identical in that comparison. Contributors remain responsible for reviewing the code, running the documented checks in their own checkout, and explaining their changes.
+During Milestone 4, we used AI to help generate ideas for making the EDA section more readable by dividing it into smaller sections. The prepared EDA refactor was tested in the pinned Docker image, and its six CSVs and five PNGs were compared with the original outputs on the same training data. All eleven files were byte-for-byte identical in that comparison. Contributors remain responsible for reviewing the code, running the documented checks in their own checkout, and explaining their changes.
 
 During Milestone 3, our team used AI tools to support script development, troubleshoot errors, and improve documentation. AI assistance included suggestions for moving existing analysis into command-line scripts, saving outputs, and documenting the workflow. Contributors made sure to understand and verify all AI-assisted work through code review, execution, and inspection of results. Team members make the analytical decisions and review and merge changes.
 
