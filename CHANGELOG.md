@@ -11,6 +11,7 @@ The TA feedback on the README (Gradescope, Milestone 1) found spelling and gramm
 ### Give dependent tasks deadlines and named reviewers
 
 TA feedback on the team contract identified missing handoff times and named reviewers. Added a [Milestone 4 handoff schedule](MILESTONE_4_HANDOFFS.md) with owners, recipients, internal deadlines and reviewers. The schedule retains the eight-hour review window and requires contributors and reviewers to record the checks they ran. [Original contract in issue #29](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/issues/29)
+
 ### Keep the boxplots and remove the overlapping interval plot
 
 @michaelchan0491 noted in [peer review item 2](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/40#issuecomment-7539954798) that the median-and-interval plot and the boxplots both show medians and the middle 50% of each group. The boxplots also show the whiskers and outliers used in the discussion, so @Bodie946 kept them and removed `eda_entry_intervals.png`. The change removes the plot from `src/eda_entry.py` and the Makefile, updates the report text and the `@fig-entry-box` references, and changes the EDA tests and README from five figures to four. The quartiles that the interval plot drew remain in `eda_entry_distribution.csv`. `make all` still builds the report, and the rendered HTML has no broken figure links.
@@ -27,13 +28,13 @@ The TA feedback on the EDA script (Gradescope, Milestone 3) found it hard to fol
 
 @michaelchan0491 noted in [peer review item 1](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/40#issuecomment-7539954798) that CONTRIBUTING.md explained how to report bugs and suggest changes but gave no route for a usage question. @Bodie946 added a “Getting help” section that tells readers to open an issue in the project tracker with a title starting “Question:”, lists what to include, and links to both the new-issue page and the existing issues.
 
-[Project issue #120](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/120)
+[Pull request #120](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/120)
 
 ### Correct the remaining conduct-policy typos
 
 The TA feedback on the Code of Conduct (Gradescope, Milestone 1) pointed out two punctuation errors. @Bodie946 added the missing space in “behaviour. They” and the final period on the meeting-times bullet, then proofread the rest of the policy for similar slips and found none. The rendered Markdown on GitHub shows both fixes.
 
-[Project issue #119](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/119)
+[Pull request #119](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/119)
 
 ### Publish a PDF alongside the HTML report
 
@@ -75,7 +76,7 @@ Added five split tests covering stratification, seed reproducibility and small o
 
 @colbyy03 addressed [peer review item 2 from @AliceZYJ26](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/40#issuecomment-7541237280), which asked for one command to run the scripts in order and update the published report. Added the Makefile with `all`, `clean` and `publish` targets. @Bodie946 updated the README with the Make commands and the container test command.
 
-@Bodie946 verified the revised instructions in a fresh clone on Windows 11 (Git Bash, Docker Desktop, Linux containers) at commit `<SHA>` with image `rjcrystal786/predicting-student-outcomes-at-enrollment:sha-eb506e2`. `make all` built the report and published `docs/index.html` and the PDF. A second `make all` ran no steps. After deleting `results/model_per_class.csv`, `make all` regenerated it. `pytest` reported `<N> passed`. `make clean` preserved `docs/`, and `make all` rebuilt the outputs afterward.
+@Bodie946 verified the revised instructions in a fresh clone on Windows 11 (Git Bash, Docker Desktop, Linux containers) at commit `595d4d9` with image `rjcrystal786/predicting-student-outcomes-at-enrollment:sha-eb506e2`. `make all` built the report and published `docs/index.html` and the PDF. A second `make all` ran no steps. After deleting `results/model_per_class.csv`, `make all` regenerated it. `pytest` reported `60 passed`. `make clean` preserved `docs/`, and `make all` rebuilt the outputs afterward. This check covered Windows only; macOS has not been tested.
 
 [Makefile PR #88](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/88) · [README PR #90](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/90)
 
