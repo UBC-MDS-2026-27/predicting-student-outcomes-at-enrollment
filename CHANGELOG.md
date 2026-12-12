@@ -132,3 +132,43 @@ inconsistent reference formatting (Gradescope, Milestone 1), together with
 - Confirmed that `make all` passes both checks and model results are unchanged.
 
 [Project issue #97](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/issues/97)
+
+### Describe what the tuned validation score estimates
+
+@colbyy03 addressed [peer review item 1 from @AliceZYJ26](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/40#issuecomment-7541237280), that the validation score reuses the folds that chose hyperparameters.
+
+- Added distinction that folds were reused and may be optimistic in `reports/student-academic-outcomes.qmd` 
+- Noted in the comparison to the test set that the tuning-stage score is optimistic in `reports/student-academic-outcomes.qmd` 
+- Added note to captions that these are tuning-stage scores in `reports/student-academic-outcomes.qmd` 
+
+[Pull request #129](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/129)
+
+### Explain the unexplained 17 exlcuded predictors
+
+@colbyy03 addressed [peer review item 3 from @michaelchan0491](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/40#issuecomment-7539954798), which noted that only 2 of the 19 excluded predictors were explained.
+
+- Added a paragraph to `reports/student-academic-outcomes.qmd` which explains why we chose only 5 predictors
+- Noted that exploring more features is a future addition
+- Listed the predictors unused
+
+[Pull request #129](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/129)
+
+### Compare class errors using within class percentages
+
+@colbyy03 addressed [peer review item 3 from @rshanhluf16](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/40#issuecomment-7562991088), which suggested raw counts in the confusion matrix were hard to compare due to different test class sizes
+
+- Added an additional confusion matrix to `reports/student-academic-outcomes.qmd` which includes model test predictions as a % for each outcome. Each row is divided by the number of test students with that outcome.
+- Compared these results to the computed recall and ensured they were equal.
+
+[Pull request #129](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/129)
+
+### Include a section to evaluate how an advisor would practically use our model
+
+@colbyy03 addressed [peer review item 3 from @AliceZYJ26](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/40#issuecomment-7541237280), which suggested we show how an advisor can actually use our model and its performance.
+
+- Updated `scripts/model_outcomes.py` to produce a table which shows students contacted and how many were dropouts for 10%, 20% and 30% capacity.
+- Updated `Makefile` to include the output of the script, and the table (csv) as an input to the report
+- Added a section to `reports/student-academic-outcomes.qmd` that displays and explains the study
+
+[Pull request #129](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/129)
+
