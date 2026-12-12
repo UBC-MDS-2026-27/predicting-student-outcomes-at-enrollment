@@ -135,9 +135,15 @@ inconsistent reference formatting (Gradescope, Milestone 1), together with
 
 ### Describe what the tuned validation score estimates
 
-@colbyy03 addressed [peer review item 1](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/40#issuecomment-7541237280), that the validation score reuses the folds that chose hyperparameters
+@colbyy03 addressed [peer review item 1 from @AliceZYJ26](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/40#issuecomment-7541237280), that the validation score reuses the folds that chose hyperparameters.
 
-- Added distinction that folds were reused and may be optimistic
-- Noted in the comparison to the test set that the tuning-stage score is optimistic
-- Added note to captions that these are tuning-stage scores
+- Added distinction that folds were reused and may be optimistic in `reports/student-academic-outcomes.qmd` 
+- Noted in the comparison to the test set that the tuning-stage score is optimistic in `reports/student-academic-outcomes.qmd` 
+- Added note to captions that these are tuning-stage scores in `reports/student-academic-outcomes.qmd` 
+
+@colbyy03 addressed [peer review item 3 from @michaelchan0491](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/40#issuecomment-7539954798), which noted that only 2 of the 19 excluded predictors were explained.
+
+- Added a paragraph to `reports/student-academic-outcomes.qmd` which explains why we chose only 5 predictors
+- Noted that exploring more features is a future addition
+- Listed the predictors unused
 
