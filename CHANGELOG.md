@@ -132,3 +132,12 @@ inconsistent reference formatting (Gradescope, Milestone 1), together with
 - Confirmed that `make all` passes both checks and model results are unchanged.
 
 [Project issue #97](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/issues/97)
+
+### Describe what the tuned validation score estimates
+
+@colbyy03 addressed [peer review item 1](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/40#issuecomment-7541237280), that the validation score reuses the folds that chose hyperparameters
+
+- Added distinction that folds were reused and may be optimistic
+- Noted in the comparison to the test set that the tuning-stage score is optimistic
+- Added note to captions that these are tuning-stage scores
+
