@@ -2,6 +2,18 @@
 
 ## Milestone 4
 
+### Organize project documentation in the docs directory
+
+The TA feedback on repository organization (Gradescope, Milestone 1)
+suggested moving the meeting notes into the `docs/` directory to
+keep the repository root tidy.
+
+@Abbiefied moved `MEETING_NOTES.md`, `MILESTONE_4_HANDOFFS.md`
+and `TEAM_CONTRACT_WORKLOAD.md` into `docs/` to consolidate
+team documentation and improve repository navigation.
+
+[Meeting notes](docs/MEETING_NOTES.md) · [Milestone 4 handoffs](docs/MILESTONE_4_HANDOFFS.md) · [Team contract workload](docs/TEAM_CONTRACT_WORKLOAD.md)
+
 ### Proofread the reader instructions
 
 The TA feedback on the README (Gradescope, Milestone 1) found spelling and grammar errors. After the Make instructions landed, @Bodie946 proofread the whole README, ran a spell check on its prose and read the steps as a new reader would. The changes fix the grammar in the AI use paragraph (“my dividing” is now “by dividing it”), name the container command in full when telling readers to rerun `make all`, say which file holds the `summarize_outcomes` helper, and make the Dockerfile dependency note use the same “Docker Desktop” name as Step 1. All commands remain copyable.
@@ -10,7 +22,7 @@ The TA feedback on the README (Gradescope, Milestone 1) found spelling and gramm
 
 ### Give dependent tasks deadlines and named reviewers
 
-TA feedback on the team contract identified missing handoff times and named reviewers. Added a [Milestone 4 handoff schedule](MILESTONE_4_HANDOFFS.md) with owners, recipients, internal deadlines and reviewers. The schedule retains the eight-hour review window and requires contributors and reviewers to record the checks they ran. [Original contract in issue #29](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/issues/29)
+TA feedback on the team contract (Gradescope, Milestone 1) identified missing handoff times and named reviewers. @datasci201195 added a [Milestone 4 handoff schedule](docs/MILESTONE_4_HANDOFFS.md) with owners, recipients, internal deadlines and reviewers. The schedule retains the eight-hour review window and requires contributors and reviewers to record the checks they ran. [Original contract in issue #29](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/issues/29)
 
 ### Keep the boxplots and remove the overlapping interval plot
 
@@ -30,7 +42,7 @@ A TA gave verbal feedback on the EDA script on Wednesday of Milestone 4 week, sa
 
 [Pull request #120](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/120)
 
-### Correct the remaining conduct-policy typos
+### Correct the remaining Code of Conduct typos
 
 The TA feedback on the Code of Conduct (Gradescope, Milestone 1) pointed out two punctuation errors. @Bodie946 added the missing space in “behaviour. They” and the final period on the meeting-times bullet, then proofread the rest of the policy for similar slips and found none. The rendered Markdown on GitHub shows both fixes.
 
@@ -38,7 +50,7 @@ The TA feedback on the Code of Conduct (Gradescope, Milestone 1) pointed out two
 
 ### Publish a PDF alongside the HTML report
 
-The TA asked where readers could find the report’s “Other Formats” link. @Abbiefied added a PDF option to the Quarto report and updated Make to build both formats and copy them into the GitHub Pages directory. Readers can open the printable report from the HTML sidebar. The PDF arranges the four authors in two columns so adjacent affiliations have room to wrap.
+The TA asked where readers could find the report’s “Other Formats” link (Gradescope, Milestone 2). @Abbiefied added a PDF option to the Quarto report and updated Make to build both formats and copy them into the GitHub Pages directory. Readers can open the printable report from the HTML sidebar. The PDF arranges the four authors in two columns so adjacent affiliations have room to wrap.
 
 [Project issue #111](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/issues/111)
 
@@ -56,7 +68,7 @@ The TA asked where readers could find the report’s “Other Formats” link. @
 
 ### Make the weekly workload adjustable
 
-TA feedback on the team contract questioned whether the six-hour cap left enough time for development, review and testing. Added a [workload addendum](TEAM_CONTRACT_WORKLOAD.md) that uses six hours as a planning estimate and explains how to flag overruns, redistribute work, and confirm revised handoffs. Increases to the agreed workload still require team agreement. [Original contract in issue #29](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/issues/29)
+TA feedback on the team contract (Gradescope, Milestone 1) questioned whether the six-hour cap left enough time for development, review and testing. Added a [workload addendum](docs/TEAM_CONTRACT_WORKLOAD.md) that uses six hours as a planning estimate and explains how to flag overruns, redistribute work, and confirm revised handoffs. Increases to the agreed workload still require team agreement. [Original contract in issue #29](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/issues/29)
 
 ### Number report tables and hide the display index
 
@@ -94,12 +106,12 @@ Added five split tests covering stratification, seed reproducibility and small o
 
 ### Clarify private conduct reporting and escalation
 
-TA feedback identified a mismatch between the reporting instructions and the acknowledgment in the code of conduct. The updated policy names Abbie as the primary team contact and Rupesh as the backup, gives a private Slack route, and explains when to contact course staff directly. [Updated reporting instructions](CODE_OF_CONDUCT.md#reporting-concerns) · [Earlier contact update in PR #40](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/40)
+TA feedback identified a mismatch between the reporting instructions and the acknowledgment in the Code of Conduct (Gradescope, Milestone 1). The updated policy names Abbie as the primary team contact and Rupesh as the backup, gives a private Slack route, and explains when to contact course staff directly. [Updated reporting instructions](CODE_OF_CONDUCT.md#reporting-concerns) · [Earlier contact update in PR #40](https://github.com/UBC-MDS-2026-27/predicting-student-outcomes-at-enrollment/pull/40)
 
 ### Cite project software and generate the report bibliography
 
 @Abbiefied addressed the TA’s feedback on missing software citations and
-inconsistent reference formatting, together with
+inconsistent reference formatting (Gradescope, Milestone 1), together with
 [peer review item 3 from @Rohan-CH](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/40#issuecomment-7538949081).
 
 - Added `reports/references.bib` and replaced the manually numbered references
@@ -113,7 +125,7 @@ inconsistent reference formatting, together with
 
 ### One hot encode categorical predictors in checks 10 and 11
 
-@colbyy03 addressed [peer review item 1 from @rshanhluf16](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/40#issuecomment-7562991088), which our TA also asked us to fix. Checks 10 and 11 treated the numeric codes of categorical predictors such as `Course` and `Application mode` as quantities, so the Pearson correlations depended on how the categories were numbered.
+@colbyy03 addressed [peer review item 1 from @rshanhluf16](https://github.com/UBC-MDS-2026-27/data-analysis-review-2026/issues/40#issuecomment-7562991088), which our TA also asked us to fix during Week 4 lab session. Checks 10 and 11 treated the numeric codes of categorical predictors such as `Course` and `Application mode` as quantities, so the Pearson correlations depended on how the categories were numbered.
 
 - Followed our TA's advice of one-hot encoding `Course` and `Application mode` with `pd.get_dummies()` before the checks (10, 11), instead of using Cramer's V as the reviewer suggested. Now, each category gets it's own 0/1 column so renumbering the categories no longer changes the result.
 - Restricted checks 10 and 11 to our models actual 5 predictors instead of using all 24 columns in the training file.
