@@ -135,35 +135,28 @@ docker compose pull
 
 ## Publishing the report
 
-The published report on [GitHub Pages](https://ubc-mds-2026-27.github.io/predicting-student-outcomes-at-enrollment/) is a copy of the rendered report stored at `docs/index.html`. Each time you change the analysis or report, update that copy so the published version matches.
+GitHub Pages serves the report from `docs/` on `main`. After changing the analysis or report on your branch, follow the [README setup steps](README.md#reproduce-the-analysis) if needed, then rebuild and check both formats.
 
-1. Render the report inside of the container. Open the Positron terminal and run:
-```sh
-uv run quarto render
-```
+1. **Build the report.** From the repository root in a terminal on your computer, run the following command.
 
-Alternatively, from a terminal in the project folder on your computer run:
-```sh
-docker compose run --rm analysis-env uv run quarto render
-```
+   ```sh
+   docker compose run --rm analysis-env make all
+   ```
 
-2. Open `reports/student-academic-outcomes.html` and check that the figures, tables and text display correctly.
+   If you are already connected to the container through Positron, run `make all` from `/workspace` instead. The [Makefile](Makefile) rebuilds any outdated analysis outputs and renders the report as needed. Its `publish` target updates the local HTML and PDF in `docs/` automatically.
 
-3. Copy the rendered report over to `docs/index.html`:
-```sh
-cp reports/student-academic-outcomes.html docs/index.html
-```
+2. **Check both formats.** Open `docs/index.html` in a browser and select **Other Formats → PDF**. Confirm that the link opens `docs/student-academic-outcomes.pdf` and that the figures, tables, cross-references and reported results agree in both versions.
 
-4. Commit the report source `.qmd`, the rendered report `.html` and the published copy, then push your branch:
-```sh
-git add reports/student-academic-outcomes.qmd reports/student-academic-outcomes.html docs/index.html
-git commit -m "Update <section/part of report> and republished report"
-git push origin <branch-name>
-```
+3. **Stage the changes.** Include the source files you edited and the updated copies in `docs/`. For example, after editing the Quarto report, run the following commands from the repository root.
 
-5. Open a pull request on GitHub. The report will publish from main so you must merge before changes become live.
+   ```sh
+   git add reports/student-academic-outcomes.qmd docs/index.html docs/student-academic-outcomes.pdf
+   git diff --cached --stat
+   ```
 
-6. A few minutes after the merge, open the [published report](https://ubc-mds-2026-27.github.io/predicting-student-outcomes-at-enrollment/) and check that it shows your changes, including the figures.
+   Check that the staged files include any scripts or references you changed. Keep generated files outside `docs/`, including the HTML and PDF under `reports/`, out of Git.
+
+4. **Publish and verify.** Follow the [pull request process](#pull-request-process) to commit, push and request review. After the approved changes merge into `main` and GitHub Pages finishes deploying, open the [published report](https://ubc-mds-2026-27.github.io/predicting-student-outcomes-at-enrollment/) and its PDF link. Confirm that both show the changes you checked locally.
 
 ## Pull request process
 
@@ -177,7 +170,7 @@ git push origin <branch-name>
 
    Team members should work on branches in this repository. External contributors can follow the same process in their own fork.
 
-2. **Make and check your changes.** Follow [PEP 8](https://peps.python.org/pep-0008/) for Python code. If you change the analysis or report, render it and republish it by following [Publishing the report](#publishing-the-report). Before committing, check that the affected figures, tables and cross-references display correctly and that the written interpretation still agrees with the output. For a Markdown-only change, preview the file and check its links.
+2. **Make and check your changes.** Follow [PEP 8](https://peps.python.org/pep-0008/) for Python code. If you change the analysis or report, follow steps 1–3 of [Publishing the report](#publishing-the-report) and check that the written interpretation still agrees with the output. For a Markdown-only change, preview the file and check its links.
 
 3. **Review and commit your work.** Use `git status` and `git diff` to check which files and lines changed. Stage the files relevant to the issue and write a commit message that describes the change. Push your branch to GitHub. For the example branch above, use `git push -u origin add-eda-figure`.
 
