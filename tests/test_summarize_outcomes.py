@@ -11,16 +11,10 @@ def test_balanced_outcomes():
 
     result = summarize_outcomes(labels)
 
-    assert result.columns.tolist() == [
-        "Outcome", "Students", "Percentage"
-    ]
-    assert result["Outcome"].tolist() == [
-        "Dropout", "Enrolled", "Graduate"
-    ]
+    assert result.columns.tolist() == ["Outcome", "Students", "Percentage"]
+    assert result["Outcome"].tolist() == ["Dropout", "Enrolled", "Graduate"]
     assert result["Students"].tolist() == [1, 1, 1]
-    assert result["Percentage"].tolist() == pytest.approx(
-        [100 / 3, 100 / 3, 100 / 3]
-    )
+    assert result["Percentage"].tolist() == pytest.approx([100 / 3, 100 / 3, 100 / 3])
 
 
 def test_unequal_outcomes():
@@ -28,13 +22,9 @@ def test_unequal_outcomes():
 
     result = summarize_outcomes(labels)
 
-    assert result["Outcome"].tolist() == [
-        "Dropout", "Enrolled", "Graduate"
-    ]
+    assert result["Outcome"].tolist() == ["Dropout", "Enrolled", "Graduate"]
     assert result["Students"].tolist() == [2, 1, 1]
-    assert result["Percentage"].tolist() == pytest.approx(
-        [50.0, 25.0, 25.0]
-    )
+    assert result["Percentage"].tolist() == pytest.approx([50.0, 25.0, 25.0])
 
 
 def test_absent_class_has_zero():
@@ -42,13 +32,9 @@ def test_absent_class_has_zero():
 
     result = summarize_outcomes(labels)
 
-    assert result["Outcome"].tolist() == [
-        "Dropout", "Enrolled", "Graduate"
-    ]
+    assert result["Outcome"].tolist() == ["Dropout", "Enrolled", "Graduate"]
     assert result["Students"].tolist() == [1, 0, 1]
-    assert result["Percentage"].tolist() == pytest.approx(
-        [50.0, 0.0, 50.0]
-    )
+    assert result["Percentage"].tolist() == pytest.approx([50.0, 0.0, 50.0])
 
 
 def test_unknown_label_raises_error():
