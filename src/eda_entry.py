@@ -45,9 +45,7 @@ def write_entry(eda, output_dir):
     # Export the group quartiles shown in the boxplots and the cohort age summary.
     measures = ["Age at enrollment", "Admission grade"]
     groups = [("All students", eda), *eda.groupby("Target")]
-    distributions = {
-        name: records[measures].describe().T for name, records in groups
-    }
+    distributions = {name: records[measures].describe().T for name, records in groups}
     pd.concat(distributions, names=["Population", "Measure"]).to_csv(
         output_dir / "eda_entry_distribution.csv"
     )

@@ -16,7 +16,6 @@ import pandas as pd
 import pytest
 from PIL import Image
 
-
 FIXTURES = Path(__file__).parent / "fixtures" / "eda"
 SECTIONS = [
     ("profile", "Target", ["eda_training_profile.csv"]),
@@ -30,7 +29,11 @@ SECTIONS = [
             "eda_entry_boxplots.png",
         ],
     ),
-    ("routes", "Application mode", ["eda_application_routes.csv", "eda_application_routes.png"]),
+    (
+        "routes",
+        "Application mode",
+        ["eda_application_routes.csv", "eda_application_routes.png"],
+    ),
     ("programs", "Course", ["eda_program_summary.csv", "eda_programs.png"]),
     ("financial", "Debtor", ["eda_financial_summary.csv"]),
 ]
