@@ -207,7 +207,7 @@ We first compared different hyper parameters of C (regularization) and class wei
 
 ```{python}
 #| label: tbl-model-tuning
-#| tbl-cap: "Logistic regression tuning results ranked by mean validation macro F1 across five folds."
+#| tbl-cap: "Logistic regression tuning results ranked by mean validation macro F1 across five folds. These are tuning-stage scores because the same folds were used to choose the settings."
 
 report_table(tuning.round(4))
 ```
@@ -216,12 +216,12 @@ Balanced class weights gave a greater average macro F1 for every value of C than
 
 ```{python}
 #| label: tbl-model-cv
-#| tbl-cap: "Cross-validation scores for the baseline and logistic regression models (base and tuned) on training data."
+#| tbl-cap: "Cross-validation scores for the baseline and logistic regression models (base and tuned) on training data. The tuned model's score is a tuning-stage score since the same folds chose its settings."
 
 report_table(cv_scores.reset_index().round(4))
 ```
 
-@tbl-model-cv compares the performance of the baseline model and the default and tuned logistic regression models. The baseline model, with most frequent class prediction, reached a macro F1 of `{python} format(cv_scores.at["Baseline (most frequent class)", "Validation macro F1"], '.3f')`. The un-tuned logistic regression model increased this to `{python} format(cv_scores.at["Logistic Regression (default param)", "Validation macro F1"], '.3f')`. Further tuning of regularization and class balance brought the macro F1 score of the model to `{python} format(tuned_cv["Validation macro F1"], '.3f')`.
+@tbl-model-cv compares the performance of the baseline model and the default and tuned logistic regression models. The baseline model, with most frequent class prediction, reached a macro F1 of `{python} format(cv_scores.at["Baseline (most frequent class)", "Validation macro F1"], '.3f')`. The un-tuned logistic regression model increased this to `{python} format(cv_scores.at["Logistic Regression (default param)", "Validation macro F1"], '.3f')`. Further tuning of regularization and class balance brought the macro F1 score of the model to `{python} format(tuned_cv["Validation macro F1"], '.3f')`. This is a tuning-stage score, so the same folds chose the settings and scored it. These scores are likely to be a little optimistic as it is not an evaluation on new students. The held-out test set will provide that estimate.
 
 ## Held-out test performance
 
@@ -232,7 +232,7 @@ report_table(cv_scores.reset_index().round(4))
 report_table(test_scores.reset_index().round(3))
 ```
 
-Running the tuned model on the test data resulted in a macro F1 of `{python} format(tuned_test["Macro F1"], '.3f')`, while the baseline model was `{python} format(baseline_test["Macro F1"], '.3f')` in @tbl-model-test. This result is close to the validation result of `{python} format(tuned_cv["Validation macro F1"], '.3f')`. The accuracy for the baseline model is `{python} format(baseline_test["Accuracy"], '.3f')` where the tuned logistic regression model achieved `{python} format(tuned_test["Accuracy"], '.3f')`.
+Running the tuned model on the test data resulted in a macro F1 of `{python} format(tuned_test["Macro F1"], '.3f')`, while the baseline model was `{python} format(baseline_test["Macro F1"], '.3f')` in @tbl-model-test. The held-out score is an estimate of how the model performs (generalizes) to new students and is slightly lower than the tuning-stage score of `{python} format(tuned_cv["Validation macro F1"], '.3f')`. This is expected because that score came from the folds used to choose the settings. The accuracy for the baseline model is `{python} format(baseline_test["Accuracy"], '.3f')` where the tuned logistic regression model achieved `{python} format(tuned_test["Accuracy"], '.3f')`.
 
 ```{python}
 #| label: tbl-class-metrics
