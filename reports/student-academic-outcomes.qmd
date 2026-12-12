@@ -78,6 +78,7 @@ cv_scores = pd.read_csv("results/model_cv_scores.csv", index_col="Model")
 test_scores = pd.read_csv("results/model_test_scores.csv", index_col="Model")
 class_metrics = pd.read_csv("results/model_per_class.csv", index_col="Outcome")
 confusion = pd.read_csv("results/model_confusion_counts.csv", index_col="Actual outcome")
+confusion_pct = confusion.div(confusion.sum(axis=1), axis=0) * 100
 
 n_train = profile.at["Student records", "Count"]
 n_test = class_metrics["# students"].sum()
@@ -246,6 +247,15 @@ report_table(class_metrics.reset_index().round(3))
 ![Confusion matrix for the tuned logistic regression model on `{python} format(n_test, 'd')` held-out students. Rows show recorded outcomes and columns show predicted outcomes.](../results/model_confusion_matrix.png){#fig-confusion}
 
 The performance of the tuned model differed by the three student outcomes as shown in @tbl-class-metrics. For students that graduated, the model performed the strongest achieving an F1 score of `{python} format(class_metrics.at["Graduate", "F1"], '.3f')`. The model performed worse for dropouts and enrolled students with F1 scores of `{python} format(class_metrics.at["Dropout", "F1"], '.3f')` and `{python} format(class_metrics.at["Enrolled", "F1"], '.3f')`, respectively. Of the `{python} str(class_metrics.at["Graduate", "# students"])` test students that graduated, the model identified `{python} str(confusion.at["Graduate", "Graduate"])` of them correctly. The confusion matrix in @fig-confusion shows where the errors were concentrated. Notably, `{python} str(confusion.at["Graduate", "Dropout"])` of the `{python} str(class_metrics.at["Graduate", "# students"])` test students that graduated were predicted as dropouts and `{python} str(confusion.at["Dropout", "Enrolled"])` of test students that dropped out were classified as enrolled. The model was able to capture `{python} str(confusion.at["Dropout", "Dropout"])` of `{python} str(class_metrics.at["Dropout", "# students"])` of the test dropouts, with a recall of `{python} format(class_metrics.at["Dropout", "Recall"], '.3f')`.
+
+```{python}
+#| label: tbl-confusion-pct
+#| tbl-cap: "Confusion matrix as row percentages. Each row is divided by the number of test students with that outcome. This accounts for the imbalanced classes and allows models performance on each class to be compared evenly."
+
+report_table(confusion_pct.round(1).reset_index())
+```
+
+The three outcomes have different numbers of test students. @tbl-confusion-pct shows each row as a percentage of each outcome. The model found `{python} format(confusion_pct.at["Dropout", "Dropout"], '.1f')`% of dropouts, `{python} format(confusion_pct.at["Enrolled", "Enrolled"], '.1f')`% of students still enrolled and `{python} format(confusion_pct.at["Graduate", "Graduate"], '.1f')`% of graduates. This matches the recall in @tbl-class-metrics.
 
 # Discussion
 
