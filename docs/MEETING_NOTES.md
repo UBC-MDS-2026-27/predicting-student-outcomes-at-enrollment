@@ -46,7 +46,7 @@ All dates are in 2026. Any meeting times use Vancouver time.
 
 ### Workflow diagram
 
-See the [Milestone 1 workflow and task division](docs/milestone-1-workflow.pdf).
+See the [Milestone 1 workflow and task division](milestone-1-workflow.pdf).
 
 ## November 20 — First online meeting
 
